@@ -1,0 +1,56 @@
+from pydantic_settings import BaseSettings
+from typing import List
+
+
+class Settings(BaseSettings):
+    # ── Aplicação ────────────────────────────────────────────────────────────
+    APP_NAME: str = "CurtaStream"
+    APP_VERSION: str = "1.0.0"
+    DEBUG: bool = False
+
+    # ── Segurança JWT ─────────────────────────────────────────────────────────
+    # Gera uma chave forte com: python -c "import secrets; print(secrets.token_hex(32))"
+    SECRET_KEY: str = "ALTERAR_EM_PRODUCAO_gera_com_secrets_token_hex_32"
+    ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60       # token de acesso: 1 hora
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7          # refresh token: 7 dias
+
+    # ── Encriptação proprietária .curta (AES-256-CBC) ─────────────────────────
+    # DEVE ter exactamente 32 caracteres (256 bits)
+    ENCRYPTION_KEY: str = "ALTERAR_32_chars_exactamente_aqui"
+
+    # ── Base de dados ─────────────────────────────────────────────────────────
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/curtastream"
+
+    # ── Armazenamento de ficheiros ────────────────────────────────────────────
+    UPLOAD_DIR: str = "uploads/originals"       # vídeos originais recebidos
+    COMPRESSED_DIR: str = "uploads/compressed"  # vídeos após FFmpeg
+    THUMBNAIL_DIR: str = "uploads/thumbnails"   # imagens JPEG extraídas
+    CURTA_DIR: str = "uploads/curta"            # ficheiros .curta encriptados
+    MAX_UPLOAD_SIZE_MB: int = 4096              # 4 GB máximo por upload
+
+    # ── FFmpeg – parâmetros de compressão ─────────────────────────────────────
+    VIDEO_CODEC: str = "libx264"    # codec de vídeo H.264
+    VIDEO_CRF: int = 23             # qualidade: 0 = perfeito, 51 = pior; 23 é equilíbrio
+    VIDEO_PRESET: str = "medium"    # velocidade de compressão vs. qualidade
+    AUDIO_CODEC: str = "aac"        # codec de áudio
+    AUDIO_BITRATE: str = "128k"     # bitrate de áudio
+    THUMBNAIL_WIDTH: int = 640      # largura da thumbnail em pixels
+    THUMBNAIL_HEIGHT: int = 360     # altura da thumbnail em pixels
+
+    # ── CORS – origens permitidas ─────────────────────────────────────────────
+    ALLOWED_ORIGINS: List[str] = [
+        "http://localhost:3000",
+        "http://localhost:8080",
+        "http://127.0.0.1:3000",
+    ]
+
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        extra = "ignore"
+
+
+# instância global – importar em todo o projecto com:
+#   from app.core.config import settings
+settings = Settings()
