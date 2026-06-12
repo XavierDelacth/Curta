@@ -8,7 +8,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.responses import FileResponse, StreamingResponse
 
 from app.core.logging import get_logger
-from app.core.security import get_current_user
 from app.db.database import get_db
 from app.models import CurtaMetragem, SystemLog
 
@@ -23,7 +22,6 @@ async def stream_video(
     curta_id: uuid.UUID,
     request: Request,
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(get_current_user),
 ):
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)

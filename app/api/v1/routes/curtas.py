@@ -10,7 +10,6 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
 from app.core.logging import get_logger
-from app.core.security import get_current_user, require_realizador
 from app.db.database import get_db
 from app.models import CurtaMetragem, CurtaTag, SystemLog
 from app.schemas.schemas import CurtaCreate, CurtaOut, CurtaUpdate
@@ -54,7 +53,6 @@ async def listar_curtas(
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(get_current_user),
 ):
     query = (
         select(CurtaMetragem)
@@ -75,8 +73,8 @@ async def listar_curtas(
 @router.post("/", response_model=CurtaOut, status_code=status.HTTP_201_CREATED)
 async def criar_curta(
     body: CurtaCreate,
-    user: dict = Depends(require_realizador),
     db: AsyncSession = Depends(get_db),
+    autor_id: uuid.UUID = Query(None),
 ):
     curta = CurtaMetragem(
         id=uuid.uuid4(),
@@ -84,7 +82,7 @@ async def criar_curta(
         descricao=body.descricao,
         categoria_id=body.categoria_id,
         status="rascunho",
-        autor_id=uuid.UUID(user["sub"]),
+        autor_id=autor_id or uuid.uuid4(),
         visualizacoes=0,
     )
     db.add(curta)
@@ -94,7 +92,7 @@ async def criar_curta(
         for tag_id in body.tags:
             db.add(CurtaTag(curta_id=curta.id, tag_id=tag_id))
 
-    logger.info("Curta criada: %s por %s", curta.titulo, user["sub"])
+    logger.info("Curta criada: %s", curta.titulo)
     return await _get_curta_or_404(curta.id, db)
 
 
@@ -104,7 +102,6 @@ async def criar_curta(
 async def obter_curta(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(get_current_user),
 ):
     return await _get_curta_or_404(curta_id, db)
 
@@ -115,13 +112,9 @@ async def obter_curta(
 async def atualizar_curta(
     curta_id: uuid.UUID,
     body: CurtaUpdate,
-    user: dict = Depends(require_realizador),
     db: AsyncSession = Depends(get_db),
 ):
     curta = await _get_curta_or_404(curta_id, db)
-
-    if str(curta.autor_id) != user["sub"] and user.get("role") != "admin":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem permissão")
 
     if body.titulo is not None:
         curta.titulo = body.titulo
@@ -140,14 +133,9 @@ async def atualizar_curta(
 @router.delete("/{curta_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def eliminar_curta(
     curta_id: uuid.UUID,
-    user: dict = Depends(require_realizador),
     db: AsyncSession = Depends(get_db),
 ):
     curta = await _get_curta_or_404(curta_id, db)
-
-    if str(curta.autor_id) != user["sub"] and user.get("role") != "admin":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem permissão")
-
     await db.delete(curta)
 
 
@@ -157,13 +145,9 @@ async def eliminar_curta(
 async def upload_video(
     curta_id: uuid.UUID,
     file: UploadFile = File(...),
-    user: dict = Depends(require_realizador),
     db: AsyncSession = Depends(get_db),
 ):
     curta = await _get_curta_or_404(curta_id, db)
-
-    if str(curta.autor_id) != user["sub"] and user.get("role") != "admin":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem permissão")
 
     try:
         validate_video_file(file.filename, file.content_type)
@@ -202,7 +186,7 @@ async def upload_video(
         curta.video_path = compressed_path
         curta.capa_path = thumbnail_path
         curta.status = "publicado"
-        curta.publicado_em = datetime.now(timezone.utc)
+        curta.publicado_em = datetime.now(timezone.utc).replace(tzinfo=None)
 
         # Criar MediaAsset para o vídeo original
         await criar_media_asset(

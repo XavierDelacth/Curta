@@ -32,9 +32,9 @@ async def _seed_roles(session):
     if result.first():
         return
     roles_data = {
-        "espectador": Role(id=uuid.uuid4(), nome="espectador", descricao="Espectador"),
-        "realizador": Role(id=uuid.uuid4(), nome="realizador", descricao="Realizador"),
-        "admin": Role(id=uuid.uuid4(), nome="admin", descricao="Admin"),
+        "espectador": Role(id=uuid.uuid4(), nome="utilizador", descricao="Utilizador"),
+        "realizador": Role(id=uuid.uuid4(), nome="utilizador", descricao="Utilizador"),
+        "admin": Role(id=uuid.uuid4(), nome="administrador", descricao="Administrador"),
     }
     for role in roles_data.values():
         session.add(role)

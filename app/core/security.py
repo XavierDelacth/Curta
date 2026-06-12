@@ -129,7 +129,7 @@ async def require_realizador(
         async def criar_curta(user: dict = Depends(require_realizador)):
             ...
     """
-    if current_user.get("role") not in ("realizador", "admin"):
+    if current_user.get("role") not in ("utilizador", "administrador"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Apenas realizadores podem executar esta acção",
@@ -144,7 +144,7 @@ async def require_admin(
     Dependência: garante que o utilizador autenticado tem role 'admin'.
     Lança HTTP 403 caso contrário.
     """
-    if current_user.get("role") != "admin":
+    if current_user.get("role") != "administrador":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Acesso reservado a administradores",

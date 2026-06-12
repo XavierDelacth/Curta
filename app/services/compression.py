@@ -167,17 +167,6 @@ async def criar_media_asset(
     formato: str,
 ) -> MediaAsset:
     """Cria e adiciona à base de dados um registo de ficheiro multimédia (MediaAsset) associado a uma curta-metragem."""
-    db: AsyncSession,
-    curta: CurtaMetragem,
-    tipo: str,
-    path_original: str,
-    path_comprimido: str | None,
-    tamanho_original: int,
-    tamanho_comprimido: int | None,
-    taxa_compressao: float | None,
-    tempo_processamento_ms: int | None,
-    formato: str,
-) -> MediaAsset:
     asset = MediaAsset(
         id=uuid.uuid4(),
         curta_id=curta.id,
@@ -190,7 +179,7 @@ async def criar_media_asset(
         tempo_processamento_ms=tempo_processamento_ms,
         formato=formato,
         estado="concluido",
-        criado_em=datetime.now(timezone.utc),
+        criado_em=datetime.now(timezone.utc).replace(tzinfo=None),
     )
     db.add(asset)
     return asset
@@ -204,19 +193,13 @@ async def criar_streaming_variante(
     path_manifest: str,
 ) -> StreamingVariante:
     """Cria e adiciona à base de dados um registo de variante de streaming para uma curta-metragem."""
-    db: AsyncSession,
-    curta: CurtaMetragem,
-    resolucao: str,
-    bitrate_kbps: int,
-    path_manifest: str,
-) -> StreamingVariante:
     variante = StreamingVariante(
         id=uuid.uuid4(),
         curta_id=curta.id,
         resolucao=resolucao,
         bitrate_kbps=bitrate_kbps,
         path_manifest=path_manifest,
-        criado_em=datetime.now(timezone.utc),
+        criado_em=datetime.now(timezone.utc).replace(tzinfo=None),
     )
     db.add(variante)
     return variante

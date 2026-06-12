@@ -3,6 +3,7 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.core.security import get_current_user, hash_password, verify_password
 from app.db.database import get_db
@@ -22,24 +23,23 @@ async def _get_user_or_404(user_id: str, db: AsyncSession) -> User:
 
 # ─── GET /me ─────────────────────────────────────────────────────────────────
 
-@router.get("/me", response_model=UserOut)
-async def get_me(
-    current_user: dict = Depends(get_current_user),
+@router.get("/", response_model=list[UserOut])
+async def listar_utilizadores(
     db: AsyncSession = Depends(get_db),
 ):
-    user = await _get_user_or_404(current_user["sub"], db)
-    return user
+    result = await db.execute(select(User).options(selectinload(User.role_rel)))
+    return result.scalars().all()
 
 
 # ─── PUT /me ─────────────────────────────────────────────────────────────────
 
-@router.put("/me", response_model=UserOut)
-async def update_me(
+@router.put("/{user_id}", response_model=UserOut)
+async def update_user(
+    user_id: uuid.UUID,
     body: UserUpdate,
-    current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    user = await _get_user_or_404(current_user["sub"], db)
+    user = await _get_user_or_404(str(user_id), db)
 
     if body.email and body.email != user.email:
         result = await db.execute(select(User).where(User.email == body.email))
@@ -60,12 +60,37 @@ async def update_me(
 
 
 @router.put("/me/password", status_code=status.HTTP_204_NO_CONTENT)
-async def change_password(
+async def change_my_password(
     body: PasswordChange,
-    current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
-    user = await _get_user_or_404(current_user["sub"], db)
+    user_id = uuid.UUID(current_user["sub"])
+    user = await _get_user_or_404(str(user_id), db)
+
+    if not verify_password(body.senha_atual, user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Senha atual incorreta",
+        )
+
+    user.password_hash = hash_password(body.nova_senha)
+
+
+@router.put("/{user_id}/password", status_code=status.HTTP_204_NO_CONTENT)
+async def change_password(
+    user_id: uuid.UUID,
+    body: PasswordChange,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    if current_user["sub"] != str(user_id) and current_user.get("role") != "administrador":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Não tens permissão para alterar a password deste utilizador",
+        )
+
+    user = await _get_user_or_404(str(user_id), db)
 
     if not verify_password(body.senha_atual, user.password_hash):
         raise HTTPException(

@@ -21,7 +21,8 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["60/minute"])
 
 
 async def seed_roles():
-    """Insere na base de dados os papéis predefinidos (espectador, realizador, admin) se ainda não existirem."""
+    """Insere na base de dados os papéis predefinidos (espectador, realizador, admin)
+     se ainda não existirem."""
     factory = get_session_factory()
     async with factory() as session:
         from app.models import Role
@@ -40,7 +41,8 @@ async def seed_roles():
 
 
 async def seed_categorias():
-    """Insere na base de dados as categorias predefinidas (Drama, Comédia, Terror, etc.) se ainda não existirem."""
+    """Insere na base de dados as categorias predefinidas (Drama, Comédia, Terror, etc.)
+     se ainda não existirem."""
     factory = get_session_factory()
     async with factory() as session:
         from app.models import Categoria
@@ -64,7 +66,8 @@ async def seed_categorias():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Gerencia o ciclo de vida da aplicação: cria diretórios necessários e insere dados iniciais ao arrancar."""
+    """Gerencia o ciclo de vida da aplicação: cria diretórios necessários e
+     insere dados iniciais ao arrancar."""
     import pathlib
     for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR]:
         pathlib.Path(d).mkdir(parents=True, exist_ok=True)
@@ -76,7 +79,8 @@ async def lifespan(app: FastAPI):
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
-    """Middleware que adiciona cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, etc.) a todas as respostas."""
+    """Middleware que adiciona cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, etc.)
+     a todas as respostas."""
     async def dispatch(self, request: Request, call_next):
         response: Response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -119,7 +123,8 @@ app.add_middleware(
 
 import pathlib
 pathlib.Path(settings.THUMBNAIL_DIR).mkdir(parents=True, exist_ok=True)
-app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")  # Disponibiliza as miniaturas estaticamente em /thumbnails.
+ # Disponibiliza as miniaturas estaticamente em /thumbnails.
+app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
 
 app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Autenticação"])
 app.include_router(admin.router,     prefix="/api/v1/admin",     tags=["Administração"])

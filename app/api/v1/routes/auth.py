@@ -11,7 +11,6 @@ from app.core.security import (
     create_access_token,
     create_refresh_token,
     decode_token,
-    get_current_user,
     hash_password,
     verify_password,
 )
@@ -52,7 +51,7 @@ async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
         password_hash=hash_password(body.senha),
         role_id=body.role_id,
         status="ativo",
-        criado_em=datetime.now(timezone.utc),
+        criado_em=datetime.now(timezone.utc).replace(tzinfo=None),
     )
     db.add(user)
     await db.flush()
@@ -101,7 +100,7 @@ async def login(body: LoginRequest, db: AsyncSession = Depends(get_db)):
 
 
 @router.post("/logout", response_model=LogoutResponse)
-async def logout(_: dict = Depends(get_current_user)):
+async def logout():
     return LogoutResponse()
 
 
