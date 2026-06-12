@@ -1,0 +1,28 @@
+Estou com um problema no Swagger UI da minha aplicação FastAPI.
+
+O `/openapi.json` está a ser gerado corretamente e contém toda a especificação da API, mas o `/docs` (Swagger UI) abre em branco ou não renderiza corretamente.
+
+Já verifiquei que:
+- O OpenAPI schema está válido e completo
+- As rotas da API estão a ser expostas corretamente
+- O problema parece estar apenas na renderização do Swagger UI no browser
+
+Suspeito que possa ser um problema relacionado com:
+- Content Security Policy (CSP) a bloquear scripts/CSS do Swagger UI
+- Problema de proxy (Nginx, Docker, Render, etc.) a bloquear assets estáticos
+- Configuração incorreta do FastAPI (`docs_url`, `openapi_url`)
+- Bloqueio de recursos externos (fonts, js, css do Swagger UI)
+- Erro no carregamento de `/docs` ou `/swagger-ui-bundle.js`
+
+Quero que faças uma análise completa do projeto e procures:
+1. Onde o Swagger UI pode estar a falhar
+2. Se existe CSP ou headers a bloquear recursos
+3. Se o `/docs` está corretamente configurado no FastAPI
+4. Se há problemas no proxy reverso (se existir)
+5. Se o `openapi.json` está corretamente ligado ao Swagger UI
+6. Qualquer erro no frontend (console / network / assets)
+
+Objetivo:
+👉 Identificar exatamente a causa do Swagger estar vazio e propor a correção direta no código/configuração.
+
+O projeto usa FastAPI + Uvicorn (possivelmente com proxy reverso).

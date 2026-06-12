@@ -15,9 +15,14 @@ Cabeçalho total: 37 bytes
 """
 import os
 import struct
+from pathlib import Path
 
+import aiofiles
+
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives import padding
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 from app.core.config import settings
 
@@ -26,18 +31,22 @@ VERSION = b"\x01"
 HEADER_SIZE = 37  # 4 + 1 + 16 + 8 + 8
 
 
+_SALT = b"curtastream_aes_salt_2026"
+
+
 def _get_key() -> bytes:
-    """Devolve a chave AES-256 como bytes (exactamente 32)."""
-    return settings.ENCRYPTION_KEY.encode("utf-8")
+    """Deriva uma chave AES-256 a partir da chave de encriptação usando PBKDF2-HMAC-SHA256."""
+    kdf = PBKDF2HMAC(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=_SALT,
+        iterations=600000,
+    )
+    return kdf.derive(settings.ENCRYPTION_KEY.encode("utf-8"))
 
 
-def encrypt_to_curta(video_path: str, output_path: str) -> str:
-    """
-    Lê vídeo, aplica AES-256-CBC e grava ficheiro .curta.
-
-    Retorna output_path confirmado.
-    Lança FileNotFoundError se video_path não existir.
-    """
+async def encrypt_to_curta(video_path: str, output_path: str) -> str:
+    """Lê um vídeo, aplica encriptação AES-256-CBC e grava o resultado num ficheiro com formato .curta."""
     if not os.path.exists(video_path):
         raise FileNotFoundError(f"Vídeo não encontrado: {video_path}")
 
@@ -45,8 +54,8 @@ def encrypt_to_curta(video_path: str, output_path: str) -> str:
     iv = os.urandom(16)
     key_id = os.urandom(8)
 
-    with open(video_path, "rb") as f:
-        plaintext = f.read()
+    async with aiofiles.open(video_path, "rb") as f:
+        plaintext = await f.read()
 
     original_size = len(plaintext)
 
@@ -64,21 +73,15 @@ def encrypt_to_curta(video_path: str, output_path: str) -> str:
     header = MAGIC + VERSION + iv + key_id + orig_size_bytes
 
     # Gravar ficheiro .curta
-    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
-    with open(output_path, "wb") as f:
-        f.write(header + ciphertext)
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+    async with aiofiles.open(output_path, "wb") as f:
+        await f.write(header + ciphertext)
 
     return output_path
 
 
 def decrypt_curta(curta_path: str) -> bytes:
-    """
-    Lê .curta, valida cabeçalho e desencripta.
-
-    Devolve bytes do vídeo original (NUNCA grava .mp4 em disco).
-    Lança ValueError se magic bytes ou versão inválidos.
-    Lança RuntimeError se chave errada ou dados corrompidos.
-    """
+    """Lê um ficheiro .curta, valida o cabeçalho e desencripta, devolvendo os bytes originais do vídeo."""
     with open(curta_path, "rb") as f:
         data = f.read()
 
@@ -114,10 +117,7 @@ def decrypt_curta(curta_path: str) -> bytes:
 
 
 def is_valid_curta(path: str) -> bool:
-    """
-    Lê apenas 5 bytes e verifica MAGIC + VERSION.
-    Devolve True se for .curta válido, False caso contrário.
-    """
+    """Verifica se um ficheiro é um .curta válido, lendo apenas os primeiros 5 bytes (MAGIC + VERSION)."""
     try:
         with open(path, "rb") as f:
             header = f.read(5)
@@ -127,11 +127,7 @@ def is_valid_curta(path: str) -> bool:
 
 
 def get_curta_info(path: str) -> dict:
-    """
-    Lê cabeçalho sem desencriptar.
-
-    Devolve: {valid, version, original_size, curta_size}
-    """
+    """Lê o cabeçalho de um ficheiro .curta sem o desencriptar e retorna metadados (válido, versão, tamanhos)."""
     try:
         with open(path, "rb") as f:
             data = f.read(HEADER_SIZE)

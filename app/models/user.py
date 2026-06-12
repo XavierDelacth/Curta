@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -9,6 +9,8 @@ from app.models.base import Base, utcnow
 
 
 class User(Base):
+    """Utilizador da plataforma — pode ser espectador, realizador ou admin."""
+
     __tablename__ = "users"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -20,6 +22,7 @@ class User(Base):
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
     atualizado_em: Mapped[datetime | None] = mapped_column(DateTime, onupdate=utcnow, nullable=True)
 
+    # Relações — cascade delete-orphan para limpar dados do user se for removido
     role_rel: Mapped["Role"] = relationship("Role", back_populates="utilizadores")
     curtas: Mapped[list["CurtaMetragem"]] = relationship("CurtaMetragem", back_populates="autor", cascade="all, delete-orphan")
     visualizacoes: Mapped[list["Visualizacao"]] = relationship("Visualizacao", back_populates="utilizador", cascade="all, delete-orphan")
@@ -37,6 +40,8 @@ class User(Base):
 
 
 class AccessToken(Base):
+    """Token JWT ativo — permite ao utilizador autenticar-se sem enviar credenciais."""
+
     __tablename__ = "access_tokens"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -54,6 +59,8 @@ class AccessToken(Base):
 
 
 class RecuperacaoPassword(Base):
+    """Pedido de reset de password — token temporário com validade e flag de uso."""
+
     __tablename__ = "recuperacao_password"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)

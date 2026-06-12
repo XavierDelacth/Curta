@@ -1,0 +1,136 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from fastapi.staticfiles import StaticFiles
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
+from sqlalchemy import select
+from starlette.middleware.base import BaseHTTPMiddleware
+
+from app.core.config import settings
+from app.core.logging import setup_logging
+from app.db.database import get_session_factory
+from app.api.v1.routes import admin, auth, users, curtas, lookup, streaming, download
+
+setup_logging()
+
+limiter = Limiter(key_func=get_remote_address, default_limits=["60/minute"])
+
+
+async def seed_roles():
+    """Insere na base de dados os papéis predefinidos (espectador, realizador, admin) se ainda não existirem."""
+    factory = get_session_factory()
+    async with factory() as session:
+        from app.models import Role
+        result = await session.execute(select(Role))
+        if result.first():
+            return
+        import uuid
+        roles = [
+            Role(id=uuid.uuid4(), nome="espectador", descricao="Utilizador comum que pode ver e pesquisar curtas"),
+            Role(id=uuid.uuid4(), nome="realizador", descricao="Pode criar, enviar e gerir as suas próprias curtas"),
+            Role(id=uuid.uuid4(), nome="admin", descricao="Acesso total ao sistema"),
+        ]
+        for role in roles:
+            session.add(role)
+        await session.commit()
+
+
+async def seed_categorias():
+    """Insere na base de dados as categorias predefinidas (Drama, Comédia, Terror, etc.) se ainda não existirem."""
+    factory = get_session_factory()
+    async with factory() as session:
+        from app.models import Categoria
+        result = await session.execute(select(Categoria))
+        if result.first():
+            return
+        import uuid
+        from datetime import datetime, timezone
+        categorias = [
+            Categoria(id=uuid.uuid4(), nome="Drama", descricao="Filmes dramáticos", criado_em=datetime.now(timezone.utc)),
+            Categoria(id=uuid.uuid4(), nome="Comédia", descricao="Filmes de comédia", criado_em=datetime.now(timezone.utc)),
+            Categoria(id=uuid.uuid4(), nome="Terror", descricao="Filmes de terror", criado_em=datetime.now(timezone.utc)),
+            Categoria(id=uuid.uuid4(), nome="Ficção Científica", descricao="Filmes de ficção científica", criado_em=datetime.now(timezone.utc)),
+            Categoria(id=uuid.uuid4(), nome="Documentário", descricao="Documentários", criado_em=datetime.now(timezone.utc)),
+            Categoria(id=uuid.uuid4(), nome="Animação", descricao="Filmes de animação", criado_em=datetime.now(timezone.utc)),
+        ]
+        for cat in categorias:
+            session.add(cat)
+        await session.commit()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Gerencia o ciclo de vida da aplicação: cria diretórios necessários e insere dados iniciais ao arrancar."""
+    import pathlib
+    for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR]:
+        pathlib.Path(d).mkdir(parents=True, exist_ok=True)
+
+    # Tabelas geridas pelo Alembic — não usar create_tables()
+    await seed_roles()
+    await seed_categorias()
+    yield
+
+
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    """Middleware que adiciona cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, etc.) a todas as respostas."""
+    async def dispatch(self, request: Request, call_next):
+        response: Response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-XSS-Protection"] = "1; mode=block"
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; "
+            "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            "img-src 'self' https://fastapi.tiangolo.com data:; "
+            "font-src 'self' data:; "
+            "connect-src 'self'"
+        )
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        return response
+
+
+app = FastAPI(
+    title="CurtaStream API",
+    description="Plataforma de Curtas-Metragens — Backend API",
+    version=settings.APP_VERSION,
+    lifespan=lifespan,
+    docs_url="/docs",
+    redoc_url="/redoc",
+)  # Instância principal da aplicação FastAPI com documentação interativa em /docs e /redoc.
+
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.ALLOWED_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+import pathlib
+pathlib.Path(settings.THUMBNAIL_DIR).mkdir(parents=True, exist_ok=True)
+app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")  # Disponibiliza as miniaturas estaticamente em /thumbnails.
+
+app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Autenticação"])
+app.include_router(admin.router,     prefix="/api/v1/admin",     tags=["Administração"])
+app.include_router(users.router,     prefix="/api/v1/users",     tags=["Utilizadores"])
+app.include_router(curtas.router,    prefix="/api/v1/curtas",    tags=["Curtas"])
+app.include_router(streaming.router, prefix="/api/v1/streaming", tags=["Streaming"])
+app.include_router(lookup.router,   prefix="/api/v1/lookup",   tags=["Lookup"])
+app.include_router(download.router,  prefix="/api/v1/download",  tags=["Download"])
+
+
+@app.get("/health", tags=["Sistema"])
+async def health():
+    """Endpoint de verificação de saúde da API — retorna o estado e a versão atual da aplicação."""
+    return {"status": "ok", "version": settings.APP_VERSION}

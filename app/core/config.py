@@ -1,8 +1,13 @@
-from pydantic_settings import BaseSettings
-from typing import List
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
     # ── Aplicação ────────────────────────────────────────────────────────────
     APP_NAME: str = "CurtaStream"
     APP_VERSION: str = "1.0.0"
@@ -39,16 +44,11 @@ class Settings(BaseSettings):
     THUMBNAIL_HEIGHT: int = 360     # altura da thumbnail em pixels
 
     # ── CORS – origens permitidas ─────────────────────────────────────────────
-    ALLOWED_ORIGINS: List[str] = [
+    ALLOWED_ORIGINS: list[str] = [
         "http://localhost:3000",
         "http://localhost:8080",
         "http://127.0.0.1:3000",
     ]
-
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        extra = "ignore"
 
 
 # instância global – importar em todo o projecto com:

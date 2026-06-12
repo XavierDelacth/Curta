@@ -9,6 +9,8 @@ from app.models.base import Base, utcnow
 
 
 class CurtaMetragem(Base):
+    """Entidade principal — uma curta-metragem com metadados, ficheiros e interações."""
+
     __tablename__ = "curtas_metragens"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -24,6 +26,7 @@ class CurtaMetragem(Base):
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
     atualizado_em: Mapped[datetime | None] = mapped_column(DateTime, onupdate=utcnow, nullable=True)
 
+    # Relações
     autor: Mapped["User"] = relationship("User", back_populates="curtas")
     categoria: Mapped["Categoria"] = relationship("Categoria", back_populates="curtas")
     media_assets: Mapped[list["MediaAsset"]] = relationship("MediaAsset", back_populates="curta", cascade="all, delete-orphan")
@@ -44,15 +47,20 @@ class CurtaMetragem(Base):
 
 
 class Tag(Base):
+    """Tags livres para descrever conteúdo das curtas (ex: "suspense", "premiado")."""
+
     __tablename__ = "tags"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     nome: Mapped[str] = mapped_column(String, unique=True, nullable=False)
 
+    # Relação N:N com curtas via tabela pivot curta_tags
     curtas: Mapped[list["CurtaMetragem"]] = relationship("CurtaMetragem", secondary="curta_tags", back_populates="tags")
 
 
 class CurtaTag(Base):
+    """Tabela pivot N:N entre curtas_metragens e tags."""
+
     __tablename__ = "curta_tags"
 
     curta_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("curtas_metragens.id", ondelete="CASCADE"), primary_key=True)
@@ -60,6 +68,12 @@ class CurtaTag(Base):
 
 
 class MediaAsset(Base):
+    """
+    Ficheiros de media associados a uma curta (original + comprimido).
+
+    Regista métricas de compressão: tamanhos, taxa e tempo de processamento.
+    """
+
     __tablename__ = "media_assets"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -84,6 +98,12 @@ class MediaAsset(Base):
 
 
 class StreamingVariante(Base):
+    """
+    Versão adaptativa para streaming HLS/DASH.
+
+    Cada variante tem uma resolução e bitrate específicos, apontando para o manifesto.
+    """
+
     __tablename__ = "streaming_variantes"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)

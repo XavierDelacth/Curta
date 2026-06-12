@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Numeric, String, Text, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -9,6 +9,8 @@ from app.models.base import Base, utcnow
 
 
 class Visualizacao(Base):
+    """Registo de visualização — anónimo ou autenticado, com percentagem e flag de contagem."""
+
     __tablename__ = "visualizacoes"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -28,6 +30,12 @@ class Visualizacao(Base):
 
 
 class Avaliacao(Base):
+    """
+    Like/dislike (ou reação) do utilizador a uma curta.
+
+    UniqueConstraint garante que cada user só avalia uma curta uma única vez.
+    """
+
     __tablename__ = "avaliacoes"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -47,6 +55,8 @@ class Avaliacao(Base):
 
 
 class Comentario(Base):
+    """Comentário textual numa curta — com soft delete (eliminado_em) em vez de remoção real."""
+
     __tablename__ = "comentarios"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -67,6 +77,12 @@ class Comentario(Base):
 
 
 class Favorito(Base):
+    """
+    Marcar curta como favorita.
+
+    UniqueConstraint impede duplicados — um user não pode favoritar a mesma curta duas vezes.
+    """
+
     __tablename__ = "favoritos"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -84,6 +100,8 @@ class Favorito(Base):
 
 
 class Download(Base):
+    """Registo de download de uma curta — suporta soft delete com eliminado_em."""
+
     __tablename__ = "downloads"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)

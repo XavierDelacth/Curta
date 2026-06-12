@@ -24,6 +24,9 @@ cryptography==43.0.1
 # ficheiros assíncronos
 aiofiles==24.1.0
 
+# rate limiting
+slowapi==0.1.9
+
 # testes
 pytest==8.3.3
 pytest-asyncio==0.24.0

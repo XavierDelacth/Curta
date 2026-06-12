@@ -1,9 +1,9 @@
 import asyncio
 import json
-import os
 import time
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -15,9 +15,10 @@ logger = get_logger(__name__)
 
 
 async def compress_video(input_path: str, output_path: str) -> dict:
-    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
+    """Comprime um ficheiro de vídeo utilizando FFmpeg e retorna métricas da compressão (tamanhos, taxa, tempo)."""
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
-    tamanho_original = os.path.getsize(input_path)
+    tamanho_original = Path(input_path).stat().st_size
     inicio = time.monotonic()
 
     proc = await asyncio.create_subprocess_exec(
@@ -32,7 +33,12 @@ async def compress_video(input_path: str, output_path: str) -> dict:
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
     )
-    _, stderr = await proc.communicate()
+    try:
+        _, stderr = await asyncio.wait_for(proc.communicate(), timeout=300)
+    except asyncio.TimeoutError:
+        proc.kill()
+        await proc.wait()
+        raise RuntimeError("FFmpeg compressão excedeu o tempo limite (300s)")
 
     if proc.returncode != 0:
         erro = stderr.decode(errors="replace")[-800:]
@@ -40,7 +46,7 @@ async def compress_video(input_path: str, output_path: str) -> dict:
         raise RuntimeError(f"Compressão FFmpeg falhou: {erro}")
 
     tempo = round(time.monotonic() - inicio, 2)
-    tamanho_comprimido = os.path.getsize(output_path)
+    tamanho_comprimido = Path(output_path).stat().st_size
     taxa = round((1 - tamanho_comprimido / tamanho_original) * 100, 2) if tamanho_original > 0 else 0.0
 
     logger.info(
@@ -59,7 +65,8 @@ async def compress_video(input_path: str, output_path: str) -> dict:
 
 
 async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5) -> str:
-    os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else ".", exist_ok=True)
+    """Gera uma miniatura (thumbnail) a partir de um vídeo num segundo específico, utilizando FFmpeg."""
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
     if not output_path.endswith(".jpg"):
         output_path = output_path + ".jpg"
@@ -75,7 +82,12 @@ async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
     )
-    _, stderr = await proc.communicate()
+    try:
+        _, stderr = await asyncio.wait_for(proc.communicate(), timeout=120)
+    except asyncio.TimeoutError:
+        proc.kill()
+        await proc.wait()
+        raise RuntimeError("FFmpeg thumbnail excedeu o tempo limite (120s)")
 
     if proc.returncode != 0:
         if segundo > 0:
@@ -89,6 +101,7 @@ async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5
 
 
 async def get_video_info(input_path: str) -> dict:
+    """Obtém metadados de um ficheiro de vídeo (duração, resolução, codec) utilizando ffprobe."""
     proc = await asyncio.create_subprocess_exec(
         "ffprobe",
         "-v", "quiet",
@@ -99,7 +112,12 @@ async def get_video_info(input_path: str) -> dict:
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
     )
-    stdout, stderr = await proc.communicate()
+    try:
+        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=30)
+    except asyncio.TimeoutError:
+        proc.kill()
+        await proc.wait()
+        raise RuntimeError("ffprobe excedeu o tempo limite (30s)")
 
     if proc.returncode != 0:
         erro = stderr.decode(errors="replace")[-500:]
@@ -148,6 +166,18 @@ async def criar_media_asset(
     tempo_processamento_ms: int | None,
     formato: str,
 ) -> MediaAsset:
+    """Cria e adiciona à base de dados um registo de ficheiro multimédia (MediaAsset) associado a uma curta-metragem."""
+    db: AsyncSession,
+    curta: CurtaMetragem,
+    tipo: str,
+    path_original: str,
+    path_comprimido: str | None,
+    tamanho_original: int,
+    tamanho_comprimido: int | None,
+    taxa_compressao: float | None,
+    tempo_processamento_ms: int | None,
+    formato: str,
+) -> MediaAsset:
     asset = MediaAsset(
         id=uuid.uuid4(),
         curta_id=curta.id,
@@ -167,6 +197,13 @@ async def criar_media_asset(
 
 
 async def criar_streaming_variante(
+    db: AsyncSession,
+    curta: CurtaMetragem,
+    resolucao: str,
+    bitrate_kbps: int,
+    path_manifest: str,
+) -> StreamingVariante:
+    """Cria e adiciona à base de dados um registo de variante de streaming para uma curta-metragem."""
     db: AsyncSession,
     curta: CurtaMetragem,
     resolucao: str,
