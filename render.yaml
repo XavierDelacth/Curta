@@ -1,0 +1,55 @@
+services:
+  - type: web
+    name: curta-backend
+    env: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: ./start.sh
+    envVars:
+      - key: APP_NAME
+        value: CurtaStream
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        sync: false
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: REFRESH_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: UPLOAD_DIR
+        value: /var/data/uploads/originals
+      - key: COMPRESSED_DIR
+        value: /var/data/uploads/compressed
+      - key: THUMBNAIL_DIR
+        value: /var/data/uploads/thumbnails
+      - key: CURTA_DIR
+        value: /var/data/uploads/curta
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "4096"
+      - key: VIDEO_CODEC
+        value: libx264
+      - key: VIDEO_CRF
+        value: "23"
+      - key: VIDEO_PRESET
+        value: medium
+      - key: AUDIO_CODEC
+        value: aac
+      - key: AUDIO_BITRATE
+        value: 128k
+      - key: THUMBNAIL_WIDTH
+        value: "640"
+      - key: THUMBNAIL_HEIGHT
+        value: "360"
+      - key: ALLOWED_ORIGINS
+        value: '["http://localhost:3000","http://localhost:8080"]'
+      - key: PYTHON_VERSION
+        value: 3.12.0
