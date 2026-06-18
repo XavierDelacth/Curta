@@ -32,9 +32,9 @@ async def _seed_roles(session):
     if result.first():
         return
     roles_data = {
-        "espectador": Role(id=uuid.uuid4(), nome="utilizador", descricao="Utilizador"),
-        "realizador": Role(id=uuid.uuid4(), nome="utilizador", descricao="Utilizador"),
-        "admin": Role(id=uuid.uuid4(), nome="administrador", descricao="Administrador"),
+        "espectador": Role(id=uuid.uuid4(), nome="espectador", descricao="Utilizador comum que pode ver e pesquisar curtas"),
+        "realizador": Role(id=uuid.uuid4(), nome="realizador", descricao="Pode criar, enviar e gerir as suas próprias curtas"),
+        "admin": Role(id=uuid.uuid4(), nome="admin", descricao="Acesso total ao sistema"),
     }
     for role in roles_data.values():
         session.add(role)
@@ -143,3 +143,4 @@ async def admin_token(client, db_session):
 @pytest_asyncio.fixture
 async def categoria_drama(db_session):
     """Fixture que retorna a categoria 'Drama' pré-criada na base de dados."""
+    return db_session.categorias.get("drama")

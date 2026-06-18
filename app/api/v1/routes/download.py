@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.responses import FileResponse
 
 from app.core.logging import get_logger
+from app.core.security import get_current_user
 from app.db.database import get_db
 from app.models import CurtaMetragem, Download
 from app.schemas.schemas import DownloadOut
@@ -20,7 +21,7 @@ logger = get_logger(__name__)
 async def iniciar_download(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
-    utilizador_id: uuid.UUID = Query(None),
+    current_user: dict = Depends(get_current_user),
 ):
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
@@ -31,7 +32,7 @@ async def iniciar_download(
 
     download = Download(
         id=uuid.uuid4(),
-        utilizador_id=utilizador_id or uuid.uuid4(),
+        utilizador_id=uuid.UUID(current_user["sub"]),
         curta_id=curta.id,
         descarregado_em=datetime.now(timezone.utc).replace(tzinfo=None),
     )
@@ -45,6 +46,7 @@ async def iniciar_download(
 async def descarregar_ficheiro(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
@@ -67,10 +69,10 @@ async def descarregar_ficheiro(
 @router.get("/", response_model=list[DownloadOut])
 async def listar_downloads(
     db: AsyncSession = Depends(get_db),
-    utilizador_id: uuid.UUID = Query(None),
+    current_user: dict = Depends(get_current_user),
 ):
     query = select(Download).order_by(Download.descarregado_em.desc())
-    if utilizador_id:
-        query = query.where(Download.utilizador_id == utilizador_id)
+    if current_user.get("role") != "admin":
+        query = query.where(Download.utilizador_id == uuid.UUID(current_user["sub"]))
     result = await db.execute(query)
     return result.scalars().all()

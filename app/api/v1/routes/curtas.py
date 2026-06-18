@@ -10,6 +10,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
 from app.core.logging import get_logger
+from app.core.security import get_current_user, require_realizador
 from app.db.database import get_db
 from app.models import CurtaMetragem, CurtaTag, SystemLog
 from app.schemas.schemas import CurtaCreate, CurtaOut, CurtaUpdate
@@ -74,7 +75,7 @@ async def listar_curtas(
 async def criar_curta(
     body: CurtaCreate,
     db: AsyncSession = Depends(get_db),
-    autor_id: uuid.UUID = Query(None),
+    current_user: dict = Depends(require_realizador),
 ):
     curta = CurtaMetragem(
         id=uuid.uuid4(),
@@ -82,7 +83,7 @@ async def criar_curta(
         descricao=body.descricao,
         categoria_id=body.categoria_id,
         status="rascunho",
-        autor_id=autor_id or uuid.uuid4(),
+        autor_id=uuid.UUID(current_user["sub"]),
         visualizacoes=0,
     )
     db.add(curta)
@@ -113,8 +114,15 @@ async def atualizar_curta(
     curta_id: uuid.UUID,
     body: CurtaUpdate,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     curta = await _get_curta_or_404(curta_id, db)
+
+    if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Apenas o autor pode editar esta curta",
+        )
 
     if body.titulo is not None:
         curta.titulo = body.titulo
@@ -134,8 +142,16 @@ async def atualizar_curta(
 async def eliminar_curta(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     curta = await _get_curta_or_404(curta_id, db)
+
+    if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Apenas o autor pode eliminar esta curta",
+        )
+
     await db.delete(curta)
 
 
@@ -146,6 +162,7 @@ async def upload_video(
     curta_id: uuid.UUID,
     file: UploadFile = File(...),
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_realizador),
 ):
     curta = await _get_curta_or_404(curta_id, db)
 
@@ -228,7 +245,7 @@ async def upload_video(
 
         log = SystemLog(
             id=uuid.uuid4(),
-            utilizador_id=uuid.UUID(user["sub"]),
+            utilizador_id=uuid.UUID(current_user["sub"]),
             tipo_evento="curta_publicada",
             descricao=f"Curta '{curta.titulo}' publicada com {compressao['taxa_compressao']:.1f}% de compressão",
             dados_extras={"curta_id": str(curta.id), "compressao": compressao["taxa_compressao"]},

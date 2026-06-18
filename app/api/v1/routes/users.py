@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.security import get_current_user, hash_password, verify_password
+from app.core.security import get_current_user, hash_password, require_admin, verify_password
 from app.db.database import get_db
 from app.models import User
 from app.schemas.schemas import PasswordChange, UserOut, UserUpdate
@@ -23,9 +23,19 @@ async def _get_user_or_404(user_id: str, db: AsyncSession) -> User:
 
 # ─── GET /me ─────────────────────────────────────────────────────────────────
 
+@router.get("/me", response_model=UserOut)
+async def obter_meu_perfil(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    user = await _get_user_or_404(current_user["sub"], db)
+    return user
+
+
 @router.get("/", response_model=list[UserOut])
 async def listar_utilizadores(
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
 ):
     result = await db.execute(select(User).options(selectinload(User.role_rel)))
     return result.scalars().all()
@@ -38,7 +48,14 @@ async def update_user(
     user_id: uuid.UUID,
     body: UserUpdate,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
+    if current_user["sub"] != str(user_id) and current_user.get("role") != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Não tens permissão para editar este utilizador",
+        )
+
     user = await _get_user_or_404(str(user_id), db)
 
     if body.email and body.email != user.email:
@@ -84,7 +101,7 @@ async def change_password(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    if current_user["sub"] != str(user_id) and current_user.get("role") != "administrador":
+    if current_user["sub"] != str(user_id) and current_user.get("role") != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Não tens permissão para alterar a password deste utilizador",

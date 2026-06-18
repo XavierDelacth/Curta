@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.logging import get_logger
+from app.core.security import require_admin
 from app.db.database import get_db
 from app.models import CurtaMetragem, SystemLog, User
 from app.schemas.schemas import UserOut
@@ -17,6 +18,7 @@ logger = get_logger(__name__)
 @router.get("/utilizadores", response_model=list[UserOut])
 async def listar_utilizadores(
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
 ):
     result = await db.execute(select(User).options(selectinload(User.role_rel)))
     return result.scalars().all()
@@ -26,6 +28,7 @@ async def listar_utilizadores(
 async def eliminar_curta_admin(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
 ):
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)

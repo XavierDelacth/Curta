@@ -3,8 +3,9 @@ import tempfile
 import uuid
 
 import pytest
+from sqlalchemy import select
 
-from app.models import CurtaMetragem
+from app.models import Categoria, CurtaMetragem
 
 
 async def _criar_curta_com_video(db_session, realizador_token, client) -> tuple:
@@ -15,6 +16,10 @@ async def _criar_curta_com_video(db_session, realizador_token, client) -> tuple:
     )
     autor_id = uuid.UUID(r.json()["id"])
 
+    result = await db_session.execute(select(Categoria))
+    categoria = result.scalars().first()
+    categoria_id = categoria.id if categoria else uuid.uuid4()
+
     video_file = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
     video_file.write(os.urandom(10 * 1024))
     video_file.close()
@@ -23,7 +28,7 @@ async def _criar_curta_com_video(db_session, realizador_token, client) -> tuple:
         id=uuid.uuid4(),
         titulo="Curta Streaming Teste",
         descricao="Streaming test",
-        categoria_id=uuid.uuid4(),
+        categoria_id=categoria_id,
         status="publicado",
         autor_id=autor_id,
         video_path=video_file.name,

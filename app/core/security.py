@@ -129,7 +129,7 @@ async def require_realizador(
         async def criar_curta(user: dict = Depends(require_realizador)):
             ...
     """
-    if current_user.get("role") not in ("utilizador", "administrador"):
+    if current_user.get("role") not in ("realizador", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Apenas realizadores podem executar esta acção",

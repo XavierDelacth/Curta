@@ -1,38 +1,17 @@
 # CurtaStream API — Deploy no Render
 
-## Stack
+## Project Details
 
-- **Framework:** FastAPI (Python 3.12)
-- **Servidor:** Uvicorn
-- **Base de Dados:** PostgreSQL + asyncpg
+- **Framework:** FastAPI (Python)
+- **Server:** Uvicorn
+- **Database:** PostgreSQL + asyncpg
 - **Migrations:** Alembic
-- **Autenticação:** JWT (python-jose)
+- **Auth:** JWT (python-jose)
 - **Rate Limiting:** SlowAPI
 
-## Estrutura do Projeto
-
-```
-curta_backend/
-├── app/
-│   ├── api/v1/routes/   # Rotas (auth, users, curtas, admin, streaming, download, lookup)
-│   ├── core/            # Configuração, logging
-│   ├── db/              # Sessão da base de dados
-│   ├── models/          # SQLAlchemy models
-│   ├── schemas/         # Pydantic schemas
-│   ├── services/        # Lógica de negócio
-│   └── utils/           # Utilitários
-├── alembic/             # Migrations
-├── main.py              # Entry point da aplicação
-├── requirements.txt     # Dependências
-├── runtime.txt          # Versão do Python
-├── render.yaml          # Configuração Blueprint do Render
-└── start.sh             # Script de inicialização
-```
-
-## Ficheiros de Configuração para Render
+## Important Files Created/Modified
 
 ### `render.yaml`
-
 ```yaml
 services:
   - type: web
@@ -53,79 +32,124 @@ services:
         sync: false
       - key: ALLOWED_ORIGINS
         sync: false
-      # ... restantes variáveis com valores default
 ```
 
 ### `start.sh`
-
 ```bash
 #!/usr/bin/env bash
 set -e
-alembic upgrade head                          # corre migrações
-exec uvicorn main:app --host 0.0.0.0 --port "${PORT:-8000}"  # inicia servidor
+alembic upgrade head
+exec uvicorn main:app --host 0.0.0.0 --port "${PORT:-8000}"
 ```
 
-## Passos para Deploy
+### `app/core/config.py` — Key fix: `DATABASE_URL` validator
+The config automatically:
+- Adds `+asyncpg` if missing from URL
+- Strips libpq query params (`sslmode`, `channel_binding`) that asyncpg doesn't accept
+- SSL is passed via `connect_args` in `app/db/database.py`
 
-### 1. Push para GitHub/GitLab
+### `app/db/database.py` — Key fix: SSL
+```python
+connect_args={"ssl": "require"}
+```
 
+### `alembic/env.py` — Key fix: SSL for migrations
+```python
+connect_args={"ssl": "require"}
+```
+
+## Steps to Deploy
+
+### 1. Push code to GitHub
 ```bash
 git add .
-git commit -m "Adiciona config para Render"
+git commit -m "Deploy config"
 git push
 ```
 
-### 2. Criar PostgreSQL no Render
+### 2. Create PostgreSQL on Render
+- Go to Render Dashboard → **New** → **PostgreSQL**
+- Choose region (same as web service)
+- After creation, copy the **Internal Database URL**
+- It looks like: `postgresql://user:password@host:port/dbname`
+- This URL is used in the next step
 
-- Dashboard → New → PostgreSQL
-- Guardar a **Internal Database URL**
-
-### 3. Criar Web Service no Render
-
-- Dashboard → New → Web Service
-- Ligar ao repositório
-- **Root Directory:** (vazio)
+### 3. Create Web Service on Render
+- Go to Render Dashboard → **New** → **Web Service**
+- Connect your GitHub repository
+- **Root Directory:** (leave empty)
+- **Runtime:** Python 3
 - **Build Command:** `pip install -r requirements.txt`
 - **Start Command:** `./start.sh`
 - **Plan:** Free
 
-### 4. Environment Variables (definir manualmente no Dashboard)
+### 4. Set Environment Variables (in Web Service settings)
 
-| Key | Value |
-|-----|-------|
-| `SECRET_KEY` | `python -c "import secrets; print(secrets.token_hex(32))"` |
-| `ENCRYPTION_KEY` | Exactamente 32 caracteres |
-| `DATABASE_URL` | Internal DB URL + `+asyncpg` (ex: `postgresql+asyncpg://...`) |
-| `ALLOWED_ORIGINS` | `["https://teu-frontend.vercel.app"]` |
-| `DEBUG` | `false` |
+| Key | Value | Notes |
+|-----|-------|-------|
+| `DATABASE_URL` | `postgresql://user:pass@host:port/dbname` | Internal DB URL from step 2 (without `+asyncpg`, without `?sslmode=require`) |
+| `SECRET_KEY` | `python -c "import secrets; print(secrets.token_hex(32))"` | Generate a secure key |
+| `ENCRYPTION_KEY` | exactly 32 characters | e.g. `umaChaveMuitoForteCom32carac!` |
+| `ALLOWED_ORIGINS` | `["https://your-frontend.vercel.app"]` | Your frontend domain |
+| `DEBUG` | `false` | |
 
-### 5. (Opcional) Usar Render Blueprint
+### 5. Deploy
+- Click **Create Web Service** or **Manual Deploy** → **Deploy latest commit**
+- Wait for build and deploy
+- Check **Logs** if there are errors
 
-Se preferir configurar tudo por código, ligar o Blueprint:
+## Troubleshooting Errors We Fixed
 
-- Render Dashboard → Blueprint → Connect repository
-- O `render.yaml` é lido automaticamente
-- Apenas as variáveis marcadas com `sync: false` precisam de ser preenchidas manualmente
+1. **pydantic-core build fail** → Updated pydantic from 2.9.2 to 2.13.4 (Python 3.14 wheel)
+2. **asyncpg build fail** → Updated asyncpg from 0.29.0 to 0.31.0 (Python 3.14 wheel)
+3. **SQLAlchemy typing.Union error** → Updated SQLAlchemy from 2.0.36 to 2.0.50 (Python 3.14 support)
+4. **psycopg2 not found** → Added validator to add `+asyncpg` to URL automatically
+5. **sslmode/channel_binding unexpected kwargs** → Strip libpq query params from URL
+6. **SSL required** → Pass `ssl="require"` via `connect_args`
+7. **Password auth failed** → User must create Render PostgreSQL and set correct `DATABASE_URL`
 
-## Notas Importantes
+## Project Structure
+```
+curta_backend/
+├── app/
+│   ├── api/v1/routes/   (auth, users, curtas, admin, streaming, download, lookup)
+│   ├── core/            (config, logging)
+│   ├── db/              (database session)
+│   ├── models/          (SQLAlchemy models)
+│   ├── schemas/         (Pydantic schemas)
+│   ├── services/        (business logic)
+│   └── utils/           (utilities)
+├── alembic/             (migrations)
+├── main.py              (entry point)
+├── requirements.txt
+├── runtime.txt
+├── render.yaml
+└── start.sh
+```
 
-- **FFmpeg** pode não estar disponível no plano free. Se o processamento de vídeo falhar, considera um plano superior (Starter ~$7/mês) ou um serviço externo.
-- **Uploads** são perdidos em cada deploy (filesystem efémero). Para persistência, usa Cloudinary/S3 ou um Render Disk.
-- **Logs** estão disponíveis no Dashboard do Render em Logs.
-- O **health check** está em `/health`.
+## What to Tell Claude
 
-## Comandos Úteis (local)
+Send Claude this message:
 
-```bash
-# Instalar dependências
-pip install -r requirements.txt
+```
+Help me deploy this FastAPI project on Render.
 
-# Correr migrações
-alembic upgrade head
+GitHub repo: https://github.com/XavierDelacth/Curta
 
-# Iniciar servidor local
-uvicorn main:app --reload
+Steps I need to do:
+1. Create a PostgreSQL database on Render
+2. Create a Web Service connected to my repo
+3. Set environment variables:
+   - DATABASE_URL (the Internal DB URL from Render PostgreSQL)
+   - SECRET_KEY (secure random key)
+   - ENCRYPTION_KEY (32 chars)
+   - ALLOWED_ORIGINS (frontend domain)
+   - DEBUG (false)
 
-# Testes
-pytest
+Build Command: pip install -r requirements.txt
+Start Command: ./start.sh
+Root Directory: (empty)
+
+The project uses Python with FastAPI, SQLAlchemy async, asyncpg, Alembic.
+The config already has validators to handle asyncpg compatibility.
 ```
