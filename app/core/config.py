@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator
 
 
 class Settings(BaseSettings):
@@ -26,6 +27,13 @@ class Settings(BaseSettings):
 
     # ── Base de dados ─────────────────────────────────────────────────────────
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/curtastream"
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def ensure_asyncpg(cls, v: str) -> str:
+        if v.startswith("postgresql://") and "+asyncpg" not in v:
+            v = v.replace("postgresql://", "postgresql+asyncpg://", 1)
+        return v
 
     # ── Armazenamento de ficheiros ────────────────────────────────────────────
     UPLOAD_DIR: str = "uploads/originals"       # vídeos originais recebidos

@@ -1,97 +1,103 @@
-Checking out commit e84e56f999fe5b261042b40833185f1976720b1b in branch main
-==> Using Python version 3.14.3 (default)
-==> Docs on specifying a Python version: https://render.com/docs/python-version
-==> Installing Python version 3.14.3...
-==> Using Poetry version 2.1.3 (default)
-==> Docs on specifying a Poetry version: https://render.com/docs/poetry-version
-==> Running build command 'pip install -r requirements.txt'...
-Collecting fastapi==0.115.0 (from -r requirements.txt (line 2))
-  Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
-Collecting uvicorn==0.30.6 (from uvicorn[standard]==0.30.6->-r requirements.txt (line 3))
-  Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
-Collecting sqlalchemy==2.0.36 (from -r requirements.txt (line 6))
-  Downloading SQLAlchemy-2.0.36-py3-none-any.whl.metadata (9.7 kB)
-Collecting asyncpg==0.29.0 (from -r requirements.txt (line 7))
-  Downloading asyncpg-0.29.0.tar.gz (820 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 820.5/820.5 kB 8.1 MB/s  0:00:00
-  Installing build dependencies: started
-  Installing build dependencies: finished with status 'done'
-  Getting requirements to build wheel: started
-  Getting requirements to build wheel: finished with status 'done'
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'done'
-Collecting alembic==1.13.3 (from -r requirements.txt (line 8))
-  Downloading alembic-1.13.3-py3-none-any.whl.metadata (7.4 kB)
-Collecting pydantic==2.9.2 (from -r requirements.txt (line 11))
-  Downloading pydantic-2.9.2-py3-none-any.whl.metadata (149 kB)
-Collecting pydantic-settings==2.5.2 (from -r requirements.txt (line 12))
-  Downloading pydantic_settings-2.5.2-py3-none-any.whl.metadata (3.5 kB)
-Collecting python-jose==3.3.0 (from python-jose[cryptography]==3.3.0->-r requirements.txt (line 16))
-  Downloading python_jose-3.3.0-py2.py3-none-any.whl.metadata (5.4 kB)
-Collecting passlib==1.7.4 (from passlib[bcrypt]==1.7.4->-r requirements.txt (line 17))
-  Downloading passlib-1.7.4-py2.py3-none-any.whl.metadata (1.7 kB)
-Collecting bcrypt==4.0.1 (from -r requirements.txt (line 18))
-  Downloading bcrypt-4.0.1-cp36-abi3-manylinux_2_28_x86_64.whl.metadata (9.0 kB)
-Collecting python-multipart==0.0.12 (from -r requirements.txt (line 19))
-  Downloading python_multipart-0.0.12-py3-none-any.whl.metadata (1.9 kB)
-Collecting cryptography==43.0.1 (from -r requirements.txt (line 22))
-  Downloading cryptography-43.0.1-cp39-abi3-manylinux_2_28_x86_64.whl.metadata (5.4 kB)
-Collecting aiofiles==24.1.0 (from -r requirements.txt (line 25))
-  Downloading aiofiles-24.1.0-py3-none-any.whl.metadata (10 kB)
-Collecting slowapi==0.1.9 (from -r requirements.txt (line 28))
-  Downloading slowapi-0.1.9-py3-none-any.whl.metadata (3.0 kB)
-Collecting pytest==8.3.3 (from -r requirements.txt (line 31))
-  Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
-Collecting pytest-asyncio==0.24.0 (from -r requirements.txt (line 32))
-  Downloading pytest_asyncio-0.24.0-py3-none-any.whl.metadata (3.9 kB)
-Collecting httpx==0.27.2 (from -r requirements.txt (line 33))
-  Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
-Collecting aiosqlite==0.20.0 (from -r requirements.txt (line 34))
-  Downloading aiosqlite-0.20.0-py3-none-any.whl.metadata (4.3 kB)
-Collecting pytest-cov==5.0.0 (from -r requirements.txt (line 35))
-  Downloading pytest_cov-5.0.0-py3-none-any.whl.metadata (27 kB)
-Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 2))
-  Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
-Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->-r requirements.txt (line 2))
-  Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
-Collecting annotated-types>=0.6.0 (from pydantic==2.9.2->-r requirements.txt (line 11))
-  Downloading annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
-Collecting pydantic-core==2.23.4 (from pydantic==2.9.2->-r requirements.txt (line 11))
-  Downloading pydantic_core-2.23.4.tar.gz (402 kB)
-  Installing build dependencies: started
-  Installing build dependencies: finished with status 'done'
-  Getting requirements to build wheel: started
-  Getting requirements to build wheel: finished with status 'done'
-  Preparing metadata (pyproject.toml): started
-  Preparing metadata (pyproject.toml): finished with status 'error'
-  error: subprocess-exited-with-error
-  
-  × Preparing metadata (pyproject.toml) did not run successfully.
-  │ exit code: 1
-  ╰─> [14 lines of output]
-          Updating crates.io index
-      warning: failed to write cache, path: /usr/local/cargo/registry/index/index.crates.io-1949cf8c6b5b557f/.cache/3/h/hex, error: Read-only file system (os error 30)
-       Downloading crates ...
-        Downloaded hex v0.4.3
-      error: failed to create directory `/usr/local/cargo/registry/cache/index.crates.io-1949cf8c6b5b557f`
-      
-      Caused by:
-        Read-only file system (os error 30)
-      💥 maturin failed
-        Caused by: Cargo metadata failed. Does your crate compile with `cargo build`?
-        Caused by: `cargo metadata` exited with an error:
-      Error running maturin: Command '['maturin', 'pep517', 'write-dist-info', '--metadata-directory', '/tmp/pip-modern-metadata-tmsv2892', '--interpreter', '/opt/render/project/src/.venv/bin/python3.14']' returned non-zero exit status 1.
-      Checking for Rust toolchain....
-      Running `maturin pep517 write-dist-info --metadata-directory /tmp/pip-modern-metadata-tmsv2892 --interpreter /opt/render/project/src/.venv/bin/python3.14`
-      [end of output]
-  
-  note: This error originates from a subprocess, and is likely not a problem with pip.
-[notice] A new release of pip is available: 25.3 -> 26.1.2
-[notice] To update, run: pip install --upgrade pip
-error: metadata-generation-failed
-× Encountered error while generating package metadata.
-╰─> pydantic-core
-note: This is an issue with the package mentioned above, not pip.
-hint: See above for details.
-==> Build failed 😞
-==> Common ways to troubleshoot your deploy: https://render.com/docs/troubleshooting-deploys
+2026-06-18T16:50:30.864315752Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-06-18T16:50:30.865439743Z Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-06-18T16:50:30.866521812Z Using cached starlette-0.38.6-py3-none-any.whl (71 kB)
+2026-06-18T16:50:30.867726184Z Using cached anyio-4.14.0-py3-none-any.whl (123 kB)
+2026-06-18T16:50:30.869006098Z Using cached annotated_types-0.7.0-py3-none-any.whl (13 kB)
+2026-06-18T16:50:30.87016608Z Using cached cffi-2.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (219 kB)
+2026-06-18T16:50:30.871460044Z Using cached click-8.4.1-py3-none-any.whl (116 kB)
+2026-06-18T16:50:30.872718538Z Using cached coverage-7.14.1-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (253 kB)
+2026-06-18T16:50:30.874059514Z Using cached ecdsa-0.19.2-py2.py3-none-any.whl (150 kB)
+2026-06-18T16:50:30.875328488Z Using cached email_validator-2.3.0-py3-none-any.whl (35 kB)
+2026-06-18T16:50:30.87651263Z Using cached dnspython-2.8.0-py3-none-any.whl (331 kB)
+2026-06-18T16:50:30.888460012Z Downloading greenlet-3.5.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (663 kB)
+2026-06-18T16:50:31.145968966Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 663.2/663.2 kB 1.6 MB/s  0:00:00
+2026-06-18T16:50:31.147359613Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+2026-06-18T16:50:31.148493244Z Using cached httptools-0.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (481 kB)
+2026-06-18T16:50:31.149969753Z Using cached idna-3.18-py3-none-any.whl (65 kB)
+2026-06-18T16:50:31.151107974Z Using cached limits-5.8.0-py3-none-any.whl (60 kB)
+2026-06-18T16:50:31.152220654Z Using cached deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+2026-06-18T16:50:31.153305033Z Using cached wrapt-2.2.1-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (167 kB)
+2026-06-18T16:50:31.154476945Z Using cached packaging-26.2-py3-none-any.whl (100 kB)
+2026-06-18T16:50:31.155620075Z Using cached python_dotenv-1.2.2-py3-none-any.whl (22 kB)
+2026-06-18T16:50:31.156712465Z Using cached pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (794 kB)
+2026-06-18T16:50:31.158423351Z Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-06-18T16:50:31.15952473Z Using cached typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+2026-06-18T16:50:31.160613599Z Using cached typing_inspection-0.4.2-py3-none-any.whl (14 kB)
+2026-06-18T16:50:31.161714609Z Using cached uvloop-0.22.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.3 MB)
+2026-06-18T16:50:31.171368179Z Using cached watchfiles-1.2.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (453 kB)
+2026-06-18T16:50:31.174841752Z Using cached websockets-16.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (185 kB)
+2026-06-18T16:50:31.17625917Z Using cached certifi-2026.6.17-py3-none-any.whl (133 kB)
+2026-06-18T16:50:31.177432652Z Using cached iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-06-18T16:50:31.178500971Z Using cached mako-1.3.12-py3-none-any.whl (78 kB)
+2026-06-18T16:50:31.179662942Z Using cached markupsafe-3.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-06-18T16:50:31.180781542Z Using cached pyasn1-0.6.3-py3-none-any.whl (83 kB)
+2026-06-18T16:50:31.181914842Z Using cached pycparser-3.0-py3-none-any.whl (48 kB)
+2026-06-18T16:50:31.183047183Z Using cached rsa-4.9.1-py3-none-any.whl (34 kB)
+2026-06-18T16:50:31.184121292Z Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-06-18T16:50:31.343169998Z Installing collected packages: passlib, wrapt, websockets, uvloop, typing-extensions, sniffio, six, pyyaml, python-multipart, python-dotenv, pycparser, pyasn1, pluggy, packaging, MarkupSafe, iniconfig, idna, httptools, h11, greenlet, dnspython, coverage, click, certifi, bcrypt, asyncpg, annotated-types, aiofiles, uvicorn, typing-inspection, sqlalchemy, rsa, pytest, pydantic-core, Mako, httpcore, email-validator, ecdsa, deprecated, cffi, anyio, aiosqlite, watchfiles, starlette, python-jose, pytest-cov, pytest-asyncio, pydantic, limits, httpx, cryptography, alembic, slowapi, pydantic-settings, fastapi
+2026-06-18T16:50:37.462819271Z 
+2026-06-18T16:50:37.468236797Z Successfully installed Mako-1.3.12 MarkupSafe-3.0.3 aiofiles-24.1.0 aiosqlite-0.20.0 alembic-1.13.3 annotated-types-0.7.0 anyio-4.14.0 asyncpg-0.31.0 bcrypt-4.0.1 certifi-2026.6.17 cffi-2.0.0 click-8.4.1 coverage-7.14.1 cryptography-43.0.1 deprecated-1.3.1 dnspython-2.8.0 ecdsa-0.19.2 email-validator-2.3.0 fastapi-0.115.0 greenlet-3.5.2 h11-0.16.0 httpcore-1.0.9 httptools-0.8.0 httpx-0.27.2 idna-3.18 iniconfig-2.3.0 limits-5.8.0 packaging-26.2 passlib-1.7.4 pluggy-1.6.0 pyasn1-0.6.3 pycparser-3.0 pydantic-2.13.4 pydantic-core-2.46.4 pydantic-settings-2.5.2 pytest-8.3.3 pytest-asyncio-0.24.0 pytest-cov-5.0.0 python-dotenv-1.2.2 python-jose-3.3.0 python-multipart-0.0.12 pyyaml-6.0.3 rsa-4.9.1 six-1.17.0 slowapi-0.1.9 sniffio-1.3.1 sqlalchemy-2.0.50 starlette-0.38.6 typing-extensions-4.15.0 typing-inspection-0.4.2 uvicorn-0.30.6 uvloop-0.22.1 watchfiles-1.2.0 websockets-16.0 wrapt-2.2.1
+2026-06-18T16:50:37.473650523Z 
+2026-06-18T16:50:37.473661333Z [notice] A new release of pip is available: 25.3 -> 26.1.2
+2026-06-18T16:50:37.473665913Z [notice] To update, run: pip install --upgrade pip
+2026-06-18T16:50:39.307244104Z ==> Uploading build...
+2026-06-18T16:50:44.578980118Z ==> Uploaded in 2.8s. Compression took 2.4s
+2026-06-18T16:50:44.64117003Z ==> Build successful 🎉
+2026-06-18T16:50:54.681899089Z ==> Deploying...
+2026-06-18T16:50:54.771150811Z ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+2026-06-18T16:51:04.243572784Z ==> Running './start.sh'
+2026-06-18T16:51:23.830926011Z ==> Exited with status 1
+2026-06-18T16:51:23.833500878Z ==> Common ways to troubleshoot your deploy: https://render.com/docs/troubleshooting-deploys
+2026-06-18T16:51:16.041855308Z Traceback (most recent call last):
+2026-06-18T16:51:16.043395048Z   File "/opt/render/project/src/.venv/bin/alembic", line 7, in <module>
+2026-06-18T16:51:16.043414428Z     sys.exit(main())
+2026-06-18T16:51:16.043418208Z              ~~~~^^
+2026-06-18T16:51:16.043421359Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/alembic/config.py", line 636, in main
+2026-06-18T16:51:16.043425608Z     CommandLine(prog=prog).main(argv=argv)
+2026-06-18T16:51:16.043428208Z     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+2026-06-18T16:51:16.043430709Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/alembic/config.py", line 626, in main
+2026-06-18T16:51:16.043434339Z     self.run_cmd(cfg, options)
+2026-06-18T16:51:16.043438309Z     ~~~~~~~~~~~~^^^^^^^^^^^^^^
+2026-06-18T16:51:16.043442599Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/alembic/config.py", line 603, in run_cmd
+2026-06-18T16:51:16.043446809Z     fn(
+2026-06-18T16:51:16.043450949Z     ~~^
+2026-06-18T16:51:16.043455019Z         config,
+2026-06-18T16:51:16.043458799Z         ^^^^^^^
+2026-06-18T16:51:16.043463519Z         *[getattr(options, k, None) for k in positional],
+2026-06-18T16:51:16.043467549Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-06-18T16:51:16.04347174Z         **{k: getattr(options, k, None) for k in kwarg},
+2026-06-18T16:51:16.043475769Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-06-18T16:51:16.043478269Z     )
+2026-06-18T16:51:16.04348153Z     ^
+2026-06-18T16:51:16.04348406Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/alembic/command.py", line 406, in upgrade
+2026-06-18T16:51:16.04348658Z     script.run_env()
+2026-06-18T16:51:16.04348902Z     ~~~~~~~~~~~~~~^^
+2026-06-18T16:51:16.04349139Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/alembic/script/base.py", line 586, in run_env
+2026-06-18T16:51:16.04349416Z     util.load_python_file(self.dir, "env.py")
+2026-06-18T16:51:16.04349674Z     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+2026-06-18T16:51:16.04349973Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/alembic/util/pyfiles.py", line 95, in load_python_file
+2026-06-18T16:51:16.04350217Z     module = load_module_py(module_id, path)
+2026-06-18T16:51:16.04350465Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/alembic/util/pyfiles.py", line 113, in load_module_py
+2026-06-18T16:51:16.04350708Z     spec.loader.exec_module(module)  # type: ignore
+2026-06-18T16:51:16.04350949Z     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+2026-06-18T16:51:16.043512Z   File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+2026-06-18T16:51:16.04351449Z   File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+2026-06-18T16:51:16.04351687Z   File "/opt/render/project/src/alembic/env.py", line 64, in <module>
+2026-06-18T16:51:16.04351928Z     run_migrations_online()
+2026-06-18T16:51:16.04352169Z     ~~~~~~~~~~~~~~~~~~~~~^^
+2026-06-18T16:51:16.04352713Z   File "/opt/render/project/src/alembic/env.py", line 48, in run_migrations_online
+2026-06-18T16:51:16.04352969Z     connectable = create_async_engine(
+2026-06-18T16:51:16.043532101Z         config.get_main_option("sqlalchemy.url"),
+2026-06-18T16:51:16.043534551Z         poolclass=pool.NullPool,
+2026-06-18T16:51:16.043536951Z     )
+2026-06-18T16:51:16.043553781Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/ext/asyncio/engine.py", line 120, in create_async_engine
+2026-06-18T16:51:16.043556601Z     sync_engine = _create_engine(url, **kw)
+2026-06-18T16:51:16.043574031Z   File "<string>", line 2, in create_engine
+2026-06-18T16:51:16.043576742Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/util/deprecations.py", line 281, in warned
+2026-06-18T16:51:16.043579222Z     return fn(*args, **kwargs)  # type: ignore[no-any-return]
+2026-06-18T16:51:16.043581722Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/engine/create.py", line 617, in create_engine
+2026-06-18T16:51:16.043584202Z     dbapi = dbapi_meth(**dbapi_args)
+2026-06-18T16:51:16.043586672Z   File "/opt/render/project/src/.venv/lib/python3.14/site-packages/sqlalchemy/dialects/postgresql/psycopg2.py", line 697, in import_dbapi
+2026-06-18T16:51:16.043589222Z     import psycopg2
+2026-06-18T16:51:16.043599322Z ModuleNotFoundError: No module named 'psycopg2'
+2026-06-18T16:51:30.204096641Z ==> Running './start.sh'
