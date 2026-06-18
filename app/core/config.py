@@ -33,6 +33,16 @@ class Settings(BaseSettings):
     def ensure_asyncpg(cls, v: str) -> str:
         if v.startswith("postgresql://") and "+asyncpg" not in v:
             v = v.replace("postgresql://", "postgresql+asyncpg://", 1)
+        # asyncpg não aceita sslmode (parâmetro do libpq)
+        from urllib.parse import urlparse, urlencode, parse_qs
+        parsed = urlparse(v)
+        qs = parse_qs(parsed.query, keep_blank_values=True)
+        qs.pop("sslmode", None)
+        qs.pop("ssl", None)
+        if qs:
+            v = v.replace("?" + parsed.query, "?" + urlencode(qs, doseq=True))
+        else:
+            v = v.replace("?" + parsed.query, "")
         return v
 
     # ── Armazenamento de ficheiros ────────────────────────────────────────────
