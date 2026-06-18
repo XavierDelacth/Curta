@@ -34,6 +34,7 @@ class Settings(BaseSettings):
         if v.startswith("postgresql://") and "+asyncpg" not in v:
             v = v.replace("postgresql://", "postgresql+asyncpg://", 1)
         # asyncpg não aceita parâmetros libpq (sslmode, channel_binding, etc.)
+        # o SSL é passado via connect_args no create_async_engine
         if "?" in v:
             v = v[: v.index("?")]
         return v
