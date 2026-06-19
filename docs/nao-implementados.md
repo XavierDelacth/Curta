@@ -32,20 +32,20 @@
 | 16 | RF28 | Apresentar progresso da reprodução | (check) `PUT /{curta_id}/progress` e `GET /{curta_id}/progress` em `streaming.py` |
 | 17 | RF04 | Recuperação de password através do e-mail | Model `RecuperacaoPassword` existe, **sem endpoint** |
 
-## Prioridade Média — Administração
+## Prioridade Média — Administração (check)
 
 | Prio | Código | Descrição | Estado |
 |------|--------|-----------|--------|
-| 18 | RF54 | Visualizar logs de atividade | **Sem endpoint admin** |
-| 19 | RF55 | Filtrar logs por utilizador, data e tipo de evento | **Sem endpoint admin** |
-| 20 | RF50 | Bloquear e desbloquear utilizadores | **Sem endpoint admin** |
-| 21 | RF53 | Gerir permissões e papéis | Models `Permission`/`RolePermission` existem, **sem endpoint** |
-| 22 | RF56 | Dashboard com estatísticas | **Não implementado** |
-| 23 | RF57 | Estatísticas de utilizadores registados | **Não implementado** |
-| 24 | RF58 | Estatísticas de uploads realizados | **Não implementado** |
-| 25 | RF59 | Estatísticas de visualizações | **Não implementado** |
-| 26 | RF60 | Estatísticas de downloads | **Não implementado** |
-| 27 | RF61 | Estatísticas de gostos e não gostos | **Não implementado** |
+| 18 | RF54 | Visualizar logs de atividade | (check) `GET /api/v1/admin/logs` |
+| 19 | RF55 | Filtrar logs por utilizador, data e tipo de evento | (check) `GET /api/v1/admin/logs?utilizador_id=&tipo_evento=&data_inicio=&data_fim=` |
+| 20 | RF50 | Bloquear e desbloquear utilizadores | (check) `PUT /api/v1/admin/utilizadores/{id}/bloquear` e `/desbloquear` |
+| 21 | RF53 | Gerir permissões e papéis | (check) `GET/POST /api/v1/admin/papeis`, `GET/POST /api/v1/admin/permissoes`, `GET/PUT /api/v1/admin/papeis/{id}/permissoes` |
+| 22 | RF56 | Dashboard com estatísticas | (check) `GET /api/v1/admin/dashboard` |
+| 23 | RF57 | Estatísticas de utilizadores registados | (check) Incluído no `GET /api/v1/admin/dashboard` |
+| 24 | RF58 | Estatísticas de uploads realizados | (check) Incluído no `GET /api/v1/admin/dashboard` |
+| 25 | RF59 | Estatísticas de visualizações | (check) Incluído no `GET /api/v1/admin/dashboard` |
+| 26 | RF60 | Estatísticas de downloads | (check) Incluído no `GET /api/v1/admin/dashboard` |
+| 27 | RF61 | Estatísticas de gostos e não gostos | (check) Incluído no `GET /api/v1/admin/dashboard` |
 
 ## Prioridade Baixa — Extra
 

@@ -269,6 +269,72 @@ class DownloadOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
+# ─── Administração ───────────────────────────────────────────────────────────
+
+class SystemLogOut(BaseModel):
+    """Esquema de saída para representar um evento de log do sistema."""
+    id: UUID
+    utilizador_id: Optional[UUID] = None
+    tipo_evento: str
+    descricao: Optional[str] = None
+    dados_extras: Optional[dict] = None
+    ip_address: Optional[str] = None
+    criado_em: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class LogFilterParams(BaseModel):
+    """Esquema de filtros para a listagem de logs do sistema."""
+    utilizador_id: Optional[UUID] = None
+    tipo_evento: Optional[str] = None
+    data_inicio: Optional[datetime] = None
+    data_fim: Optional[datetime] = None
+    limite: int = 50
+    offset: int = 0
+
+
+class PermissionOut(BaseModel):
+    """Esquema de saída para representar uma permissão do sistema."""
+    id: UUID
+    recurso: str
+    acao: str
+
+    model_config = {"from_attributes": True}
+
+
+class PermissionCreate(BaseModel):
+    """Esquema de entrada para criar uma nova permissão."""
+    recurso: str
+    acao: str
+
+
+class RoleCreate(BaseModel):
+    """Esquema de entrada para criar um novo papel (role)."""
+    nome: str
+    descricao: Optional[str] = None
+
+
+class RolePermissionUpdate(BaseModel):
+    """Esquema de entrada para associar permissões a um papel."""
+    permission_ids: List[UUID]
+
+
+class DashboardStats(BaseModel):
+    """Esquema de saída com as estatísticas do dashboard de administração."""
+    total_utilizadores: int
+    total_curtas: int
+    total_visualizacoes: int
+    total_downloads: int
+    total_gostos: int
+    total_nao_gostos: int
+    total_comentarios: int
+    utilizadores_ativos: int
+    utilizadores_bloqueados: int
+    curtas_publicadas: int
+    curtas_rascunho: int
+
+
 # ─── Saúde ───────────────────────────────────────────────────────────────────
 
 class LogoutResponse(BaseModel):

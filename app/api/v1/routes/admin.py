@@ -1,19 +1,28 @@
 import uuid
+from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.logging import get_logger
 from app.core.security import require_admin
 from app.db.database import get_db
-from app.models import CurtaMetragem, SystemLog, User
-from app.schemas.schemas import UserOut
+from app.models import (
+    Avaliacao, Comentario, CurtaMetragem, Download, Permission,
+    Role, RolePermission, SystemLog, User, Visualizacao,
+)
+from app.schemas.schemas import (
+    DashboardStats, LogFilterParams, PermissionCreate, PermissionOut,
+    RoleCreate, RoleOut, RolePermissionUpdate, SystemLogOut, UserOut,
+)
 
 router = APIRouter()
 logger = get_logger(__name__)
 
+
+# ─── Utilizadores (RF49, RF50) ──────────────────────────────────────────────
 
 @router.get("/utilizadores", response_model=list[UserOut])
 async def listar_utilizadores(
@@ -23,6 +32,70 @@ async def listar_utilizadores(
     result = await db.execute(select(User).options(selectinload(User.role_rel)))
     return result.scalars().all()
 
+
+@router.put("/utilizadores/{utilizador_id}/bloquear", response_model=UserOut)
+async def bloquear_utilizador(
+    utilizador_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(
+        select(User).where(User.id == utilizador_id)
+    )
+    user = result.scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Utilizador não encontrado")
+
+    if user.status == "bloqueado":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Utilizador já está bloqueado")
+
+    user.status = "bloqueado"
+
+    log = SystemLog(
+        id=uuid.uuid4(),
+        utilizador_id=uuid.UUID(current_user["sub"]),
+        tipo_evento="utilizador_bloqueado",
+        descricao=f"Utilizador '{user.email}' ({user.id}) bloqueado",
+        dados_extras={"utilizador_id": str(user.id), "email": user.email},
+    )
+    db.add(log)
+    await db.flush()
+    logger.info("Utilizador %s bloqueado", user.id)
+    return user
+
+
+@router.put("/utilizadores/{utilizador_id}/desbloquear", response_model=UserOut)
+async def desbloquear_utilizador(
+    utilizador_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(
+        select(User).where(User.id == utilizador_id)
+    )
+    user = result.scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Utilizador não encontrado")
+
+    if user.status == "ativo":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Utilizador já está ativo")
+
+    user.status = "ativo"
+
+    log = SystemLog(
+        id=uuid.uuid4(),
+        utilizador_id=uuid.UUID(current_user["sub"]),
+        tipo_evento="utilizador_desbloqueado",
+        descricao=f"Utilizador '{user.email}' ({user.id}) desbloqueado",
+        dados_extras={"utilizador_id": str(user.id), "email": user.email},
+    )
+    db.add(log)
+    await db.flush()
+    logger.info("Utilizador %s desbloqueado", user.id)
+    return user
+
+
+# ─── Curtas (RF51, RF52) ────────────────────────────────────────────────────
 
 @router.delete("/curtas/{curta_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def eliminar_curta_admin(
@@ -41,10 +114,203 @@ async def eliminar_curta_admin(
 
     log = SystemLog(
         id=uuid.uuid4(),
-        utilizador_id=uuid.uuid4(),
+        utilizador_id=uuid.UUID(current_user["sub"]),
         tipo_evento="curta_eliminada_admin",
         descricao=f"Curta '{curta.titulo}' ({curta_id}) eliminada",
         dados_extras={"curta_id": str(curta_id), "titulo": curta.titulo},
     )
     db.add(log)
+    await db.flush()
     logger.info("Curta %s eliminada", curta_id)
+
+
+# ─── Papéis / Permissões (RF53) ─────────────────────────────────────────────
+
+@router.get("/papeis", response_model=list[RoleOut])
+async def listar_papeis(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(select(Role))
+    return result.scalars().all()
+
+
+@router.post("/papeis", response_model=RoleOut, status_code=status.HTTP_201_CREATED)
+async def criar_papel(
+    body: RoleCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(select(Role).where(Role.nome == body.nome))
+    if result.scalar_one_or_none():
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Papel já existe")
+
+    role = Role(
+        id=uuid.uuid4(),
+        nome=body.nome,
+        descricao=body.descricao,
+        criado_em=datetime.now(timezone.utc).replace(tzinfo=None),
+    )
+    db.add(role)
+    await db.flush()
+    logger.info("Papel '%s' criado", body.nome)
+    return role
+
+
+@router.get("/permissoes", response_model=list[PermissionOut])
+async def listar_permissoes(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(select(Permission))
+    return result.scalars().all()
+
+
+@router.post("/permissoes", response_model=PermissionOut, status_code=status.HTTP_201_CREATED)
+async def criar_permissao(
+    body: PermissionCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(
+        select(Permission).where(
+            Permission.recurso == body.recurso,
+            Permission.acao == body.acao,
+        )
+    )
+    if result.scalar_one_or_none():
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Permissão já existe")
+
+    permission = Permission(
+        id=uuid.uuid4(),
+        recurso=body.recurso,
+        acao=body.acao,
+    )
+    db.add(permission)
+    await db.flush()
+    logger.info("Permissão '%s:%s' criada", body.recurso, body.acao)
+    return permission
+
+
+@router.get("/papeis/{role_id}/permissoes", response_model=list[PermissionOut])
+async def listar_permissoes_do_papel(
+    role_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(
+        select(Role).where(Role.id == role_id)
+    )
+    if not result.scalar_one_or_none():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Papel não encontrado")
+
+    result = await db.execute(
+        select(Permission)
+        .join(RolePermission, RolePermission.permission_id == Permission.id)
+        .where(RolePermission.role_id == role_id)
+    )
+    return result.scalars().all()
+
+
+@router.put("/papeis/{role_id}/permissoes", response_model=list[PermissionOut])
+async def atribuir_permissoes_ao_papel(
+    role_id: uuid.UUID,
+    body: RolePermissionUpdate,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    result = await db.execute(select(Role).where(Role.id == role_id))
+    if not result.scalar_one_or_none():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Papel não encontrado")
+
+    await db.execute(
+        RolePermission.__table__.delete().where(RolePermission.role_id == role_id)
+    )
+
+    for perm_id in body.permission_ids:
+        db.add(RolePermission(role_id=role_id, permission_id=perm_id))
+
+    await db.flush()
+    logger.info("Permissões atualizadas para o papel %s", role_id)
+
+    result = await db.execute(
+        select(Permission)
+        .join(RolePermission, RolePermission.permission_id == Permission.id)
+        .where(RolePermission.role_id == role_id)
+    )
+    return result.scalars().all()
+
+
+# ─── Logs (RF54, RF55) ──────────────────────────────────────────────────────
+
+@router.get("/logs", response_model=list[SystemLogOut])
+async def listar_logs(
+    utilizador_id: uuid.UUID | None = Query(None, alias="utilizador_id"),
+    tipo_evento: str | None = Query(None, alias="tipo_evento"),
+    data_inicio: datetime | None = Query(None, alias="data_inicio"),
+    data_fim: datetime | None = Query(None, alias="data_fim"),
+    limite: int = Query(50, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    query = select(SystemLog).order_by(SystemLog.criado_em.desc())
+
+    if utilizador_id:
+        query = query.where(SystemLog.utilizador_id == utilizador_id)
+    if tipo_evento:
+        query = query.where(SystemLog.tipo_evento == tipo_evento)
+    if data_inicio:
+        query = query.where(SystemLog.criado_em >= data_inicio)
+    if data_fim:
+        query = query.where(SystemLog.criado_em <= data_fim)
+
+    query = query.offset(offset).limit(limite)
+    result = await db.execute(query)
+    return result.scalars().all()
+
+
+# ─── Dashboard / Estatísticas (RF56–RF61) ──────────────────────────────────
+
+@router.get("/dashboard", response_model=DashboardStats)
+async def dashboard(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    total_utilizadores = await db.scalar(select(func.count(User.id)))
+    total_curtas = await db.scalar(select(func.count(CurtaMetragem.id)))
+    total_visualizacoes = await db.scalar(select(func.count(Visualizacao.id)))
+    total_downloads = await db.scalar(select(func.count(Download.id)))
+    total_gostos = await db.scalar(
+        select(func.count(Avaliacao.id)).where(Avaliacao.tipo == "gosto")
+    )
+    total_nao_gostos = await db.scalar(
+        select(func.count(Avaliacao.id)).where(Avaliacao.tipo == "nao_gosto")
+    )
+    total_comentarios = await db.scalar(select(func.count(Comentario.id)))
+    utilizadores_ativos = await db.scalar(
+        select(func.count(User.id)).where(User.status == "ativo")
+    )
+    utilizadores_bloqueados = await db.scalar(
+        select(func.count(User.id)).where(User.status == "bloqueado")
+    )
+    curtas_publicadas = await db.scalar(
+        select(func.count(CurtaMetragem.id)).where(CurtaMetragem.status == "publicado")
+    )
+    curtas_rascunho = await db.scalar(
+        select(func.count(CurtaMetragem.id)).where(CurtaMetragem.status == "rascunho")
+    )
+
+    return DashboardStats(
+        total_utilizadores=total_utilizadores or 0,
+        total_curtas=total_curtas or 0,
+        total_visualizacoes=total_visualizacoes or 0,
+        total_downloads=total_downloads or 0,
+        total_gostos=total_gostos or 0,
+        total_nao_gostos=total_nao_gostos or 0,
+        total_comentarios=total_comentarios or 0,
+        utilizadores_ativos=utilizadores_ativos or 0,
+        utilizadores_bloqueados=utilizadores_bloqueados or 0,
+        curtas_publicadas=curtas_publicadas or 0,
+        curtas_rascunho=curtas_rascunho or 0,
+    )
