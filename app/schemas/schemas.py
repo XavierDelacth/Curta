@@ -28,6 +28,7 @@ class RegisterRequest(BaseModel):
     @field_validator("senha")
     @classmethod
     def senha_minima(cls, v: str) -> str:
+        """Valida que a senha tem pelo menos 8 caracteres."""
         if len(v) < 8:
             raise ValueError("A senha deve ter pelo menos 8 caracteres")
         return v
@@ -73,6 +74,7 @@ class PasswordChange(BaseModel):
     @field_validator("nova_senha")
     @classmethod
     def senha_minima(cls, v: str) -> str:
+        """Valida que a nova senha tem pelo menos 8 caracteres."""
         if len(v) < 8:
             raise ValueError("A nova senha deve ter pelo menos 8 caracteres")
         return v
@@ -265,6 +267,7 @@ class DownloadOut(BaseModel):
     utilizador_id: UUID
     curta_id: UUID
     descarregado_em: datetime
+    eliminado_em: Optional[datetime] = None
 
     model_config = {"from_attributes": True}
 
@@ -333,6 +336,15 @@ class DashboardStats(BaseModel):
     utilizadores_bloqueados: int
     curtas_publicadas: int
     curtas_rascunho: int
+
+
+# ─── Extra ────────────────────────────────────────────────────────────────────
+
+class DecryptedResponse(BaseModel):
+    """Esquema de saída para a resposta de desencriptação de uma curta."""
+    mensagem: str
+    tamanho_bytes: int
+    curta_id: UUID
 
 
 # ─── Saúde ───────────────────────────────────────────────────────────────────

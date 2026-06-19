@@ -10,6 +10,7 @@ from app.core.config import settings
 
 
 class Base(DeclarativeBase):
+    """Classe base declarativa para todos os modelos SQLAlchemy."""
     pass
 
 

@@ -23,6 +23,7 @@ logger = get_logger(__name__)
 
 
 async def _get_curta_or_404(curta_id: uuid.UUID, db: AsyncSession) -> CurtaMetragem:
+    """Busca curta por ID. Lança 404 se não existir."""
     result = await db.execute(select(CurtaMetragem).where(CurtaMetragem.id == curta_id))
     curta = result.scalar_one_or_none()
     if not curta:
@@ -43,6 +44,7 @@ async def avaliar_curta(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Atribui ou altera uma avaliação (gosto/nao_gosto) numa curta."""
     await _get_curta_or_404(curta_id, db)
 
     if body.tipo not in AVAILABLE_TIPOS:
@@ -86,6 +88,7 @@ async def obter_avaliacoes(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Retorna o sumário de avaliações (total gostos, não gostos e avaliação do utilizador)."""
     await _get_curta_or_404(curta_id, db)
 
     result = await db.execute(
@@ -122,6 +125,7 @@ async def criar_comentario(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Adiciona um comentário a uma curta."""
     await _get_curta_or_404(curta_id, db)
 
     comentario = Comentario(
@@ -141,6 +145,7 @@ async def listar_comentarios(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Lista os comentários ativos (não eliminados) de uma curta."""
     await _get_curta_or_404(curta_id, db)
 
     result = await db.execute(
@@ -158,6 +163,7 @@ async def eliminar_comentario(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Elimina (soft-delete) um comentário. Apenas o autor ou admin."""
     await _get_curta_or_404(curta_id, db)
 
     result = await db.execute(
@@ -190,6 +196,7 @@ async def adicionar_favorito(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Adiciona uma curta aos favoritos do utilizador."""
     await _get_curta_or_404(curta_id, db)
 
     utilizador_id = uuid.UUID(current_user["sub"])
@@ -222,6 +229,7 @@ async def remover_favorito(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Remove uma curta dos favoritos do utilizador."""
     utilizador_id = uuid.UUID(current_user["sub"])
     result = await db.execute(
         select(Favorito).where(
@@ -240,6 +248,7 @@ async def listar_favoritos(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Lista as curtas favoritas do utilizador autenticado."""
     result = await db.execute(
         select(Favorito)
         .where(Favorito.utilizador_id == uuid.UUID(current_user["sub"]))

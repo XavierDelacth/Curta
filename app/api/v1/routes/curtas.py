@@ -34,6 +34,7 @@ logger = get_logger(__name__)
 
 
 async def _get_curta_or_404(curta_id: uuid.UUID, db: AsyncSession) -> CurtaMetragem:
+    """Busca curta por ID com media_assets e streaming_variantes. Lança 404 se não existir."""
     result = await db.execute(
         select(CurtaMetragem)
         .where(CurtaMetragem.id == curta_id)
@@ -60,6 +61,7 @@ async def listar_curtas(
     offset: int = Query(0, ge=0),
     db: AsyncSession = Depends(get_db),
 ):
+    """Lista curtas com filtros opcionais (categoria, título, tag, data) e ordenação."""
     query = (
         select(CurtaMetragem)
         .options(selectinload(CurtaMetragem.media_assets), selectinload(CurtaMetragem.streaming_variantes))
@@ -98,6 +100,7 @@ async def criar_curta(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_realizador),
 ):
+    """Cria uma nova curta-metragem em estado 'rascunho' com as tags indicadas."""
     curta = CurtaMetragem(
         id=uuid.uuid4(),
         titulo=body.titulo,
@@ -125,6 +128,7 @@ async def obter_curta(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
 ):
+    """Retorna os detalhes de uma curta-metragem pelo ID."""
     return await _get_curta_or_404(curta_id, db)
 
 
@@ -137,6 +141,7 @@ async def atualizar_curta(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Atualiza os campos da curta (apenas o autor ou admin pode alterar)."""
     curta = await _get_curta_or_404(curta_id, db)
 
     if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") != "admin":
@@ -165,6 +170,7 @@ async def eliminar_curta(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Elimina uma curta-metragem (apenas o autor ou admin)."""
     curta = await _get_curta_or_404(curta_id, db)
 
     if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") != "admin":
@@ -185,6 +191,7 @@ async def upload_video(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_realizador),
 ):
+    """Faz upload, valida, comprime, gera thumbnail, encripta (.curta) e publica a curta."""
     curta = await _get_curta_or_404(curta_id, db)
 
     try:

@@ -14,6 +14,7 @@ router = APIRouter()
 
 
 async def _get_user_or_404(user_id: str, db: AsyncSession) -> User:
+    """Busca utilizador por ID. Lança 404 se não existir."""
     result = await db.execute(select(User).where(User.id == uuid.UUID(user_id)))
     user = result.scalar_one_or_none()
     if not user:
@@ -28,6 +29,7 @@ async def obter_meu_perfil(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Retorna o perfil do utilizador autenticado."""
     user = await _get_user_or_404(current_user["sub"], db)
     return user
 
@@ -37,6 +39,7 @@ async def listar_utilizadores(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Lista todos os utilizadores (apenas admin)."""
     result = await db.execute(select(User).options(selectinload(User.role_rel)))
     return result.scalars().all()
 
@@ -50,6 +53,7 @@ async def update_user(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Atualiza o nome e/ou email de um utilizador (próprio ou admin)."""
     if current_user["sub"] != str(user_id) and current_user.get("role") != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
@@ -82,6 +86,7 @@ async def change_my_password(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Altera a password do próprio utilizador."""
     user_id = uuid.UUID(current_user["sub"])
     user = await _get_user_or_404(str(user_id), db)
 
@@ -101,6 +106,7 @@ async def change_password(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Altera a password de um utilizador (próprio ou admin)."""
     if current_user["sub"] != str(user_id) and current_user.get("role") != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

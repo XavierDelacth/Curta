@@ -1,18 +1,23 @@
+import asyncio
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 import aiofiles
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.responses import FileResponse, StreamingResponse
 
+from app.core.config import settings
 from app.core.logging import get_logger
 from app.core.security import get_current_user
 from app.db.database import get_db
 from app.models import CurtaMetragem, SystemLog, Visualizacao
-from app.schemas.schemas import VisualizacaoCreate, VisualizacaoOut
+from app.schemas.schemas import DecryptedResponse, VisualizacaoCreate, VisualizacaoOut
+from app.services.encryption import decrypt_curta
+from app.utils.files import build_output_path
 
 router = APIRouter()
 logger = get_logger(__name__)
@@ -27,6 +32,7 @@ async def stream_video(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Faz streaming do vídeo com suporte a Range Requests (partial content)."""
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
     )
@@ -77,6 +83,7 @@ async def stream_video(
     content_length = end - start + 1
 
     async def iterfile():
+        """Lê o ficheiro em chunks a partir do offset inicial até ao fim do range."""
         async with aiofiles.open(video_path, "rb") as f:
             await f.seek(start)
             remaining = content_length
@@ -110,6 +117,7 @@ async def atualizar_progresso(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Atualiza o progresso de visualização. Contabiliza visualização se >= 80%."""
     result = await db.execute(select(CurtaMetragem).where(CurtaMetragem.id == curta_id))
     curta = result.scalar_one_or_none()
     if not curta:
@@ -154,6 +162,7 @@ async def obter_progresso(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Retorna o progresso de visualização do utilizador para esta curta."""
     result = await db.execute(
         select(Visualizacao).where(
             Visualizacao.utilizador_id == uuid.UUID(current_user["sub"]),
@@ -164,3 +173,63 @@ async def obter_progresso(
     if not viz:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Progresso não encontrado")
     return viz
+
+
+# ─── Histórico de Visualizações (RF07) ──────────────────────────────────────
+
+
+@router.get("/historico", response_model=list[VisualizacaoOut])
+async def historico_visualizacoes(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Retorna o histórico de conteúdos assistidos pelo utilizador autenticado."""
+    result = await db.execute(
+        select(Visualizacao)
+        .where(Visualizacao.utilizador_id == uuid.UUID(current_user["sub"]))
+        .order_by(Visualizacao.assistido_em.desc())
+    )
+    return result.scalars().all()
+
+
+# ─── Descompressão .curta (RF22) ─────────────────────────────────────────────
+
+
+@router.get("/{curta_id}/decrypt")
+async def descomprimir_curta(
+    curta_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Desencripta um ficheiro .curta e devolve o vídeo original para reprodução."""
+    result = await db.execute(
+        select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
+    )
+    curta = result.scalar_one_or_none()
+    if not curta:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
+
+    if not curta.video_path:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta sem vídeo")
+
+    curta_path = build_output_path(settings.CURTA_DIR, curta.video_path, ".curta")
+    if not Path(curta_path).exists():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ficheiro .curta não encontrado")
+
+    try:
+        video_bytes = await asyncio.to_thread(decrypt_curta, curta_path)
+    except Exception as exc:
+        logger.error("Falha na desencriptação da curta %s: %s", curta_id, exc)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Falha na desencriptação: {exc}",
+        )
+
+    return Response(
+        content=video_bytes,
+        media_type="video/mp4",
+        headers={
+            "Content-Disposition": f'inline; filename="{curta.titulo}.mp4"',
+            "Content-Length": str(len(video_bytes)),
+        },
+    )

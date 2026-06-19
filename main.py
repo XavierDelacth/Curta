@@ -82,6 +82,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     """Middleware que adiciona cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, etc.)
      a todas as respostas."""
     async def dispatch(self, request: Request, call_next):
+        """Adiciona cabeçalhos de segurança a todas as respostas HTTP."""
         response: Response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"

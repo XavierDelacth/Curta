@@ -3,6 +3,8 @@ from pydantic import field_validator
 
 
 class Settings(BaseSettings):
+    """Configurações da aplicação carregadas via variáveis de ambiente ou ficheiro .env."""
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -31,6 +33,7 @@ class Settings(BaseSettings):
     @field_validator("DATABASE_URL")
     @classmethod
     def ensure_asyncpg(cls, v: str) -> str:
+        """Garante que a URL usa o driver asyncpg para PostgreSQL assíncrono."""
         if v.startswith("postgresql://") and "+asyncpg" not in v:
             v = v.replace("postgresql://", "postgresql+asyncpg://", 1)
         # asyncpg não aceita parâmetros libpq (sslmode, channel_binding, etc.)

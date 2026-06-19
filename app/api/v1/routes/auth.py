@@ -30,6 +30,7 @@ logger = get_logger(__name__)
 
 
 async def _get_role_name(db: AsyncSession, role_id: uuid.UUID) -> str:
+    """Retorna o nome do role a partir do ID, ou 'espectador' como fallback."""
     result = await db.execute(select(Role.nome).where(Role.id == role_id))
     role = result.scalar_one_or_none()
     return role or "espectador"
@@ -37,6 +38,8 @@ async def _get_role_name(db: AsyncSession, role_id: uuid.UUID) -> str:
 
 @router.post("/register", response_model=TokenResponse)
 async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
+    """Regista um novo utilizador e retorna tokens de acesso e refresh."""
+    result = await db.execute(select(User).where(User.email == body.email))
     result = await db.execute(select(User).where(User.email == body.email))
     if result.scalar_one_or_none():
         raise HTTPException(
@@ -68,6 +71,7 @@ async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
 
 @router.post("/login", response_model=TokenResponse)
 async def login(body: LoginRequest, db: AsyncSession = Depends(get_db)):
+    """Autentica o utilizador e devolve tokens. Regista tentativas falhadas nos logs."""
     result = await db.execute(select(User).where(User.email == body.email))
     user = result.scalar_one_or_none()
 
@@ -101,11 +105,13 @@ async def login(body: LoginRequest, db: AsyncSession = Depends(get_db)):
 
 @router.post("/logout", response_model=LogoutResponse)
 async def logout():
+    """Termina a sessão do utilizador (stateless — o cliente descarta o token)."""
     return LogoutResponse()
 
 
 @router.post("/refresh", response_model=TokenResponse)
 async def refresh(body: RefreshRequest, db: AsyncSession = Depends(get_db)):
+    """Gera novos tokens a partir de um refresh token válido."""
     payload = decode_token(body.refresh_token)
 
     if payload.get("type") != "refresh":

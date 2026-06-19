@@ -17,12 +17,29 @@ router = APIRouter()
 logger = get_logger(__name__)
 
 
+# ─── Listar Downloads (RF38 — estático antes de paramétricos) ──────────────
+
+
+@router.get("/", response_model=list[DownloadOut])
+async def listar_downloads(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Lista os downloads não eliminados do utilizador (ou todos se for admin)."""
+    query = select(Download).where(Download.eliminado_em.is_(None)).order_by(Download.descarregado_em.desc())
+    if current_user.get("role") != "admin":
+        query = query.where(Download.utilizador_id == uuid.UUID(current_user["sub"]))
+    result = await db.execute(query)
+    return result.scalars().all()
+
+
 @router.post("/{curta_id}", response_model=DownloadOut, status_code=status.HTTP_201_CREATED)
 async def iniciar_download(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Regista um pedido de download para a curta indicada."""
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
     )
@@ -48,6 +65,7 @@ async def descarregar_ficheiro(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
+    """Descarrega o ficheiro de vídeo comprimido da curta."""
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
     )
@@ -66,13 +84,26 @@ async def descarregar_ficheiro(
     )
 
 
-@router.get("/", response_model=list[DownloadOut])
-async def listar_downloads(
+# ─── Remover Download (RF39) ───────────────────────────────────────────────
+
+
+@router.delete("/{curta_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def remover_download(
+    curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    query = select(Download).order_by(Download.descarregado_em.desc())
-    if current_user.get("role") != "admin":
-        query = query.where(Download.utilizador_id == uuid.UUID(current_user["sub"]))
-    result = await db.execute(query)
-    return result.scalars().all()
+    """Remove (soft-delete) um download da lista de conteúdos do utilizador."""
+    result = await db.execute(
+        select(Download).where(
+            Download.utilizador_id == uuid.UUID(current_user["sub"]),
+            Download.curta_id == curta_id,
+            Download.eliminado_em.is_(None),
+        )
+    )
+    download = result.scalar_one_or_none()
+    if not download:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Download não encontrado")
+
+    download.eliminado_em = datetime.now(timezone.utc).replace(tzinfo=None)
+    logger.info("Download removido: curta %s pelo utilizador %s", curta_id, current_user["sub"])

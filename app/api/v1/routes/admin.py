@@ -29,6 +29,7 @@ async def listar_utilizadores(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Lista todos os utilizadores registados (apenas admin)."""
     result = await db.execute(select(User).options(selectinload(User.role_rel)))
     return result.scalars().all()
 
@@ -39,6 +40,7 @@ async def bloquear_utilizador(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Bloqueia um utilizador, impedindo-o de autenticar-se."""
     result = await db.execute(
         select(User).where(User.id == utilizador_id)
     )
@@ -70,6 +72,7 @@ async def desbloquear_utilizador(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Reativa um utilizador previamente bloqueado."""
     result = await db.execute(
         select(User).where(User.id == utilizador_id)
     )
@@ -103,6 +106,7 @@ async def eliminar_curta_admin(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Elimina qualquer curta-metragem (acção administrativa)."""
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
     )
@@ -131,6 +135,7 @@ async def listar_papeis(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Lista todos os papéis (roles) do sistema."""
     result = await db.execute(select(Role))
     return result.scalars().all()
 
@@ -141,6 +146,7 @@ async def criar_papel(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Cria um novo papel (role) no sistema."""
     result = await db.execute(select(Role).where(Role.nome == body.nome))
     if result.scalar_one_or_none():
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Papel já existe")
@@ -162,6 +168,7 @@ async def listar_permissoes(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Lista todas as permissões disponíveis no sistema."""
     result = await db.execute(select(Permission))
     return result.scalars().all()
 
@@ -172,6 +179,7 @@ async def criar_permissao(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Cria uma nova permissão atómica (recurso + acção)."""
     result = await db.execute(
         select(Permission).where(
             Permission.recurso == body.recurso,
@@ -198,6 +206,7 @@ async def listar_permissoes_do_papel(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Lista as permissões atribuídas a um papel específico."""
     result = await db.execute(
         select(Role).where(Role.id == role_id)
     )
@@ -219,6 +228,7 @@ async def atribuir_permissoes_ao_papel(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Substitui todas as permissões de um papel pelas indicadas."""
     result = await db.execute(select(Role).where(Role.id == role_id))
     if not result.scalar_one_or_none():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Papel não encontrado")
@@ -254,6 +264,7 @@ async def listar_logs(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Lista os logs de atividade com filtros opcionais (utilizador, tipo, data)."""
     query = select(SystemLog).order_by(SystemLog.criado_em.desc())
 
     if utilizador_id:
@@ -277,6 +288,7 @@ async def dashboard(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(require_admin),
 ):
+    """Retorna estatísticas gerais do sistema para o dashboard administrativo."""
     total_utilizadores = await db.scalar(select(func.count(User.id)))
     total_curtas = await db.scalar(select(func.count(CurtaMetragem.id)))
     total_visualizacoes = await db.scalar(select(func.count(Visualizacao.id)))

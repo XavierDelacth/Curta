@@ -238,3 +238,74 @@ async def test_obter_progresso_inexistente(client, realizador_token):
         headers={"Authorization": f"Bearer {realizador_token}"},
     )
     assert r.status_code == 404
+
+
+# ─── Histórico de Visualizações (RF07) ─────────────────────────────────────
+
+
+@pytest.mark.asyncio
+async def test_historico_visualizacoes_vazio(client, realizador_token):
+    """Testa que o histórico de visualizações está vazio para um utilizador sem visualizações."""
+    r = await client.get(
+        "/api/v1/streaming/historico",
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 200
+    assert r.json() == []
+
+
+@pytest.mark.asyncio
+async def test_historico_visualizacoes_retorna_resultados(client, realizador_token, categoria_drama):
+    """Testa que o histórico de visualizações retorna as curtas assistidas."""
+    r = await client.post(
+        "/api/v1/curtas/",
+        json={"titulo": "Historico Teste", "descricao": "Teste", "categoria_id": str(categoria_drama.id)},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    curta_id = r.json()["id"]
+
+    await client.put(
+        f"/api/v1/streaming/{curta_id}/progress",
+        json={"percentagem_assistida": 100.0},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+
+    r = await client.get(
+        "/api/v1/streaming/historico",
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 200
+    data = r.json()
+    assert len(data) >= 1
+    assert data[0]["curta_id"] == curta_id
+
+
+# ─── Descompressão .curta (RF22) ────────────────────────────────────────────
+
+
+@pytest.mark.asyncio
+async def test_descomprimir_curta_inexistente(client, realizador_token):
+    """Testa que descomprimir uma curta que não existe retorna 404."""
+    r = await client.get(
+        f"/api/v1/streaming/{uuid.uuid4()}/decrypt",
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 404
+    assert "não encontrada" in r.json()["detail"].lower()
+
+
+@pytest.mark.asyncio
+async def test_descomprimir_curta_sem_ficheiro(client, realizador_token, categoria_drama):
+    """Testa que descomprimir uma curta sem ficheiro .curta associado retorna 404."""
+    r = await client.post(
+        "/api/v1/curtas/",
+        json={"titulo": "Sem Video", "descricao": "Teste", "categoria_id": str(categoria_drama.id)},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    curta_id = r.json()["id"]
+
+    r = await client.get(
+        f"/api/v1/streaming/{curta_id}/decrypt",
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 404
