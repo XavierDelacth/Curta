@@ -144,7 +144,7 @@ async def require_admin(
     Dependência: garante que o utilizador autenticado tem role 'admin'.
     Lança HTTP 403 caso contrário.
     """
-    if current_user.get("role") != "administrador":
+    if current_user.get("role") != "admin":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Acesso reservado a administradores",

@@ -12,7 +12,7 @@ from app.core.config import settings
 from app.core.logging import get_logger
 from app.core.security import get_current_user, require_realizador
 from app.db.database import get_db
-from app.models import CurtaMetragem, CurtaTag, SystemLog
+from app.models import CurtaMetragem, CurtaTag, SystemLog, Tag
 from app.schemas.schemas import CurtaCreate, CurtaOut, CurtaUpdate
 from app.services.compression import (
     compress_video,
@@ -51,6 +51,11 @@ async def _get_curta_or_404(curta_id: uuid.UUID, db: AsyncSession) -> CurtaMetra
 async def listar_curtas(
     categoria_id: Optional[uuid.UUID] = Query(None),
     status: Optional[str] = Query(None),
+    titulo: Optional[str] = Query(None, description="Filtrar por título (pesquisa parcial)"),
+    tag: Optional[str] = Query(None, description="Filtrar por etiqueta (nome)"),
+    data_inicio: Optional[datetime] = Query(None, description="Filtrar por data de publicação (início)"),
+    data_fim: Optional[datetime] = Query(None, description="Filtrar por data de publicação (fim)"),
+    ordenar: Optional[str] = Query(None, description="Ordenar por: criado_em, titulo, popularidade"),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
     db: AsyncSession = Depends(get_db),
@@ -63,7 +68,23 @@ async def listar_curtas(
         query = query.where(CurtaMetragem.categoria_id == categoria_id)
     if status:
         query = query.where(CurtaMetragem.status == status)
-    query = query.offset(offset).limit(limit).order_by(CurtaMetragem.criado_em.desc())
+    if titulo:
+        query = query.where(CurtaMetragem.titulo.ilike(f"%{titulo}%"))
+    if tag:
+        query = query.where(CurtaMetragem.tags.any(Tag.nome.ilike(f"%{tag}%")))
+    if data_inicio:
+        query = query.where(CurtaMetragem.publicado_em >= data_inicio)
+    if data_fim:
+        query = query.where(CurtaMetragem.publicado_em <= data_fim)
+
+    if ordenar == "popularidade":
+        query = query.order_by(CurtaMetragem.visualizacoes.desc())
+    elif ordenar == "titulo":
+        query = query.order_by(CurtaMetragem.titulo.asc())
+    else:
+        query = query.order_by(CurtaMetragem.criado_em.desc())
+
+    query = query.offset(offset).limit(limit)
 
     result = await db.execute(query)
     return result.scalars().all()

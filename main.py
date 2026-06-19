@@ -13,7 +13,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.db.database import get_session_factory
-from app.api.v1.routes import admin, auth, users, curtas, lookup, streaming, download
+from app.api.v1.routes import admin, auth, users, curtas, lookup, streaming, download, interacoes
 
 setup_logging()
 
@@ -133,6 +133,7 @@ app.include_router(curtas.router,    prefix="/api/v1/curtas",    tags=["Curtas"]
 app.include_router(streaming.router, prefix="/api/v1/streaming", tags=["Streaming"])
 app.include_router(lookup.router,   prefix="/api/v1/lookup",   tags=["Lookup"])
 app.include_router(download.router,  prefix="/api/v1/download",  tags=["Download"])
+app.include_router(interacoes.router, prefix="/api/v1/interacoes", tags=["Interações"])
 
 
 @app.get("/health", tags=["Sistema"])

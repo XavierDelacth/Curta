@@ -134,3 +134,107 @@ async def test_stream_curta_inexistente(client, realizador_token):
         headers={"Authorization": f"Bearer {realizador_token}"},
     )
     assert r.status_code == 404
+
+
+# ─── Progresso de Reprodução (RF28) ───────────────────────────────────────
+
+
+@pytest.mark.asyncio
+async def test_criar_progresso(client, realizador_token, categoria_drama):
+    r = await client.post(
+        "/api/v1/curtas/",
+        json={"titulo": "Progresso Teste", "descricao": "Teste", "categoria_id": str(categoria_drama.id)},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    curta_id = r.json()["id"]
+
+    r = await client.put(
+        f"/api/v1/streaming/{curta_id}/progress",
+        json={"percentagem_assistida": 45.5},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 200
+    data = r.json()
+    assert data["percentagem_assistida"] == 45.5
+    assert data["contabilizada"] is False
+    assert data["curta_id"] == curta_id
+
+
+@pytest.mark.asyncio
+async def test_atualizar_progresso(client, realizador_token, categoria_drama):
+    r = await client.post(
+        "/api/v1/curtas/",
+        json={"titulo": "Progresso Update", "descricao": "Teste", "categoria_id": str(categoria_drama.id)},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    curta_id = r.json()["id"]
+
+    await client.put(
+        f"/api/v1/streaming/{curta_id}/progress",
+        json={"percentagem_assistida": 30.0},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    r = await client.put(
+        f"/api/v1/streaming/{curta_id}/progress",
+        json={"percentagem_assistida": 75.0},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 200
+    assert r.json()["percentagem_assistida"] == 75.0
+
+
+@pytest.mark.asyncio
+async def test_progresso_contabiliza_visualizacao(client, realizador_token, db_session, categoria_drama):
+    from app.models import CurtaMetragem
+    from sqlalchemy import select
+
+    r = await client.post(
+        "/api/v1/curtas/",
+        json={"titulo": "Contabilizar", "descricao": "Teste", "categoria_id": str(categoria_drama.id)},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    curta_id = r.json()["id"]
+
+    r = await client.put(
+        f"/api/v1/streaming/{curta_id}/progress",
+        json={"percentagem_assistida": 90.0},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 200
+    assert r.json()["contabilizada"] is True
+
+    result = await db_session.execute(select(CurtaMetragem).where(CurtaMetragem.id == uuid.UUID(curta_id)))
+    curta = result.scalar_one()
+    assert curta.visualizacoes == 1
+
+
+@pytest.mark.asyncio
+async def test_obter_progresso(client, realizador_token, categoria_drama):
+    r = await client.post(
+        "/api/v1/curtas/",
+        json={"titulo": "Obter Progresso", "descricao": "Teste", "categoria_id": str(categoria_drama.id)},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    curta_id = r.json()["id"]
+
+    await client.put(
+        f"/api/v1/streaming/{curta_id}/progress",
+        json={"percentagem_assistida": 60.0},
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+
+    r = await client.get(
+        f"/api/v1/streaming/{curta_id}/progress",
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 200
+    assert r.json()["percentagem_assistida"] == 60.0
+
+
+@pytest.mark.asyncio
+async def test_obter_progresso_inexistente(client, realizador_token):
+    r = await client.get(
+        f"/api/v1/streaming/{uuid.uuid4()}/progress",
+        headers={"Authorization": f"Bearer {realizador_token}"},
+    )
+    assert r.status_code == 404

@@ -188,6 +188,18 @@ class VisualizacaoCreate(BaseModel):
     contabilizada: bool = False
 
 
+class VisualizacaoOut(BaseModel):
+    """Esquema de saída para representar o progresso de visualização de uma curta-metragem."""
+    id: UUID
+    utilizador_id: Optional[UUID] = None
+    curta_id: UUID
+    percentagem_assistida: float
+    contabilizada: bool
+    assistido_em: datetime
+
+    model_config = {"from_attributes": True}
+
+
 # ─── Avaliações ──────────────────────────────────────────────────────────────
 
 class AvaliacaoCreate(BaseModel):
@@ -204,6 +216,13 @@ class AvaliacaoOut(BaseModel):
     criado_em: datetime
 
     model_config = {"from_attributes": True}
+
+
+class AvaliacaoSummary(BaseModel):
+    """Esquema de saída com o resumo das avaliações de uma curta-metragem."""
+    total_gostos: int
+    total_nao_gostos: int
+    avaliacao_utilizador: Optional[str] = None
 
 
 # ─── Comentários ─────────────────────────────────────────────────────────────
