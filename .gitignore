@@ -7,6 +7,8 @@ __pycache__/
 uploads/
 logs/
 
+docs/
+
 .vscode/
 .idea/
 
