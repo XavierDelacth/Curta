@@ -20,6 +20,7 @@ class CurtaMetragem(Base):
     categoria_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("categorias.id"), nullable=False)
     video_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     capa_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    curta_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     status: Mapped[str] = mapped_column(String(30), default="rascunho", nullable=False)
     visualizacoes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     publicado_em: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
@@ -41,6 +42,7 @@ class CurtaMetragem(Base):
     __table_args__ = (
         Index("idx_curtas_autor", "autor_id"),
         Index("idx_curtas_categoria", "categoria_id"),
+        Index("idx_curtas_titulo", "titulo"),
         Index("idx_curtas_publicado", publicado_em.desc()),
         Index("idx_curtas_status", "status"),
     )

@@ -116,6 +116,75 @@ def decrypt_curta(curta_path: str) -> bytes:
     return plaintext[:orig_size]
 
 
+def decrypt_curta_range(curta_path: str, start: int, end: int) -> bytes:
+    """
+    Desencripta um intervalo [start, end) de bytes de um ficheiro .curta
+    e devolve os bytes originais do vídeo correspondentes a esse intervalo.
+
+    Suporta seeking em AES-CBC: decifra apenas os blocos necessários.
+    """
+    key = _get_key()
+    block_size = 16
+
+    with open(curta_path, "rb") as f:
+        data = f.read()
+
+    if len(data) < HEADER_SIZE:
+        raise ValueError("Ficheiro .curta demasiado pequeno — cabeçalho incompleto")
+
+    magic = data[0:4]
+    version = data[4:5]
+    iv = data[5:21]
+    orig_size = struct.unpack(">Q", data[29:37])[0]
+    ciphertext = data[HEADER_SIZE:]
+
+    if magic != MAGIC:
+        raise ValueError(f"Magic bytes inválidos: {magic!r}")
+    if version != VERSION:
+        raise ValueError(f"Versão .curta desconhecida: {version!r}")
+
+    # Limitar ao tamanho original
+    end = min(end, orig_size)
+    if start >= end:
+        return b""
+
+    # Blocos AES que contêm o intervalo pedido
+    start_block = start // block_size
+    end_block = (end - 1) // block_size
+
+    # Para CBC, precisamos do bloco cifrado anterior (ou IV para o bloco 0)
+    read_start_block = max(0, start_block - 1)
+
+    ct_start = read_start_block * block_size
+    ct_end = (end_block + 1) * block_size
+    ct_chunk = ciphertext[ct_start:ct_end]
+
+    if read_start_block == 0:
+        cbc_init = iv
+        data_to_decrypt = ct_chunk
+    else:
+        cbc_init = ct_chunk[:block_size]
+        data_to_decrypt = ct_chunk[block_size:]
+
+    cipher = Cipher(algorithms.AES(key), modes.CBC(cbc_init))
+    decryptor = cipher.decryptor()
+    plaintext_padded = decryptor.update(data_to_decrypt)
+
+    # Se este intervalo inclui o fim do ficheiro, validar padding
+    if end_block == (orig_size - 1) // block_size:
+        try:
+            unpadder = padding.PKCS7(128).unpadder()
+            plaintext = unpadder.update(plaintext_padded) + unpadder.finalize()
+        except Exception:
+            plaintext = plaintext_padded
+    else:
+        plaintext = plaintext_padded
+
+    # Ajustar ao offset pedido dentro do que foi desencriptado
+    offset_in_plain = start - (read_start_block * block_size)
+    return plaintext[offset_in_plain:offset_in_plain + (end - start)]
+
+
 def is_valid_curta(path: str) -> bool:
     """Verifica se um ficheiro é um .curta válido, lendo apenas os primeiros 5 bytes (MAGIC + VERSION)."""
     try:

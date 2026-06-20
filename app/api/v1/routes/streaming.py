@@ -16,8 +16,7 @@ from app.core.security import get_current_user
 from app.db.database import get_db
 from app.models import CurtaMetragem, SystemLog, Visualizacao
 from app.schemas.schemas import DecryptedResponse, VisualizacaoCreate, VisualizacaoOut
-from app.services.encryption import decrypt_curta
-from app.utils.files import build_output_path
+from app.services.encryption import decrypt_curta, decrypt_curta_range
 
 router = APIRouter()
 logger = get_logger(__name__)
@@ -32,7 +31,7 @@ async def stream_video(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """Faz streaming do vídeo com suporte a Range Requests (partial content)."""
+    """Faz streaming do vídeo a partir do formato .curta com desencriptação on-the-fly."""
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
     )
@@ -41,11 +40,13 @@ async def stream_video(
     if not curta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
 
-    if not curta.video_path or not Path(curta.video_path).exists():
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vídeo não disponível")
-
-    video_path = curta.video_path
-    file_size = Path(video_path).stat().st_size
+    # Determinar caminho: prioridade ao .curta, fallback para .mp4
+    curta_path = curta.curta_path
+    if not curta_path or not Path(curta_path).exists():
+        if curta.video_path and Path(curta.video_path).exists():
+            curta_path = curta.video_path
+        else:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vídeo não disponível")
 
     log = SystemLog(
         id=uuid.uuid4(),
@@ -58,51 +59,99 @@ async def stream_video(
     range_header = request.headers.get("range")
 
     if not range_header:
-        return FileResponse(
-            video_path,
+        # Sem Range Request: desencriptar tudo e servir
+        try:
+            video_bytes = await asyncio.to_thread(decrypt_curta, curta_path)
+        except Exception as exc:
+            # Fallback: servir .mp4 diretamente se não for .curta
+            if curta_path.endswith(".mp4"):
+                return FileResponse(curta_path, media_type="video/mp4")
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Falha na desencriptação: {exc}",
+            )
+
+        return Response(
+            content=video_bytes,
             media_type="video/mp4",
-            status_code=status.HTTP_200_OK,
+            headers={"Content-Length": str(len(video_bytes))},
         )
 
+    # Com Range Request
     try:
         range_value = range_header.replace("bytes=", "").split("-")
         start = int(range_value[0]) if range_value[0] else 0
-        end = int(range_value[1]) if len(range_value) > 1 and range_value[1] else file_size - 1
+        end = int(range_value[1]) if len(range_value) > 1 and range_value[1] else None
     except (ValueError, AttributeError):
         raise HTTPException(
             status_code=status.HTTP_416_REQUESTED_RANGE_NOT_SATISFIABLE,
             detail="Pedido de Range inválido",
         )
 
-    if start >= file_size or end >= file_size or start > end:
-        raise HTTPException(
-            status_code=status.HTTP_416_REQUESTED_RANGE_NOT_SATISFIABLE,
-            detail="Range fora dos limites",
+    # Se for .mp4 (fallback), serve diretamente com range
+    if curta_path.endswith(".mp4"):
+        file_size = Path(curta_path).stat().st_size
+        if end is None:
+            end = file_size - 1
+        if start >= file_size or end >= file_size or start > end:
+            raise HTTPException(status_code=416, detail="Range fora dos limites")
+
+        content_length = end - start + 1
+
+        async def iterfile_mp4():
+            async with aiofiles.open(curta_path, "rb") as f:
+                await f.seek(start)
+                remaining = content_length
+                while remaining > 0:
+                    chunk = min(CHUNK_SIZE, remaining)
+                    data = await f.read(chunk)
+                    if not data:
+                        break
+                    remaining -= len(data)
+                    yield data
+
+        return StreamingResponse(
+            iterfile_mp4(),
+            status_code=status.HTTP_206_PARTIAL_CONTENT,
+            headers={
+                "Content-Range": f"bytes {start}-{end}/{file_size}",
+                "Accept-Ranges": "bytes",
+                "Content-Length": str(content_length),
+                "Content-Type": "video/mp4",
+            },
         )
 
-    content_length = end - start + 1
+    # Para .curta: desencriptar o intervalo pedido
+    try:
+        # Obter tamanho original do cabeçalho .curta
+        with open(curta_path, "rb") as f:
+            header = f.read(37)
+        from app.services.encryption import HEADER_SIZE
+        import struct
+        orig_size = struct.unpack(">Q", header[29:37])[0]
+    except Exception:
+        raise HTTPException(status_code=500, detail="Erro ao ler cabeçalho .curta")
 
-    async def iterfile():
-        """Lê o ficheiro em chunks a partir do offset inicial até ao fim do range."""
-        async with aiofiles.open(video_path, "rb") as f:
-            await f.seek(start)
-            remaining = content_length
-            while remaining > 0:
-                chunk_size = min(CHUNK_SIZE, remaining)
-                data = await f.read(chunk_size)
-                if not data:
-                    break
-                remaining -= len(data)
-                yield data
+    if end is None or end >= orig_size:
+        end = orig_size - 1
 
-    return StreamingResponse(
-        iterfile(),
+    if start >= orig_size or start > end:
+        raise HTTPException(status_code=416, detail="Range fora dos limites")
+
+    try:
+        chunk_bytes = await asyncio.to_thread(decrypt_curta_range, curta_path, start, end + 1)
+    except Exception as exc:
+        logger.error("Falha na desencriptação parcial da curta %s: %s", curta_id, exc)
+        raise HTTPException(status_code=500, detail=f"Falha na desencriptação: {exc}")
+
+    return Response(
+        content=chunk_bytes,
         status_code=status.HTTP_206_PARTIAL_CONTENT,
+        media_type="video/mp4",
         headers={
-            "Content-Range": f"bytes {start}-{end}/{file_size}",
+            "Content-Range": f"bytes {start}-{end}/{orig_size}",
             "Accept-Ranges": "bytes",
-            "Content-Length": str(content_length),
-            "Content-Type": "video/mp4",
+            "Content-Length": str(len(chunk_bytes)),
         },
     )
 
@@ -209,11 +258,8 @@ async def descomprimir_curta(
     if not curta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
 
-    if not curta.video_path:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta sem vídeo")
-
-    curta_path = build_output_path(settings.CURTA_DIR, curta.video_path, ".curta")
-    if not Path(curta_path).exists():
+    curta_path = curta.curta_path
+    if not curta_path or not Path(curta_path).exists():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ficheiro .curta não encontrado")
 
     try:

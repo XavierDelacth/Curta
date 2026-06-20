@@ -44,6 +44,7 @@ class Avaliacao(Base):
     tipo: Mapped[str] = mapped_column(String, nullable=False)
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
     atualizado_em: Mapped[datetime | None] = mapped_column(DateTime, onupdate=utcnow, nullable=True)
+    eliminado_em: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     utilizador: Mapped["User"] = relationship("User", back_populates="avaliacoes")
     curta: Mapped["CurtaMetragem"] = relationship("CurtaMetragem", back_populates="avaliacoes")
@@ -89,6 +90,7 @@ class Favorito(Base):
     utilizador_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     curta_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("curtas_metragens.id", ondelete="CASCADE"), nullable=False)
     adicionado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
+    eliminado_em: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     utilizador: Mapped["User"] = relationship("User", back_populates="favoritos")
     curta: Mapped["CurtaMetragem"] = relationship("CurtaMetragem", back_populates="favoritos")

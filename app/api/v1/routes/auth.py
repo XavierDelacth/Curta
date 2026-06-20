@@ -40,7 +40,6 @@ async def _get_role_name(db: AsyncSession, role_id: uuid.UUID) -> str:
 async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
     """Regista um novo utilizador e retorna tokens de acesso e refresh."""
     result = await db.execute(select(User).where(User.email == body.email))
-    result = await db.execute(select(User).where(User.email == body.email))
     if result.scalar_one_or_none():
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -50,7 +49,7 @@ async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
     user = User(
         id=uuid.uuid4(),
         nome=body.nome,
-        email=body.email,
+        email=body.email.lower(),
         password_hash=hash_password(body.senha),
         role_id=body.role_id,
         status="ativo",
@@ -72,7 +71,7 @@ async def register(body: RegisterRequest, db: AsyncSession = Depends(get_db)):
 @router.post("/login", response_model=TokenResponse)
 async def login(body: LoginRequest, db: AsyncSession = Depends(get_db)):
     """Autentica o utilizador e devolve tokens. Regista tentativas falhadas nos logs."""
-    result = await db.execute(select(User).where(User.email == body.email))
+    result = await db.execute(select(User).where(User.email == body.email.lower()))
     user = result.scalar_one_or_none()
 
     if not user or not verify_password(body.senha, user.password_hash):

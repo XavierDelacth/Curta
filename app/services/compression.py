@@ -13,6 +13,13 @@ from app.models import CurtaMetragem, MediaAsset, StreamingVariante
 
 logger = get_logger(__name__)
 
+# ── Variantes HLS para streaming adaptativo (RF29) ─────────────────────────
+HLS_VARIANTS = [
+    {"resolucao": "480p",  "width": 854,  "height": 480,  "bitrate_kbps": 800,  "video_bitrate": "800k",  "bufsize": "1600k"},
+    {"resolucao": "720p",  "width": 1280, "height": 720,  "bitrate_kbps": 2800, "video_bitrate": "2800k", "bufsize": "5600k"},
+    {"resolucao": "1080p", "width": 1920, "height": 1080, "bitrate_kbps": 5000, "video_bitrate": "5000k", "bufsize": "10000k"},
+]
+
 
 async def compress_video(input_path: str, output_path: str) -> dict:
     """Comprime um ficheiro de vídeo utilizando FFmpeg e retorna métricas da compressão (tamanhos, taxa, tempo)."""
@@ -152,6 +159,63 @@ async def get_video_info(input_path: str) -> dict:
         "resolucao": resolucao,
         "codec_video": codec_video,
     }
+
+
+async def generate_hls_variants(input_path: str, output_dir: str) -> list[dict]:
+    """Gera 3 variantes HLS (480p, 720p, 1080p) para streaming adaptativo (RF29). Devolve lista com resolução, bitrate e path do manifesto de cada variante."""
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
+    resultados = []
+
+    for v in HLS_VARIANTS:
+        variant_dir = Path(output_dir) / v["resolucao"]
+        variant_dir.mkdir(parents=True, exist_ok=True)
+        manifest_path = str(variant_dir / "playlist.m3u8")
+
+        proc = await asyncio.create_subprocess_exec(
+            "ffmpeg", "-y",
+            "-i", input_path,
+            "-vf", f"scale={v['width']}:{v['height']}:force_original_aspect_ratio=decrease",
+            "-c:v", "libx264",
+            "-b:v", v["video_bitrate"],
+            "-maxrate", v["video_bitrate"],
+            "-bufsize", v["bufsize"],
+            "-c:a", "aac",
+            "-b:a", "128k",
+            "-f", "hls",
+            "-hls_time", "6",
+            "-hls_playlist_type", "vod",
+            "-hls_segment_filename", str(variant_dir / "segment_%03d.ts"),
+            manifest_path,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+
+        try:
+            _, stderr = await asyncio.wait_for(proc.communicate(), timeout=600)
+        except asyncio.TimeoutError:
+            proc.kill()
+            await proc.wait()
+            raise RuntimeError(f"FFmpeg HLS {v['resolucao']} excedeu o tempo limite (600s)")
+
+        if proc.returncode != 0:
+            erro = stderr.decode(errors="replace")[-500:]
+            raise RuntimeError(f"FFmpeg HLS {v['resolucao']} falhou: {erro}")
+
+        resultados.append({
+            "resolucao": v["resolucao"],
+            "bitrate_kbps": v["bitrate_kbps"],
+            "path_manifest": manifest_path,
+        })
+
+    with open(Path(output_dir) / "master.m3u8", "w") as f:
+        f.write("#EXTM3U\n")
+        for r in resultados:
+            f.write(f"#EXT-X-STREAM-INF:BANDWIDTH={r['bitrate_kbps']*1000},RESOLUTION=")
+            res_match = next(x for x in HLS_VARIANTS if x["resolucao"] == r["resolucao"])
+            f.write(f"{res_match['width']}x{res_match['height']}\n")
+            f.write(f"{r['resolucao']}/playlist.m3u8\n")
+
+    return resultados
 
 
 async def criar_media_asset(

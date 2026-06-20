@@ -58,6 +58,9 @@ class Settings(BaseSettings):
     THUMBNAIL_WIDTH: int = 640      # largura da thumbnail em pixels
     THUMBNAIL_HEIGHT: int = 360     # altura da thumbnail em pixels
 
+    # ── Segurança – bcrypt ────────────────────────────────────────────────────
+    BCRYPT_ROUNDS: int = 12
+
     # ── CORS – origens permitidas ─────────────────────────────────────────────
     ALLOWED_ORIGINS: list[str] = [
         "http://localhost:3000",

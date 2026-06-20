@@ -18,6 +18,7 @@ from app.services.compression import (
     compress_video,
     criar_media_asset,
     criar_streaming_variante,
+    generate_hls_variants,
     generate_thumbnail,
     get_video_info,
 )
@@ -225,10 +226,24 @@ async def upload_video(
         curta_path = build_output_path(settings.CURTA_DIR, original_path, ".curta")
         await encrypt_to_curta(compressed_path, curta_path)
 
+        # Gerar variantes HLS antes de apagar o comprimido (RF29)
+        resolucao = info.get("resolucao", "desconhecida")
+        hls_dir = str(Path(settings.COMPRESSED_DIR).parent / "hls" / str(curta.id))
+        hls_variants = await generate_hls_variants(compressed_path, hls_dir)
+        for variant in hls_variants:
+            await criar_streaming_variante(
+                db=db, curta=curta,
+                resolucao=variant["resolucao"],
+                bitrate_kbps=variant["bitrate_kbps"],
+                path_manifest=variant["path_manifest"],
+            )
+
+        # Apagar .mp4 comprimido (já não é necessário após encriptação)
+        Path(compressed_path).unlink(missing_ok=True)
         Path(original_path).unlink(missing_ok=True)
 
         # Guardar caminhos na curta
-        curta.video_path = compressed_path
+        curta.curta_path = curta_path
         curta.capa_path = thumbnail_path
         curta.status = "publicado"
         curta.publicado_em = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -260,13 +275,12 @@ async def upload_video(
             formato="jpg",
         )
 
-        # Criar StreamingVariante para o ficheiro comprimido
-        resolucao = info.get("resolucao", "desconhecida")
+        # Criar StreamingVariante para o ficheiro .curta (resolução nativa)
         await criar_streaming_variante(
             db=db, curta=curta,
             resolucao=resolucao,
             bitrate_kbps=2000,
-            path_manifest=compressed_path,
+            path_manifest=curta_path,
         )
 
         await db.flush()

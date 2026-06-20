@@ -1,8 +1,9 @@
+import asyncio
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.responses import FileResponse
@@ -12,6 +13,7 @@ from app.core.security import get_current_user
 from app.db.database import get_db
 from app.models import CurtaMetragem, Download
 from app.schemas.schemas import DownloadOut
+from app.services.encryption import decrypt_curta
 
 router = APIRouter()
 logger = get_logger(__name__)
@@ -62,10 +64,11 @@ async def iniciar_download(
 @router.get("/{curta_id}")
 async def descarregar_ficheiro(
     curta_id: uuid.UUID,
+    desencriptar: bool = Query(False, description="Se true, desencripta o .curta e devolve MP4 para reprodução offline"),
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """Descarrega o ficheiro de vídeo comprimido da curta."""
+    """Descarrega o ficheiro .curta encriptado. Com `?desencriptar=true`, devolve o MP4 desencriptado para reprodução offline."""
     result = await db.execute(
         select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
     )
@@ -73,14 +76,38 @@ async def descarregar_ficheiro(
     if not curta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
 
-    curta_path = curta.video_path
-    if not curta_path or not Path(curta_path).exists():
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ficheiro não disponível")
+    # Se pediu desencriptado e temos .curta
+    if desencriptar and curta.curta_path and Path(curta.curta_path).exists():
+        try:
+            video_bytes = await asyncio.to_thread(decrypt_curta, curta.curta_path)
+        except Exception as exc:
+            logger.error("Falha na desencriptação para download offline: %s", exc)
+            raise HTTPException(status_code=500, detail="Falha na desencriptação do ficheiro")
+
+        return Response(
+            content=video_bytes,
+            media_type="video/mp4",
+            headers={
+                "Content-Disposition": f'attachment; filename="{curta.titulo}.mp4"',
+                "Content-Length": str(len(video_bytes)),
+            },
+        )
+
+    # Prioridade ao .curta (encriptado), fallback .mp4
+    file_path = curta.curta_path
+    media_type = "application/octet-stream"
+    filename = f"{curta.titulo}.curta"
+    if not file_path or not Path(file_path).exists():
+        file_path = curta.video_path
+        media_type = "video/mp4"
+        filename = f"{curta.titulo}.mp4"
+        if not file_path or not Path(file_path).exists():
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ficheiro não disponível")
 
     return FileResponse(
-        curta_path,
-        media_type="video/mp4",
-        filename=f"{curta.titulo}.mp4",
+        file_path,
+        media_type=media_type,
+        filename=filename,
     )
 
 

@@ -48,6 +48,9 @@ async def bloquear_utilizador(
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Utilizador não encontrado")
 
+    if str(user.id) == current_user["sub"]:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Não pode bloquear-se a si próprio")
+
     if user.status == "bloqueado":
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Utilizador já está bloqueado")
 

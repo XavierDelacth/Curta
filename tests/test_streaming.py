@@ -6,10 +6,11 @@ import pytest
 from sqlalchemy import select
 
 from app.models import Categoria, CurtaMetragem
+from app.services.encryption import encrypt_to_curta
 
 
 async def _criar_curta_com_video(db_session, realizador_token, client) -> tuple:
-    """Cria uma curta-metragem na base de dados com um ficheiro de vídeo temporário e retorna a curta e o caminho do vídeo."""
+    """Cria uma curta-metragem com ficheiro .curta temporário e retorna a curta e o caminho."""
     r = await client.get(
         "/api/v1/users/me",
         headers={"Authorization": f"Bearer {realizador_token}"},
@@ -20,9 +21,17 @@ async def _criar_curta_com_video(db_session, realizador_token, client) -> tuple:
     categoria = result.scalars().first()
     categoria_id = categoria.id if categoria else uuid.uuid4()
 
+    # Criar ficheiro .mp4 temporário e encriptar para .curta
     video_file = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
     video_file.write(os.urandom(10 * 1024))
     video_file.close()
+
+    curta_file = tempfile.NamedTemporaryFile(suffix=".curta", delete=False)
+    curta_file.close()
+    os.unlink(curta_file.name)
+
+    await encrypt_to_curta(video_file.name, curta_file.name)
+    os.unlink(video_file.name)  # .mp4 original eliminado
 
     curta = CurtaMetragem(
         id=uuid.uuid4(),
@@ -31,13 +40,14 @@ async def _criar_curta_com_video(db_session, realizador_token, client) -> tuple:
         categoria_id=categoria_id,
         status="publicado",
         autor_id=autor_id,
-        video_path=video_file.name,
+        video_path=None,
+        curta_path=curta_file.name,
         visualizacoes=0,
     )
     db_session.add(curta)
     await db_session.flush()
 
-    return curta, video_file.name
+    return curta, curta_file.name
 
 
 @pytest.mark.asyncio
@@ -75,7 +85,9 @@ async def test_stream_com_range_retorna_206(client, realizador_token, db_session
 async def test_stream_content_range_header(client, realizador_token, db_session):
     """Verifica que o cabeçalho Content-Range é enviado corretamente nas respostas de conteúdo parcial (206)."""
     curta, video_path = await _criar_curta_com_video(db_session, realizador_token, client)
-    file_size = os.path.getsize(video_path)
+    from app.services.encryption import get_curta_info
+    info = get_curta_info(video_path)
+    original_size = info.get("original_size", 0)
     try:
         r = await client.get(
             f"/api/v1/streaming/{curta.id}/stream",
@@ -86,7 +98,7 @@ async def test_stream_content_range_header(client, realizador_token, db_session)
         )
         assert r.status_code == 206
         assert "content-range" in r.headers
-        assert r.headers["content-range"] == f"bytes 0-1023/{file_size}"
+        assert r.headers["content-range"] == f"bytes 0-1023/{original_size}"
     finally:
         os.unlink(video_path)
 
