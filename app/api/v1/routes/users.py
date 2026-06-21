@@ -54,7 +54,7 @@ async def update_user(
     current_user: dict = Depends(get_current_user),
 ):
     """Atualiza o nome e/ou email de um utilizador (próprio ou admin)."""
-    if current_user["sub"] != str(user_id) and current_user.get("role") != "admin":
+    if current_user["sub"] != str(user_id) and current_user.get("role") not in ("admin", "administrador"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Não tens permissão para editar este utilizador",
@@ -107,7 +107,7 @@ async def change_password(
     current_user: dict = Depends(get_current_user),
 ):
     """Altera a password de um utilizador (próprio ou admin)."""
-    if current_user["sub"] != str(user_id) and current_user.get("role") != "admin":
+    if current_user["sub"] != str(user_id) and current_user.get("role") not in ("admin", "administrador"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Não tens permissão para alterar a password deste utilizador",

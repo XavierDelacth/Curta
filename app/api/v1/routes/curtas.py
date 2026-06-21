@@ -145,7 +145,7 @@ async def atualizar_curta(
     """Atualiza os campos da curta (apenas o autor ou admin pode alterar)."""
     curta = await _get_curta_or_404(curta_id, db)
 
-    if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") != "admin":
+    if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") not in ("admin", "administrador"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Apenas o autor pode editar esta curta",
@@ -174,7 +174,7 @@ async def eliminar_curta(
     """Elimina uma curta-metragem (apenas o autor ou admin)."""
     curta = await _get_curta_or_404(curta_id, db)
 
-    if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") != "admin":
+    if curta.autor_id != uuid.UUID(current_user["sub"]) and current_user.get("role") not in ("admin", "administrador"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Apenas o autor pode eliminar esta curta",

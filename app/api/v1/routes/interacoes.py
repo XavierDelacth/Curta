@@ -177,7 +177,7 @@ async def eliminar_comentario(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Comentário não encontrado")
 
     utilizador_id = uuid.UUID(current_user["sub"])
-    if comentario.utilizador_id != utilizador_id and current_user.get("role") != "admin":
+    if comentario.utilizador_id != utilizador_id and current_user.get("role") not in ("admin", "administrador"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Apenas o autor ou administrador pode eliminar este comentário",

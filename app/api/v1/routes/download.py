@@ -29,7 +29,7 @@ async def listar_downloads(
 ):
     """Lista os downloads não eliminados do utilizador (ou todos se for admin)."""
     query = select(Download).where(Download.eliminado_em.is_(None)).order_by(Download.descarregado_em.desc())
-    if current_user.get("role") != "admin":
+    if current_user.get("role") not in ("admin", "administrador"):
         query = query.where(Download.utilizador_id == uuid.UUID(current_user["sub"]))
     result = await db.execute(query)
     return result.scalars().all()
