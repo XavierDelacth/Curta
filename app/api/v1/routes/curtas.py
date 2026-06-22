@@ -39,7 +39,11 @@ async def _get_curta_or_404(curta_id: uuid.UUID, db: AsyncSession) -> CurtaMetra
     result = await db.execute(
         select(CurtaMetragem)
         .where(CurtaMetragem.id == curta_id)
-        .options(selectinload(CurtaMetragem.media_assets), selectinload(CurtaMetragem.streaming_variantes))
+        .options(
+            selectinload(CurtaMetragem.media_assets),
+            selectinload(CurtaMetragem.streaming_variantes),
+            selectinload(CurtaMetragem.avaliacoes),
+        )
     )
     curta = result.scalar_one_or_none()
     if not curta:
@@ -65,7 +69,11 @@ async def listar_curtas(
     """Lista curtas com filtros opcionais (categoria, título, tag, data) e ordenação."""
     query = (
         select(CurtaMetragem)
-        .options(selectinload(CurtaMetragem.media_assets), selectinload(CurtaMetragem.streaming_variantes))
+        .options(
+            selectinload(CurtaMetragem.media_assets),
+            selectinload(CurtaMetragem.streaming_variantes),
+            selectinload(CurtaMetragem.avaliacoes),
+        )
     )
     if categoria_id:
         query = query.where(CurtaMetragem.categoria_id == categoria_id)
@@ -245,6 +253,7 @@ async def upload_video(
         # Guardar caminhos na curta
         curta.curta_path = curta_path
         curta.capa_path = thumbnail_path
+        curta.video_path = curta_path
         curta.status = "publicado"
         curta.publicado_em = datetime.now(timezone.utc).replace(tzinfo=None)
 
@@ -300,14 +309,22 @@ async def upload_video(
         )
 
     except HTTPException:
-        curta.status = "erro"
-        await db.flush()
-        await db.commit()
+        try:
+            await db.rollback()
+            curta.status = "erro"
+            await db.flush()
+            await db.commit()
+        except Exception:
+            await db.rollback()
         raise
     except Exception as exc:
-        curta.status = "erro"
-        await db.flush()
-        await db.commit()
+        try:
+            await db.rollback()
+            curta.status = "erro"
+            await db.flush()
+            await db.commit()
+        except Exception:
+            await db.rollback()
         logger.error("Pipeline falhou para curta %s: %s", curta_id, exc)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

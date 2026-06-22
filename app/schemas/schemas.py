@@ -168,6 +168,8 @@ class CurtaOut(BaseModel):
     capa_path: Optional[str] = None
     status: str
     visualizacoes: int
+    total_gostos: int = 0
+    total_nao_gostos: int = 0
     publicado_em: Optional[datetime] = None
     criado_em: datetime
     media_assets: List[MediaAssetOut] = []

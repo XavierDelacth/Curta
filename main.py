@@ -13,7 +13,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.db.database import get_session_factory
-from app.api.v1.routes import admin, auth, users, curtas, lookup, streaming, download, interacoes
+from app.api.v1.routes import admin, auth, catalog, users, curtas, lookup, streaming, download, interacoes
 
 setup_logging()
 
@@ -129,6 +129,7 @@ app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="th
 
 app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Autenticação"])
 app.include_router(admin.router,     prefix="/api/v1/admin",     tags=["Administração"])
+app.include_router(catalog.router,   prefix="/api/v1/catalog",   tags=["Catálogo"])
 app.include_router(users.router,     prefix="/api/v1/users",     tags=["Utilizadores"])
 app.include_router(curtas.router,    prefix="/api/v1/curtas",    tags=["Curtas"])
 app.include_router(streaming.router, prefix="/api/v1/streaming", tags=["Streaming"])

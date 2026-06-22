@@ -39,6 +39,14 @@ class CurtaMetragem(Base):
     downloads_rel: Mapped[list["Download"]] = relationship("Download", back_populates="curta", cascade="all, delete-orphan")
     tags: Mapped[list["Tag"]] = relationship("Tag", secondary="curta_tags", back_populates="curtas")
 
+    @property
+    def total_gostos(self) -> int:
+        return sum(1 for a in self.avaliacoes if a.tipo == 'gosto')
+
+    @property
+    def total_nao_gostos(self) -> int:
+        return sum(1 for a in self.avaliacoes if a.tipo == 'nao_gosto')
+
     __table_args__ = (
         Index("idx_curtas_autor", "autor_id"),
         Index("idx_curtas_categoria", "categoria_id"),
