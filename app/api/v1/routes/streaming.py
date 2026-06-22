@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import aiofiles
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -27,6 +27,7 @@ CHUNK_SIZE = 1024 * 1024  # 1 MB
 async def stream_video(
     curta_id: uuid.UUID,
     request: Request,
+    quality: str = Query("Auto", description="Qualidade pretendida (Auto, 480p, 720p, 1080p)"),
     db: AsyncSession = Depends(get_db),
     current_user: dict | None = Depends(get_current_user_optional),
 ):
@@ -49,8 +50,8 @@ async def stream_video(
     log = SystemLog(
         id=uuid.uuid4(),
         tipo_evento="streaming_iniciado",
-        descricao=f"Streaming da curta '{curta.titulo}'",
-        dados_extras={"curta_id": str(curta.id), "titulo": curta.titulo},
+        descricao=f"Streaming da curta '{curta.titulo}' (qualidade: {quality})",
+        dados_extras={"curta_id": str(curta.id), "titulo": curta.titulo, "qualidade": quality},
     )
     db.add(log)
 
@@ -71,6 +72,8 @@ async def stream_video(
         )
 
     # ── .curta → desencriptar + servir completo ──────────────────────────
+    # TODO: quando houver variantes HLS por qualidade, servir o ficheiro
+    # correspondente à qualidade pedida. Para já, serve sempre o original.
     try:
         video_bytes = await asyncio.to_thread(decrypt_curta, curta_path)
     except Exception as exc:
