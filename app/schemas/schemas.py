@@ -340,6 +340,15 @@ class DashboardStats(BaseModel):
     curtas_rascunho: int
 
 
+# ─── User Stats ───────────────────────────────────────────────────
+
+class UserStats(BaseModel):
+    """Estatísticas do utilizador autenticado (perfil)."""
+    total_uploads: int
+    total_favoritos: int
+    total_comentarios: int
+
+
 # ─── Extra ────────────────────────────────────────────────────────────────────
 
 class DecryptedResponse(BaseModel):
