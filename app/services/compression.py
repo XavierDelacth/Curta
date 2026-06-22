@@ -1,5 +1,6 @@
 import asyncio
 import json
+import subprocess
 import time
 import uuid
 from datetime import datetime, timezone
@@ -10,6 +11,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.logging import get_logger
 from app.models import CurtaMetragem, MediaAsset, StreamingVariante
+
+
+async def _run_process(*args: str, timeout: int) -> subprocess.CompletedProcess:
+    """Executa um processo no thread pool para contornar limitações do event loop no Windows."""
+    loop = asyncio.get_running_loop()
+    return await asyncio.wait_for(
+        loop.run_in_executor(None, lambda: subprocess.run(args, capture_output=True, timeout=timeout)),
+        timeout=timeout + 10,
+    )
 
 logger = get_logger(__name__)
 
@@ -28,7 +38,7 @@ async def compress_video(input_path: str, output_path: str) -> dict:
     tamanho_original = Path(input_path).stat().st_size
     inicio = time.monotonic()
 
-    proc = await asyncio.create_subprocess_exec(
+    proc = await _run_process(
         "ffmpeg", "-y", "-i", input_path,
         "-c:v", settings.VIDEO_CODEC,
         "-crf", str(settings.VIDEO_CRF),
@@ -37,18 +47,11 @@ async def compress_video(input_path: str, output_path: str) -> dict:
         "-b:a", settings.AUDIO_BITRATE,
         "-movflags", "+faststart",
         output_path,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
+        timeout=300,
     )
-    try:
-        _, stderr = await asyncio.wait_for(proc.communicate(), timeout=300)
-    except asyncio.TimeoutError:
-        proc.kill()
-        await proc.wait()
-        raise RuntimeError("FFmpeg compressão excedeu o tempo limite (300s)")
 
     if proc.returncode != 0:
-        erro = stderr.decode(errors="replace")[-800:]
+        erro = proc.stderr.decode(errors="replace")[-800:]
         logger.error("FFmpeg (compress) falhou: %s", erro)
         raise RuntimeError(f"Compressão FFmpeg falhou: {erro}")
 
@@ -78,7 +81,7 @@ async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5
     if not output_path.endswith(".jpg"):
         output_path = output_path + ".jpg"
 
-    proc = await asyncio.create_subprocess_exec(
+    proc = await _run_process(
         "ffmpeg", "-y",
         "-ss", str(segundo),
         "-i", input_path,
@@ -86,21 +89,14 @@ async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5
         "-vf", f"scale={settings.THUMBNAIL_WIDTH}:{settings.THUMBNAIL_HEIGHT}:force_original_aspect_ratio=decrease",
         "-q:v", "3",
         output_path,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
+        timeout=120,
     )
-    try:
-        _, stderr = await asyncio.wait_for(proc.communicate(), timeout=120)
-    except asyncio.TimeoutError:
-        proc.kill()
-        await proc.wait()
-        raise RuntimeError("FFmpeg thumbnail excedeu o tempo limite (120s)")
 
     if proc.returncode != 0:
         if segundo > 0:
             logger.warning("Thumbnail no segundo %d falhou, a tentar segundo 0", segundo)
             return await generate_thumbnail(input_path, output_path, segundo=0)
-        erro = stderr.decode(errors="replace")[-500:]
+        erro = proc.stderr.decode(errors="replace")[-500:]
         raise RuntimeError(f"FFmpeg (thumbnail) falhou: {erro}")
 
     logger.info("Thumbnail gerado: %s", output_path)
@@ -109,29 +105,22 @@ async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5
 
 async def get_video_info(input_path: str) -> dict:
     """Obtém metadados de um ficheiro de vídeo (duração, resolução, codec) utilizando ffprobe."""
-    proc = await asyncio.create_subprocess_exec(
+    proc = await _run_process(
         "ffprobe",
         "-v", "quiet",
         "-print_format", "json",
         "-show_streams",
         "-show_format",
         input_path,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
+        timeout=30,
     )
-    try:
-        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=30)
-    except asyncio.TimeoutError:
-        proc.kill()
-        await proc.wait()
-        raise RuntimeError("ffprobe excedeu o tempo limite (30s)")
 
     if proc.returncode != 0:
-        erro = stderr.decode(errors="replace")[-500:]
+        erro = proc.stderr.decode(errors="replace")[-500:]
         raise RuntimeError(f"ffprobe falhou: {erro}")
 
     try:
-        info = json.loads(stdout.decode())
+        info = json.loads(proc.stdout.decode())
     except json.JSONDecodeError as exc:
         raise RuntimeError(f"ffprobe devolveu JSON inválido: {exc}") from exc
 
@@ -161,21 +150,29 @@ async def get_video_info(input_path: str) -> dict:
     }
 
 
-async def generate_hls_variants(input_path: str, output_dir: str) -> list[dict]:
-    """Gera 3 variantes HLS (480p, 720p, 1080p) para streaming adaptativo (RF29). Devolve lista com resolução, bitrate e path do manifesto de cada variante."""
+async def generate_hls_variants(input_path: str, output_dir: str, max_height: int = 1080) -> list[dict]:
+    """Gera variantes HLS até à resolução máxima do vídeo para streaming adaptativo (RF29). Devolve lista com resolução, bitrate e path do manifesto de cada variante."""
     Path(output_dir).mkdir(parents=True, exist_ok=True)
     resultados = []
 
+    input_info = await get_video_info(input_path)
+    input_height = int(input_info.get("resolucao", "0x0").split("x")[1]) if "x" in input_info.get("resolucao", "") else 0
+
     for v in HLS_VARIANTS:
+        if input_height and v["height"] > input_height:
+            continue
+
         variant_dir = Path(output_dir) / v["resolucao"]
         variant_dir.mkdir(parents=True, exist_ok=True)
         manifest_path = str(variant_dir / "playlist.m3u8")
 
-        proc = await asyncio.create_subprocess_exec(
+        proc = await _run_process(
             "ffmpeg", "-y",
             "-i", input_path,
             "-vf", f"scale={v['width']}:{v['height']}:force_original_aspect_ratio=decrease",
             "-c:v", "libx264",
+            "-preset", settings.VIDEO_PRESET,
+            "-crf", str(settings.VIDEO_CRF),
             "-b:v", v["video_bitrate"],
             "-maxrate", v["video_bitrate"],
             "-bufsize", v["bufsize"],
@@ -186,19 +183,11 @@ async def generate_hls_variants(input_path: str, output_dir: str) -> list[dict]:
             "-hls_playlist_type", "vod",
             "-hls_segment_filename", str(variant_dir / "segment_%03d.ts"),
             manifest_path,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE,
+            timeout=600,
         )
 
-        try:
-            _, stderr = await asyncio.wait_for(proc.communicate(), timeout=600)
-        except asyncio.TimeoutError:
-            proc.kill()
-            await proc.wait()
-            raise RuntimeError(f"FFmpeg HLS {v['resolucao']} excedeu o tempo limite (600s)")
-
         if proc.returncode != 0:
-            erro = stderr.decode(errors="replace")[-500:]
+            erro = proc.stderr.decode(errors="replace")[-500:]
             raise RuntimeError(f"FFmpeg HLS {v['resolucao']} falhou: {erro}")
 
         resultados.append({
@@ -206,6 +195,9 @@ async def generate_hls_variants(input_path: str, output_dir: str) -> list[dict]:
             "bitrate_kbps": v["bitrate_kbps"],
             "path_manifest": manifest_path,
         })
+
+    if not resultados:
+        return resultados
 
     with open(Path(output_dir) / "master.m3u8", "w") as f:
         f.write("#EXTM3U\n")

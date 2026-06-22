@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
-from app.core.security import get_current_user
+from app.core.security import get_current_user, get_current_user_optional
 from app.db.database import get_db
 from app.models import Avaliacao, Comentario, CurtaMetragem, Favorito
 from app.schemas.schemas import (
@@ -86,9 +86,9 @@ async def avaliar_curta(
 async def obter_avaliacoes(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict | None = Depends(get_current_user_optional),
 ):
-    """Retorna o sumário de avaliações (total gostos, não gostos e avaliação do utilizador)."""
+    """Retorna o sumário de avaliações (total gostos, não gostos e avaliação do utilizador, se autenticado)."""
     await _get_curta_or_404(curta_id, db)
 
     result = await db.execute(
@@ -99,14 +99,16 @@ async def obter_avaliacoes(
     )
     row = result.one()
 
-    utilizador_id = uuid.UUID(current_user["sub"])
-    result = await db.execute(
-        select(Avaliacao.tipo).where(
-            Avaliacao.utilizador_id == utilizador_id,
-            Avaliacao.curta_id == curta_id,
+    user_tipo = None
+    if current_user:
+        utilizador_id = uuid.UUID(current_user["sub"])
+        result = await db.execute(
+            select(Avaliacao.tipo).where(
+                Avaliacao.utilizador_id == utilizador_id,
+                Avaliacao.curta_id == curta_id,
+            )
         )
-    )
-    user_tipo = result.scalar_one_or_none()
+        user_tipo = result.scalar_one_or_none()
 
     return AvaliacaoSummary(
         total_gostos=row.gostos,
@@ -143,7 +145,6 @@ async def criar_comentario(
 async def listar_comentarios(
     curta_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
-    current_user: dict = Depends(get_current_user),
 ):
     """Lista os comentários ativos (não eliminados) de uma curta."""
     await _get_curta_or_404(curta_id, db)

@@ -35,6 +35,6 @@ async def get_feed(db: AsyncSession = Depends(get_db)):
         .limit(10)
     )
     return {
-        "destaques": destaques.scalars().all(),
-        "populares": populares.scalars().all(),
+        "destaques": [CurtaOut.model_validate(c) for c in destaques.scalars().all()],
+        "populares": [CurtaOut.model_validate(c) for c in populares.scalars().all()],
     }

@@ -3,7 +3,7 @@ from typing import Optional
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from app.core.config import settings
@@ -93,6 +93,29 @@ def decode_token(token: str) -> dict:
 # ─────────────────────────────────────────────────────────────────────────────
 # Dependências FastAPI – injectar nas rotas com Depends()
 # ─────────────────────────────────────────────────────────────────────────────
+
+async def get_current_user_optional(
+    request: Request,
+) -> dict | None:
+    """
+    Versão opcional do get_current_user: devolve None (em vez de 403/401)
+    quando não há token ou ele é inválido. Útil para rotas GET públicas.
+    """
+    auth = request.headers.get("Authorization")
+    if not auth or not auth.startswith("Bearer "):
+        return None
+    try:
+        payload = jwt.decode(
+            auth[7:],
+            settings.SECRET_KEY,
+            algorithms=[settings.ALGORITHM],
+        )
+        if payload.get("type") != "access":
+            return None
+        return payload
+    except JWTError:
+        return None
+
 
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),

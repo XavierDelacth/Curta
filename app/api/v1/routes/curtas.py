@@ -250,9 +250,9 @@ async def upload_video(
         Path(compressed_path).unlink(missing_ok=True)
         Path(original_path).unlink(missing_ok=True)
 
-        # Guardar caminhos na curta
+        # Guardar caminhos na curta (URLs web para capa, paths de filesystem para o resto)
         curta.curta_path = curta_path
-        curta.capa_path = thumbnail_path
+        curta.capa_path = "/thumbnails/" + Path(thumbnail_path).name
         curta.video_path = curta_path
         curta.status = "publicado"
         curta.publicado_em = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -276,7 +276,7 @@ async def upload_video(
             db=db, curta=curta,
             tipo="thumbnail",
             path_original="",
-            path_comprimido=thumbnail_path,
+            path_comprimido="/thumbnails/" + Path(thumbnail_path).name,
             tamanho_original=0,
             tamanho_comprimido=thumbnail_size,
             taxa_compressao=None,
@@ -325,10 +325,10 @@ async def upload_video(
             await db.commit()
         except Exception:
             await db.rollback()
-        logger.error("Pipeline falhou para curta %s: %s", curta_id, exc)
+        logger.error("Pipeline falhou para curta %s: %s", curta_id, exc, exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Processamento falhou: {exc}",
+            detail=f"Processamento falhou: {exc}" if str(exc) else "Processamento falhou (erro inesperado)",
         )
 
     return await _get_curta_or_404(curta.id, db)
