@@ -1,14 +1,14 @@
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.security import get_current_user, hash_password, require_admin, verify_password
 from app.db.database import get_db
-from app.models import User
-from app.schemas.schemas import PasswordChange, UserOut, UserUpdate
+from app.models import Comentario, CurtaMetragem, Favorito, User
+from app.schemas.schemas import PasswordChange, UserOut, UserStats, UserUpdate
 
 router = APIRouter()
 
@@ -32,6 +32,37 @@ async def obter_meu_perfil(
     """Retorna o perfil do utilizador autenticado."""
     user = await _get_user_or_404(current_user["sub"], db)
     return user
+
+
+@router.get("/me/stats", response_model=UserStats)
+async def obter_minhas_estatisticas(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Retorna as estatísticas do utilizador autenticado (uploads, favoritos, comentários)."""
+    user_id = uuid.UUID(current_user["sub"])
+
+    uploads_result = await db.execute(
+        select(func.count()).select_from(CurtaMetragem).where(CurtaMetragem.autor_id == user_id)
+    )
+    favoritos_result = await db.execute(
+        select(func.count()).select_from(Favorito).where(
+            Favorito.utilizador_id == user_id,
+            Favorito.eliminado_em.is_(None),
+        )
+    )
+    comentarios_result = await db.execute(
+        select(func.count()).select_from(Comentario).where(
+            Comentario.utilizador_id == user_id,
+            Comentario.eliminado_em.is_(None),
+        )
+    )
+
+    return UserStats(
+        total_uploads=uploads_result.scalar(),
+        total_favoritos=favoritos_result.scalar(),
+        total_comentarios=comentarios_result.scalar(),
+    )
 
 
 @router.get("/", response_model=list[UserOut])
