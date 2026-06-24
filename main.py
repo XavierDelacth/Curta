@@ -28,7 +28,11 @@ def _start_mediamtx() -> subprocess.Popen | None:
     mediamtx_bin = Path("mediamtx/bin/mediamtx.exe" if sys.platform == "win32" else "mediamtx/bin/mediamtx")
     if not mediamtx_bin.exists():
         return None
-    proc = subprocess.Popen([str(mediamtx_bin)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    mediamtx_config = Path("mediamtx/mediamtx.yml")
+    cmd = [str(mediamtx_bin)]
+    if mediamtx_config.exists():
+        cmd.append(str(mediamtx_config))
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return proc
 
 

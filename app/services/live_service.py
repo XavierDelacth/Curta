@@ -18,15 +18,13 @@ logger = get_logger(__name__)
 _active_processes: dict[str, subprocess.Popen] = {}
 
 # Locks por live_id para evitar race conditions no push_browser_segment
-_browser_locks: dict[str, threading.Lock] = {}
-_browser_locks_lock = threading.Lock()
+_browser_locks: dict[str, asyncio.Lock] = {}
 
 
-def _get_browser_lock(live_id: str) -> threading.Lock:
-    with _browser_locks_lock:
-        if live_id not in _browser_locks:
-            _browser_locks[live_id] = threading.Lock()
-        return _browser_locks[live_id]
+def _get_browser_lock(live_id: str) -> asyncio.Lock:
+    if live_id not in _browser_locks:
+        _browser_locks[live_id] = asyncio.Lock()
+    return _browser_locks[live_id]
 
 
 def _build_ffmpeg_command(rtmp_url: str, hls_output_dir: str) -> list[str]:
@@ -140,6 +138,8 @@ def get_rtmp_url(live_id: str) -> str:
 
 
 # ─── Browser streaming (MediaRecorder → HTTP → fMP4 HLS, sem FFmpeg) ─────────
+# DEPRECATED: WHIP via MediaMTX é o método recomendado para streaming do browser.
+# Manter para retrocompatibilidade com clients que usam /push-chunk.
 
 _browser_hls: dict[str, dict] = {}
 
@@ -212,9 +212,9 @@ def init_browser_hls(live_id: str) -> None:
     _write_browser_playlist(live_id)
 
 
-def push_browser_segment(live_id: str, data: bytes) -> None:
+async def push_browser_segment(live_id: str, data: bytes) -> None:
     lock = _get_browser_lock(live_id)
-    with lock:
+    async with lock:
         if live_id not in _browser_hls:
             init_browser_hls(live_id)
 
@@ -264,9 +264,9 @@ def end_browser_playlist(live_id: str) -> None:
         logger.warning("Browser playlist [%s]: failed to append ENDLIST: %s", live_id, e)
 
 
-def finish_browser_hls(live_id: str) -> None:
+async def finish_browser_hls(live_id: str) -> None:
     lock = _get_browser_lock(live_id)
-    with lock:
+    async with lock:
         end_browser_playlist(live_id)
         _browser_hls.pop(live_id, None)
         _browser_locks.pop(live_id, None)
@@ -318,7 +318,7 @@ async def auto_terminate_stale_lives(db_session_factory) -> None:
                 live_id_str, live.ultimo_chunk_em, STALE_TIMEOUT_MINUTES,
             )
             stop_live_transcoder_sync(live_id_str)
-            finish_browser_hls(live_id_str)
+            await finish_browser_hls(live_id_str)
             await session.delete(live)
 
         if stale_lives:

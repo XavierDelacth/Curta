@@ -2875,3 +2875,213 @@ sqlalchemy.exc.IllegalStateChangeError: Method 'close()' can't be called here; m
 2026-06-24 10:51:07 | INFO     | app.services.live_service | Cleanup da live 4af15736-6a8a-4b95-8fad-ec9d0452dbbf agendado para daqui a 60 segundos
 2026-06-24 10:52:07 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 4af15736-6a8a-4b95-8fad-ec9d0452dbbf
 2026-06-24 10:52:07 | INFO     | app.services.live_service | Ficheiros HLS da live 4af15736-6a8a-4b95-8fad-ec9d0452dbbf eliminados
+2026-06-24 11:20:33 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-24 11:27:21 | INFO     | app.api.v1.routes.live | Live iniciada: 1fef0da6-96d4-4524-b491-2f193d6633dd por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: browser) — RTMP: rtmp://localhost:1935/live/1fef0da6-96d4-4524-b491-2f193d6633dd — HLS: /live-hls/1fef0da6-96d4-4524-b491-2f193d6633dd/master.m3u8
+2026-06-24 11:27:37 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1259 bytes (has_init=False)
+2026-06-24 11:27:37 | INFO     | app.services.live_service | Browser init [1fef0da6-96d4-4524-b491-2f193d6633dd]: buffered 1259 bytes, waiting for moof...
+2026-06-24 11:27:40 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 2155794 bytes (has_init=False)
+2026-06-24 11:27:41 | INFO     | app.services.live_service | Browser init [1fef0da6-96d4-4524-b491-2f193d6633dd]: extracted init (1259 bytes) + segment (2155794 bytes)
+2026-06-24 11:27:41 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_0.m4s (2155794 bytes)
+2026-06-24 11:27:41 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 1 segments, has_init=True
+2026-06-24 11:27:44 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1082396 bytes (has_init=True)
+2026-06-24 11:27:44 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_1.m4s (1082396 bytes)
+2026-06-24 11:27:44 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 2 segments, has_init=True
+2026-06-24 11:27:47 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1084248 bytes (has_init=True)
+2026-06-24 11:27:47 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_2.m4s (1084248 bytes)
+2026-06-24 11:27:47 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 3 segments, has_init=True
+2026-06-24 11:27:50 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1069783 bytes (has_init=True)
+2026-06-24 11:27:50 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_3.m4s (1069783 bytes)
+2026-06-24 11:27:50 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 4 segments, has_init=True
+2026-06-24 11:27:54 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1072767 bytes (has_init=True)
+2026-06-24 11:27:54 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_4.m4s (1072767 bytes)
+2026-06-24 11:27:54 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 5 segments, has_init=True
+2026-06-24 11:27:57 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1078097 bytes (has_init=True)
+2026-06-24 11:27:57 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_5.m4s (1078097 bytes)
+2026-06-24 11:27:57 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 6 segments, has_init=True
+2026-06-24 11:28:00 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1075440 bytes (has_init=True)
+2026-06-24 11:28:00 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_6.m4s (1075440 bytes)
+2026-06-24 11:28:00 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 7 segments, has_init=True
+2026-06-24 11:28:04 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1074105 bytes (has_init=True)
+2026-06-24 11:28:04 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_7.m4s (1074105 bytes)
+2026-06-24 11:28:04 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 8 segments, has_init=True
+2026-06-24 11:28:07 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1136807 bytes (has_init=True)
+2026-06-24 11:28:07 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_8.m4s (1136807 bytes)
+2026-06-24 11:28:07 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 9 segments, has_init=True
+2026-06-24 11:28:10 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1068373 bytes (has_init=True)
+2026-06-24 11:28:10 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_9.m4s (1068373 bytes)
+2026-06-24 11:28:10 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 10 segments, has_init=True
+2026-06-24 11:28:14 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1081821 bytes (has_init=True)
+2026-06-24 11:28:14 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_10.m4s (1081821 bytes)
+2026-06-24 11:28:14 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 11 segments, has_init=True
+2026-06-24 11:28:17 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1085054 bytes (has_init=True)
+2026-06-24 11:28:17 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_11.m4s (1085054 bytes)
+2026-06-24 11:28:17 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 12 segments, has_init=True
+2026-06-24 11:28:20 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1098614 bytes (has_init=True)
+2026-06-24 11:28:20 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_12.m4s (1098614 bytes)
+2026-06-24 11:28:20 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 13 segments, has_init=True
+2026-06-24 11:28:24 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1092690 bytes (has_init=True)
+2026-06-24 11:28:24 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_13.m4s (1092690 bytes)
+2026-06-24 11:28:24 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 14 segments, has_init=True
+2026-06-24 11:28:27 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1069518 bytes (has_init=True)
+2026-06-24 11:28:27 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_14.m4s (1069518 bytes)
+2026-06-24 11:28:27 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 15 segments, has_init=True
+2026-06-24 11:28:31 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1083275 bytes (has_init=True)
+2026-06-24 11:28:31 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_15.m4s (1083275 bytes)
+2026-06-24 11:28:31 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 16 segments, has_init=True
+2026-06-24 11:28:34 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1166646 bytes (has_init=True)
+2026-06-24 11:28:34 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_16.m4s (1166646 bytes)
+2026-06-24 11:28:34 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 17 segments, has_init=True
+2026-06-24 11:28:37 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1095620 bytes (has_init=True)
+2026-06-24 11:28:37 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_17.m4s (1095620 bytes)
+2026-06-24 11:28:37 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 18 segments, has_init=True
+2026-06-24 11:28:41 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1095572 bytes (has_init=True)
+2026-06-24 11:28:41 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_18.m4s (1095572 bytes)
+2026-06-24 11:28:41 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 19 segments, has_init=True
+2026-06-24 11:28:44 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1056897 bytes (has_init=True)
+2026-06-24 11:28:44 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_19.m4s (1056897 bytes)
+2026-06-24 11:28:44 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 20 segments, has_init=True
+2026-06-24 11:28:47 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1090770 bytes (has_init=True)
+2026-06-24 11:28:47 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_20.m4s (1090770 bytes)
+2026-06-24 11:28:47 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 21 segments, has_init=True
+2026-06-24 11:28:51 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: received 1062444 bytes (has_init=True)
+2026-06-24 11:28:51 | INFO     | app.services.live_service | Browser segment [1fef0da6-96d4-4524-b491-2f193d6633dd]: saved seg_21.m4s (1062444 bytes)
+2026-06-24 11:28:51 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: updated — 22 segments, has_init=True
+2026-06-24 11:28:51 | INFO     | app.services.live_service | Browser playlist [1fef0da6-96d4-4524-b491-2f193d6633dd]: ENDLIST appended
+2026-06-24 11:28:52 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live 1fef0da6-96d4-4524-b491-2f193d6633dd
+2026-06-24 11:28:53 | INFO     | app.services.live_service | Cleanup da live 1fef0da6-96d4-4524-b491-2f193d6633dd agendado para daqui a 60 segundos
+2026-06-24 11:28:53 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: 1fef0da6-96d4-4524-b491-2f193d6633dd
+2026-06-24 11:29:53 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 1fef0da6-96d4-4524-b491-2f193d6633dd
+2026-06-24 11:29:53 | INFO     | app.services.live_service | Ficheiros HLS da live 1fef0da6-96d4-4524-b491-2f193d6633dd eliminados
+2026-06-24 12:08:12 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-24 12:10:58 | INFO     | app.api.v1.routes.live | Live iniciada: 5dc1176a-f4c6-4b49-a8fc-17952c5f0db7 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/live/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7 — HLS: /live-hls/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7/master.m3u8
+2026-06-24 12:11:17 | INFO     | app.api.v1.routes.live | WHIP ingest [5dc1176a-f4c6-4b49-a8fc-17952c5f0db7]: a reencaminhar SDP (6829 bytes) para http://localhost:8889/live/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7/whip
+2026-06-24 12:11:19 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7/whip "HTTP/1.1 400 Bad Request"
+2026-06-24 12:11:19 | ERROR    | app.api.v1.routes.live | WHIP ingest [5dc1176a-f4c6-4b49-a8fc-17952c5f0db7]: MediaMTX retornou 400: {"error":"path 'live/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7' is not configured"}
+2026-06-24 12:11:25 | INFO     | app.api.v1.routes.live | WHIP ingest [5dc1176a-f4c6-4b49-a8fc-17952c5f0db7]: a reencaminhar SDP (6824 bytes) para http://localhost:8889/live/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7/whip
+2026-06-24 12:11:26 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7/whip "HTTP/1.1 400 Bad Request"
+2026-06-24 12:11:26 | ERROR    | app.api.v1.routes.live | WHIP ingest [5dc1176a-f4c6-4b49-a8fc-17952c5f0db7]: MediaMTX retornou 400: {"error":"path 'live/5dc1176a-f4c6-4b49-a8fc-17952c5f0db7' is not configured"}
+2026-06-24 12:12:59 | INFO     | app.api.v1.routes.live | Live iniciada: 40153e25-0753-4f2d-bab3-d808bb8ca627 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: browser) — RTMP: rtmp://localhost:1935/live/40153e25-0753-4f2d-bab3-d808bb8ca627 — HLS: /live-hls/40153e25-0753-4f2d-bab3-d808bb8ca627/master.m3u8
+2026-06-24 12:13:09 | INFO     | app.api.v1.routes.live | WHIP ingest [40153e25-0753-4f2d-bab3-d808bb8ca627]: a reencaminhar SDP (6826 bytes) para http://localhost:8889/live/40153e25-0753-4f2d-bab3-d808bb8ca627/whip
+2026-06-24 12:13:10 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/40153e25-0753-4f2d-bab3-d808bb8ca627/whip "HTTP/1.1 400 Bad Request"
+2026-06-24 12:13:10 | ERROR    | app.api.v1.routes.live | WHIP ingest [40153e25-0753-4f2d-bab3-d808bb8ca627]: MediaMTX retornou 400: {"error":"path 'live/40153e25-0753-4f2d-bab3-d808bb8ca627' is not configured"}
+2026-06-24 12:13:15 | INFO     | app.api.v1.routes.live | WHIP ingest [40153e25-0753-4f2d-bab3-d808bb8ca627]: a reencaminhar SDP (6828 bytes) para http://localhost:8889/live/40153e25-0753-4f2d-bab3-d808bb8ca627/whip
+2026-06-24 12:13:16 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/40153e25-0753-4f2d-bab3-d808bb8ca627/whip "HTTP/1.1 400 Bad Request"
+2026-06-24 12:13:16 | ERROR    | app.api.v1.routes.live | WHIP ingest [40153e25-0753-4f2d-bab3-d808bb8ca627]: MediaMTX retornou 400: {"error":"path 'live/40153e25-0753-4f2d-bab3-d808bb8ca627' is not configured"}
+2026-06-24 12:14:00 | WARNING  | app.services.live_service | Auto-terminação: live 5dc1176a-f4c6-4b49-a8fc-17952c5f0db7 sem chunks desde 2026-06-24 11:10:56.480366 (>3 min)
+2026-06-24 12:14:01 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-24 12:14:01 | INFO     | app.services.live_service | Cleanup da live 5dc1176a-f4c6-4b49-a8fc-17952c5f0db7 agendado para daqui a 60 segundos
+2026-06-24 12:15:01 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 5dc1176a-f4c6-4b49-a8fc-17952c5f0db7
+2026-06-24 12:16:07 | WARNING  | app.services.live_service | Auto-terminação: live 40153e25-0753-4f2d-bab3-d808bb8ca627 sem chunks desde 2026-06-24 11:12:58.806215 (>3 min)
+2026-06-24 12:16:08 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-24 12:16:08 | INFO     | app.services.live_service | Cleanup da live 40153e25-0753-4f2d-bab3-d808bb8ca627 agendado para daqui a 60 segundos
+2026-06-24 12:17:08 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 40153e25-0753-4f2d-bab3-d808bb8ca627
+2026-06-24 12:23:43 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-24 12:23:59 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-24 12:30:03 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-24 12:31:16 | INFO     | app.api.v1.routes.live | Live iniciada: e473eb20-49e2-4737-86c4-fe1ef163c839 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/live/e473eb20-49e2-4737-86c4-fe1ef163c839 — HLS: /live-hls/e473eb20-49e2-4737-86c4-fe1ef163c839/master.m3u8
+2026-06-24 12:31:26 | INFO     | app.api.v1.routes.live | WHIP ingest [e473eb20-49e2-4737-86c4-fe1ef163c839]: a reencaminhar SDP (6829 bytes) para http://localhost:8889/live/e473eb20-49e2-4737-86c4-fe1ef163c839/whip
+2026-06-24 12:31:28 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/e473eb20-49e2-4737-86c4-fe1ef163c839/whip "HTTP/1.1 201 Created"
+2026-06-24 12:31:29 | INFO     | app.api.v1.routes.live | WHIP ingest [e473eb20-49e2-4737-86c4-fe1ef163c839]: conectado com sucesso
+2026-06-24 12:31:33 | INFO     | app.api.v1.routes.live | WHIP ingest [e473eb20-49e2-4737-86c4-fe1ef163c839]: a reencaminhar SDP (6823 bytes) para http://localhost:8889/live/e473eb20-49e2-4737-86c4-fe1ef163c839/whip
+2026-06-24 12:31:34 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/e473eb20-49e2-4737-86c4-fe1ef163c839/whip "HTTP/1.1 201 Created"
+2026-06-24 12:31:35 | INFO     | app.api.v1.routes.live | WHIP ingest [e473eb20-49e2-4737-86c4-fe1ef163c839]: conectado com sucesso
+2026-06-24 12:34:37 | INFO     | app.api.v1.routes.live | WHIP delete [e473eb20-49e2-4737-86c4-fe1ef163c839]: a terminar sessão
+2026-06-24 12:34:38 | INFO     | httpx | HTTP Request: DELETE http://localhost:8889/live/e473eb20-49e2-4737-86c4-fe1ef163c839/whip "HTTP/1.1 404 Not Found"
+2026-06-24 12:34:39 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live e473eb20-49e2-4737-86c4-fe1ef163c839
+2026-06-24 12:34:39 | INFO     | app.services.live_service | Cleanup da live e473eb20-49e2-4737-86c4-fe1ef163c839 agendado para daqui a 60 segundos
+2026-06-24 12:34:39 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: e473eb20-49e2-4737-86c4-fe1ef163c839
+2026-06-24 12:34:56 | INFO     | app.api.v1.routes.live | Live iniciada: 218529a4-0840-46ba-881f-de866e3be9cd por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: browser) — RTMP: rtmp://localhost:1935/live/218529a4-0840-46ba-881f-de866e3be9cd — HLS: /live-hls/218529a4-0840-46ba-881f-de866e3be9cd/master.m3u8
+2026-06-24 12:35:06 | INFO     | app.api.v1.routes.live | WHIP ingest [218529a4-0840-46ba-881f-de866e3be9cd]: a reencaminhar SDP (6824 bytes) para http://localhost:8889/live/218529a4-0840-46ba-881f-de866e3be9cd/whip
+2026-06-24 12:35:07 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/218529a4-0840-46ba-881f-de866e3be9cd/whip "HTTP/1.1 201 Created"
+2026-06-24 12:35:07 | INFO     | app.api.v1.routes.live | WHIP ingest [218529a4-0840-46ba-881f-de866e3be9cd]: conectado com sucesso
+2026-06-24 12:35:39 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live e473eb20-49e2-4737-86c4-fe1ef163c839
+2026-06-24 12:38:27 | WARNING  | app.services.live_service | Auto-terminação: live 218529a4-0840-46ba-881f-de866e3be9cd sem chunks desde 2026-06-24 11:35:07.353605 (>3 min)
+2026-06-24 12:38:27 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-24 12:38:27 | INFO     | app.services.live_service | Cleanup da live 218529a4-0840-46ba-881f-de866e3be9cd agendado para daqui a 60 segundos
+2026-06-24 12:39:28 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 218529a4-0840-46ba-881f-de866e3be9cd
+2026-06-24 12:46:58 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-24 12:47:42 | INFO     | app.api.v1.routes.live | Live iniciada: fe50bb8e-b584-4a91-a87d-ddc5a464a061 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: browser) — RTMP: rtmp://localhost:1935/live/fe50bb8e-b584-4a91-a87d-ddc5a464a061 — HLS: /live-hls/fe50bb8e-b584-4a91-a87d-ddc5a464a061/master.m3u8
+2026-06-24 12:47:54 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1259 bytes (has_init=False)
+2026-06-24 12:47:54 | INFO     | app.services.live_service | Browser init [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: buffered 1259 bytes, waiting for moof...
+2026-06-24 12:47:57 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 2081341 bytes (has_init=False)
+2026-06-24 12:47:57 | INFO     | app.services.live_service | Browser init [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: extracted init (1259 bytes) + segment (2081341 bytes)
+2026-06-24 12:47:57 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_0.m4s (2081341 bytes)
+2026-06-24 12:47:57 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 1 segments, has_init=True
+2026-06-24 12:48:00 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1070738 bytes (has_init=True)
+2026-06-24 12:48:00 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_1.m4s (1070738 bytes)
+2026-06-24 12:48:00 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 2 segments, has_init=True
+2026-06-24 12:48:04 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1093787 bytes (has_init=True)
+2026-06-24 12:48:04 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_2.m4s (1093787 bytes)
+2026-06-24 12:48:04 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 3 segments, has_init=True
+2026-06-24 12:48:07 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1073112 bytes (has_init=True)
+2026-06-24 12:48:07 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_3.m4s (1073112 bytes)
+2026-06-24 12:48:07 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 4 segments, has_init=True
+2026-06-24 12:48:11 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1072942 bytes (has_init=True)
+2026-06-24 12:48:11 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_4.m4s (1072942 bytes)
+2026-06-24 12:48:12 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 5 segments, has_init=True
+2026-06-24 12:48:14 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1093223 bytes (has_init=True)
+2026-06-24 12:48:14 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_5.m4s (1093223 bytes)
+2026-06-24 12:48:14 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 6 segments, has_init=True
+2026-06-24 12:48:18 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1100991 bytes (has_init=True)
+2026-06-24 12:48:19 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_6.m4s (1100991 bytes)
+2026-06-24 12:48:19 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 7 segments, has_init=True
+2026-06-24 12:48:22 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1072587 bytes (has_init=True)
+2026-06-24 12:48:22 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_7.m4s (1072587 bytes)
+2026-06-24 12:48:22 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 8 segments, has_init=True
+2026-06-24 12:48:26 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1118277 bytes (has_init=True)
+2026-06-24 12:48:26 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_8.m4s (1118277 bytes)
+2026-06-24 12:48:26 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 9 segments, has_init=True
+2026-06-24 12:48:29 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1076365 bytes (has_init=True)
+2026-06-24 12:48:29 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_9.m4s (1076365 bytes)
+2026-06-24 12:48:29 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 10 segments, has_init=True
+2026-06-24 12:48:32 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1054121 bytes (has_init=True)
+2026-06-24 12:48:33 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_10.m4s (1054121 bytes)
+2026-06-24 12:48:33 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 11 segments, has_init=True
+2026-06-24 12:48:36 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1089843 bytes (has_init=True)
+2026-06-24 12:48:36 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_11.m4s (1089843 bytes)
+2026-06-24 12:48:36 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 12 segments, has_init=True
+2026-06-24 12:48:40 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1053563 bytes (has_init=True)
+2026-06-24 12:48:40 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_12.m4s (1053563 bytes)
+2026-06-24 12:48:40 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 13 segments, has_init=True
+2026-06-24 12:48:43 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1050281 bytes (has_init=True)
+2026-06-24 12:48:43 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_13.m4s (1050281 bytes)
+2026-06-24 12:48:43 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 14 segments, has_init=True
+2026-06-24 12:48:46 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1043226 bytes (has_init=True)
+2026-06-24 12:48:46 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_14.m4s (1043226 bytes)
+2026-06-24 12:48:46 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 15 segments, has_init=True
+2026-06-24 12:48:49 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1041374 bytes (has_init=True)
+2026-06-24 12:48:49 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_15.m4s (1041374 bytes)
+2026-06-24 12:48:49 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 16 segments, has_init=True
+2026-06-24 12:48:53 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1041374 bytes (has_init=True)
+2026-06-24 12:48:53 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_16.m4s (1041374 bytes)
+2026-06-24 12:48:53 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 17 segments, has_init=True
+2026-06-24 12:48:56 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1071479 bytes (has_init=True)
+2026-06-24 12:48:56 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_17.m4s (1071479 bytes)
+2026-06-24 12:48:56 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 18 segments, has_init=True
+2026-06-24 12:49:00 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1077181 bytes (has_init=True)
+2026-06-24 12:49:00 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_18.m4s (1077181 bytes)
+2026-06-24 12:49:00 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 19 segments, has_init=True
+2026-06-24 12:49:03 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1103849 bytes (has_init=True)
+2026-06-24 12:49:03 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_19.m4s (1103849 bytes)
+2026-06-24 12:49:03 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 20 segments, has_init=True
+2026-06-24 12:49:06 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1079573 bytes (has_init=True)
+2026-06-24 12:49:06 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_20.m4s (1079573 bytes)
+2026-06-24 12:49:06 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 21 segments, has_init=True
+2026-06-24 12:49:10 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1087868 bytes (has_init=True)
+2026-06-24 12:49:10 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_21.m4s (1087868 bytes)
+2026-06-24 12:49:10 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 22 segments, has_init=True
+2026-06-24 12:49:13 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1088651 bytes (has_init=True)
+2026-06-24 12:49:13 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_22.m4s (1088651 bytes)
+2026-06-24 12:49:13 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 23 segments, has_init=True
+2026-06-24 12:49:17 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 1052931 bytes (has_init=True)
+2026-06-24 12:49:17 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: saved seg_23.m4s (1052931 bytes)
+2026-06-24 12:49:17 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: updated — 24 segments, has_init=True
+2026-06-24 12:49:19 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: ENDLIST appended
+2026-06-24 12:49:20 | INFO     | app.services.live_service | Browser segment [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: received 860385 bytes (has_init=False)
+2026-06-24 12:49:20 | INFO     | app.services.live_service | Browser init [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: buffered 860385 bytes, waiting for moof...
+2026-06-24 12:49:21 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live fe50bb8e-b584-4a91-a87d-ddc5a464a061
+2026-06-24 12:49:21 | INFO     | app.services.live_service | Browser playlist [fe50bb8e-b584-4a91-a87d-ddc5a464a061]: ENDLIST appended
+2026-06-24 12:49:21 | INFO     | app.services.live_service | Cleanup da live fe50bb8e-b584-4a91-a87d-ddc5a464a061 agendado para daqui a 60 segundos
+2026-06-24 12:49:21 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: fe50bb8e-b584-4a91-a87d-ddc5a464a061
+2026-06-24 12:50:21 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live fe50bb8e-b584-4a91-a87d-ddc5a464a061
+2026-06-24 12:50:21 | INFO     | app.services.live_service | Ficheiros HLS da live fe50bb8e-b584-4a91-a87d-ddc5a464a061 eliminados
