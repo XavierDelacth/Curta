@@ -1,4 +1,7 @@
+import subprocess
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,7 +16,29 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.db.database import get_session_factory
-from app.api.v1.routes import admin, auth, catalog, users, curtas, lookup, streaming, download, interacoes
+from app.api.v1.routes import admin, auth, catalog, live, users, curtas, lookup, streaming, download, interacoes
+
+_mediamtx_process: subprocess.Popen | None = None
+
+
+def _start_mediamtx() -> subprocess.Popen | None:
+    """Inicia o MediaMTX em background."""
+    mediamtx_bin = Path("mediamtx/bin/mediamtx.exe" if sys.platform == "win32" else "mediamtx/bin/mediamtx")
+    if not mediamtx_bin.exists():
+        return None
+    proc = subprocess.Popen([str(mediamtx_bin)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return proc
+
+
+def _stop_mediamtx(proc: subprocess.Popen | None) -> None:
+    if proc is None:
+        return
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
 
 setup_logging()
 
@@ -66,16 +91,20 @@ async def seed_categorias():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Gerencia o ciclo de vida da aplicação: cria diretórios necessários e
-     insere dados iniciais ao arrancar."""
-    import pathlib
-    for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR]:
-        pathlib.Path(d).mkdir(parents=True, exist_ok=True)
+    """Gerencia o ciclo de vida da aplicação: cria diretórios necessários,
+     insere dados iniciais e inicia o MediaMTX ao arrancar."""
+    global _mediamtx_process
+    for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR, settings.LIVE_HLS_DIR]:
+        Path(d).mkdir(parents=True, exist_ok=True)
+
+    _mediamtx_process = _start_mediamtx()
 
     # Tabelas geridas pelo Alembic — não usar create_tables()
     await seed_roles()
     await seed_categorias()
     yield
+
+    _stop_mediamtx(_mediamtx_process)
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -122,9 +151,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-import pathlib
-pathlib.Path(settings.THUMBNAIL_DIR).mkdir(parents=True, exist_ok=True)
- # Disponibiliza as miniaturas estaticamente em /thumbnails.
 app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
 
 app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Autenticação"])
@@ -136,6 +162,10 @@ app.include_router(streaming.router, prefix="/api/v1/streaming", tags=["Streamin
 app.include_router(lookup.router,   prefix="/api/v1/lookup",   tags=["Lookup"])
 app.include_router(download.router,  prefix="/api/v1/download",  tags=["Download"])
 app.include_router(interacoes.router, prefix="/api/v1/interacoes", tags=["Interações"])
+app.include_router(live.router,      prefix="/api/v1/live",      tags=["Live Streaming"])
+
+
+app.mount("/live-hls", StaticFiles(directory=settings.LIVE_HLS_DIR), name="live_hls")
 
 
 @app.get("/health", tags=["Sistema"])

@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     THUMBNAIL_WIDTH: int = 640      # largura da thumbnail em pixels
     THUMBNAIL_HEIGHT: int = 360     # altura da thumbnail em pixels
 
+    # ── Live Streaming (RF24) ─────────────────────────────────────────────────
+    LIVE_HLS_DIR: str = "uploads/live-hls"      # diretório para segmentos HLS de lives
+    MEDIAMTX_CONFIG_DIR: str = "mediamtx"        # diretório de configuração do MediaMTX
+
     # ── Segurança – bcrypt ────────────────────────────────────────────────────
     BCRYPT_ROUNDS: int = 12
 

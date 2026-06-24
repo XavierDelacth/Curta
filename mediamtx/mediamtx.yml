@@ -1,0 +1,42 @@
+# MediaMTX Configuration for CurtaStream Live Streaming
+# Download: https://github.com/bluenviron/mediamtx/releases
+# Docs: https://github.com/bluenviron/mediamtx
+
+# RTSP
+rtsp: no
+
+# RTMP - used for mobile app ingestion
+rtmp: yes
+rtmpAddress: :1935
+
+# HLS - output for web/mobile playback
+hls: yes
+hlsAddress: :8888
+hlsDirectory: ./uploads/live-hls
+hlsSegmentCount: 6
+hlsSegmentDuration: 2s
+hlsPartDuration: 200ms
+hlsSegmentMaxSize: 50M
+hlsAllowOrigin: "*"
+
+# WebRTC - permite ingestão do browser (WHIP)
+webrtc: yes
+webrtcAddress: :8889
+webrtcICEHostNAT1To1IPs: ["127.0.0.1"]
+
+# CORS
+cors: yes
+corsAllowOrigin: "*"
+
+# API
+api: yes
+apiAddress: :9997
+
+# Metrics
+metrics: no
+
+# Path defaults - any path is allowed
+paths:
+  live:
+    name: live
+    source: publisher

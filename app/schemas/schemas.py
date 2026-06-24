@@ -349,6 +349,58 @@ class UserStats(BaseModel):
     total_comentarios: int
 
 
+# ─── Live Streaming (RF24) ─────────────────────────────────────────────────────
+
+class LiveCreate(BaseModel):
+    """Esquema de entrada para iniciar uma transmissão ao vivo."""
+    titulo: str
+    descricao: str = ""
+    source: str = "rtmp"  # "rtmp" | "browser"
+
+
+class LiveOut(BaseModel):
+    """Esquema de saída para uma transmissão ao vivo."""
+    id: UUID
+    criador_id: UUID
+    titulo: str
+    descricao: str
+    status: str
+    rtmp_url: str
+    hls_url: str
+    iniciado_em: datetime
+    terminado_em: datetime | None = None
+
+    model_config = {"from_attributes": True}
+
+
+class LiveListOut(BaseModel):
+    """Esquema de saída para a listagem de transmissões ao vivo ativas."""
+    id: UUID
+    criador_id: UUID
+    criador_nome: str
+    titulo: str
+    descricao: str
+    hls_url: str
+    iniciado_em: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class LiveIniciarResponse(BaseModel):
+    """Esquema de saída para a resposta de início de transmissão ao vivo."""
+    id: UUID
+    titulo: str
+    rtmp_url: str
+    hls_url: str
+    source: str
+    mensagem: str = "Transmissão iniciada. Envie o stream para o URL RTMP."
+
+
+class LiveTerminarResponse(BaseModel):
+    """Esquema de saída para a resposta de término de transmissão ao vivo."""
+    mensagem: str = "Transmissão terminada e dados eliminados."
+
+
 # ─── Extra ────────────────────────────────────────────────────────────────────
 
 class DecryptedResponse(BaseModel):
