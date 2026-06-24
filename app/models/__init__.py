@@ -6,6 +6,7 @@ from app.models.curta import CurtaMetragem, Tag, CurtaTag, MediaAsset, Streaming
 from app.models.interacao import Visualizacao, Avaliacao, Comentario, Favorito, Download
 from app.models.live import LiveStream
 from app.models.system_log import SystemLog
+from app.models.certificate import UserCertificate  # noqa: F401
 
 __all__ = [
     "Base",
@@ -16,4 +17,5 @@ __all__ = [
     "Visualizacao", "Avaliacao", "Comentario", "Favorito", "Download",
     "LiveStream",
     "SystemLog",
+    "UserCertificate",
 ]

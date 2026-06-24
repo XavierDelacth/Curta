@@ -1,53 +1,180 @@
-# Visão Geral — CurtaStream Backend
+# Visão Geral — CurtaStream
 
 ## Stack
 - **Runtime:** Python 3.12 + FastAPI + Uvicorn
-- **DB:** PostgreSQL 16 (Neon cloud) via asyncpg + SQLAlchemy (async)
+- **DB:** PostgreSQL 16 (Neon cloud) via asyncpg + SQLAlchemy async
 - **Auth:** JWT (access + refresh), `get_current_user` / `require_realizador`
+- **Frontend:** React Native / Expo (web bundle `entry.bundle`)
 - **Streaming:** MediaMTX v1.11.3 (RTMP + WHIP/WebRTC → HLS) + Browser Legacy (MediaRecorder → fMP4 → HLS)
-- **Proxy CORS:** Node.js (porta 3000) → Backend (porta 8000) — **não usado atualmente** (frontend aponta direto para :8000 via `.env`)
 - **MediaMTX:** Subprocesso gerido pelo `lifespan` do FastAPI, binário em `mediamtx/bin/mediamtx.exe`, config em `mediamtx/mediamtx.yml`
 
-## Live Stream — Modelo (`app/models/live.py`)
+## API — Curta Endpoints (`app/api/v1/routes/curtas.py`)
 
-| Campo | Tipo | Notas |
-|-------|------|-------|
-| `id` | UUID PK | |
-| `criador_id` | UUID FK → users | |
-| `titulo` | String(200) | |
-| `descricao` | Text | |
-| `status` | String(20) | `ativa` \| `pausada` \| `terminada` |
-| `rtmp_url` | String(500) | Ex: `rtmp://localhost:1935/live/{id}` |
-| `hls_url` | String(500) | Ex: `/live-hls/{id}/master.m3u8` |
-| `iniciado_em` | DateTime (naive) | |
-| `terminado_em` | DateTime (naive) | nullable |
-| `ultimo_chunk_em` | DateTime (naive) | nullable, para auto-terminação |
-
-## API — Live Endpoints (`app/api/v1/routes/live.py`)
-
-### Listar / Obter
-| Método | Rota | Autenticação | Descrição |
-|--------|------|-------------|-----------|
-| GET | `/` | — | Lista lives `ativa` |
-| GET | `/{live_id}` | — | Detalhes de qualquer live |
-
-### CRUD
 | Método | Rota | Auth | Descrição |
 |--------|------|------|-----------|
-| POST | `/iniciar` | realizador | Cria live; `source` pode ser `"whip"`, `"browser"` ou `"rtmp"` |
-| POST | `/{live_id}/whip` | criador | Proxy WHIP: reencaminha SDP offer do browser para MediaMTX |
-| DELETE | `/{live_id}/whip` | criador/admin | Termina sessão WHIP no MediaMTX |
-| POST | `/{live_id}/push-chunk` | criador | **DEPRECATED** — Recebe chunk fMP4 do browser, gera HLS manualmente |
-| POST | `/{live_id}/finish-push` | criador | **DEPRECATED** — Assinala fim de chunks |
-| POST | `/{live_id}/pausar` | criador/admin | `status = "pausada"` |
-| POST | `/{live_id}/retomar` | criador/admin | `status = "ativa"` |
-| POST | `/{live_id}/terminar` | criador/admin | `status = "terminada"`, cleanup após 60s |
+| GET | `/` | — | Lista curtas com filtros (categoria, título, tag, data) |
+| POST | `/` | realizador | Cria curta em estado `rascunho` |
+| GET | `/{id}` | — | Detalhes de uma curta |
+| PUT | `/{id}` | autor/admin | Atualiza campos da curta |
+| DELETE | `/{id}` | autor/admin | Elimina curta |
+| GET | `/{id}/status` | — | Estado de processamento (`rascunho`, `a_processar`, `publicado`, `erro`) |
+| POST | `/{id}/upload` | realizador | Upload de vídeo → `202 Accepted` + pipeline em background |
 
-### SSE / Viewers
+### Pipeline de Upload (Background)
+
+```mermaid
+sequenceDiagram
+    Frontend->>Backend: POST /curtas/{id}/upload
+    Backend-->>Frontend: 202 {id, status: "a_processar"}
+    Frontend->>Backend: GET /curtas/{id}/status (poll a cada 2s)
+    
+    Note over Backend: Background task:
+    Note over Backend: 1. get_video_info
+    Note over Backend: 2. compress_video (stream copy)
+    Note over Backend: 3. generate_thumbnail
+    Note over Backend: 4. encrypt_to_curta (.curta)
+    Note over Backend: 5. generate_hls_variants (multi-res)
+    Note over Backend: 6. Persistir na DB (sessão fresca)
+    
+    Backend-->>Frontend: status = "publicado"
+    Frontend->>Backend: GET /curtas/{id}
+    Backend-->>Frontend: CurtaOut completo
+```
+
+## API — Download Endpoints (`app/api/v1/routes/download.py`)
+
 | Método | Rota | Auth | Descrição |
 |--------|------|------|-----------|
-| GET | `/{live_id}/events` | — | SSE: eventos `live_started`, `live_ended`, `live_paused`, `live_resumed`, `viewer_update` |
-| GET | `/{live_id}/viewers` | — | Contagem atual de viewers (`_live_viewers[live_id]`) |
+| GET | `/` | user/admin | Lista downloads do utilizador |
+| POST | `/{curta_id}` | user | Regista pedido de download |
+| GET | `/{curta_id}` | user | Descarrega ficheiro (.curta ou MP4) |
+| DELETE | `/{curta_id}` | user | Remove download (soft-delete) |
+
+### Parâmetros GET /{curta_id}
+- `desencriptar=false`: Se true, desencripta .curta e devolve MP4
+- `anexo=false`: Se true, `Content-Disposition: attachment` (download nativo browser)
+
+### Comportamento
+- **Default** (`anexo=false`): `FileResponse` sem `Content-Disposition` + `media_type` custom (`application/x-cryptocurta` para .curta, `video/mp4` para MP4) — o Chrome não intercepta como download, `fetch()` consegue ler o blob
+- **Com** `anexo=true`: `FileResponse` com `filename` → `Content-Disposition: attachment` → download nativo
+
+## API — Streaming / Download / Encriptação
+
+### Ficheiro .curta (encriptado)
+- `app/services/encryption.py`: `encrypt_to_curta()` / `decrypt_curta()` — AES encripta/desencripta ficheiro
+- Streaming desencripta on-the-fly (`app/services/streaming.py`)
+
+### StaticFiles
+| Mount | Diretório | Notas |
+|-------|-----------|-------|
+| `/api/v1/thumbnails` | `uploads/thumbnails/` | Compatível com prefixo API |
+| `/thumbnails` | `uploads/thumbnails/` | Retrocompatibilidade |
+| `/live-hls` | `uploads/live-hls/` | Streaming HLS de lives |
+
+## Serviços (`app/services/`)
+
+### `compression.py`
+- `get_video_info(path)` — ffprobe: codec, resolução, duração
+- `compress_video(input, output, codec)` — stream copy com `-movflags +faststart`
+- `generate_thumbnail(input, output)` — ffmpeg thumbnail no frame 3s
+- `encrypt_to_curta(input, output)` — AES encripta ficheiro
+- `generate_hls_variants(input, hls_dir, input_height)` — ffmpeg multi-res (480p/720p/1080p)
+- `criar_media_asset(db, ...)` + `criar_streaming_variante(db, ...)` — persistência
+
+### `encryption.py`
+- AES encriptação/desencriptação para .curta
+- `decrypt_curta(curta_path)` → bytes MP4
+
+### `files.py`
+- `save_upload_file(upload_file, upload_dir)` → sanitiza filename (remove `&`, `,`, espaços, etc.)
+- `build_output_path(base_dir, original_path, suffix)` → constrói path com UUID preservado
+
+### `oauth2.py`
+- `create_access_token(data)` + `create_refresh_token(data)`
+- `verify_token(token, token_type)` — verifica JWT
+
+## Live Stream (`app/services/live_service.py`)
+
+Ver secção específica no final.
+
+## Estrutura de Diretórios
+
+```
+curta_backend/
+├── app/
+│   ├── api/v1/routes/
+│   │   ├── curtas.py          # CRUD + upload + status
+│   │   ├── download.py        # Download endpoints
+│   │   ├── streaming.py       # Streaming com desencriptação
+│   │   └── live.py            # Live streaming endpoints
+│   ├── services/
+│   │   ├── compression.py     # Pipeline: compressão, thumbnail, HLS
+│   │   ├── encryption.py      # AES encriptação/desencriptação
+│   │   ├── files.py           # Upload, paths, sanitização
+│   │   └── live_service.py    # Gestão de lives, WHIP, SSE
+│   ├── models/
+│   │   ├── curta.py           # CurtaMetragem com stream_url property
+│   │   └── live.py            # LiveStream
+│   ├── schemas/
+│   │   └── schemas.py         # Pydantic: CurtaOut, CurtaStatusOut, etc.
+│   └── db/
+│       └── database.py        # Engine, session factory, get_db
+├── uploads/                   # Ignorado pelo git
+│   ├── originals/
+│   ├── compressed/
+│   ├── thumbnails/
+│   ├── curta/                 # .curta encriptados
+│   └── hls/                   # HLS segments multi-res
+├── mediamtx/
+│   ├── mediamtx.yml           # Config principal
+│   └── bin/mediamtx.exe       # Binário
+└── tests/
+    ├── test_curtas.py
+    ├── test_download.py
+    └── test_streaming.py
+```
+
+## Contexto da Sessão Atual (2026-06-24)
+
+### Problemas Resolvidos
+
+#### 1. Download com `net::ERR_FAILED 200 (OK)`
+- **Causa**: Chrome/Safari intercepta `Content-Type: application/octet-stream` como download nativo mesmo sem `Content-Disposition: attachment`, fazendo o `fetch()` falhar com `ERR_FAILED`
+- **Solução**: 
+  - `.curta` → `application/x-cryptocurta` (custom MIME que Chrome não intercepta)
+  - `.mp4` → `video/mp4`
+  - `anexo=true` → `Content-Disposition: attachment` (quando user quer download nativo)
+  - Usar `FileResponse` em vez de `Response` (streaming, sem carregar ficheiro todo em memória)
+
+#### 2. Conexão DB morre durante pipeline de background
+- **Causa**: Pipeline segura sessão DB durante minutos de processamento de vídeo (compressão, thumbnail, HLS); Neon fecha conexões idle
+- **Solução**: Separar sessão DB em 3 fases:
+  1. **Fase 1**: sessão curta para carregar a curta → liberta
+  2. **Processamento** (compressão, thumbnail, encriptação, HLS): **sem DB aberto**
+  3. **Fase 3**: sessão **nova** para persistir resultado → liberta
+
+#### 3. Filename com caracteres URL-inseguros
+- **Causa**: Títulos como "YOU, ME & TUSCANY" causavam problemas de URL
+- **Solução**: Sanitização com `re.sub(r'[^\w.-]', '_', ...)` em `app/utils/files.py`
+
+#### 4. StaticFiles mount incompatível com prefixo API
+- **Causa**: Frontend usa `EXPO_PUBLIC_API_URL=http://localhost:8000/api/v1` como base, mas StaticFiles montado em `/thumbnails`
+- **Solução**: Montar também em `/api/v1/thumbnails` (mantendo `/thumbnails` retrocompatível)
+
+### Estado dos Testes
+- **67/68 passam** (1 falha conhecida: `test_stream_com_range_retorna_206` retorna 200 em vez de 206)
+
+### Decisões Técnicas
+- `pool_pre_ping=True` na engine SQLAlchemy (conexões testadas antes de usar)
+- Sessão async com `async_sessionmaker` + `async with factory() as db:`
+- Background task usa `get_session_factory()` diretamente (não `get_db()` do Depends)
+- `db.flush()` em vez de `db.commit()` nas fases intermédias (evita StaleDataError)
+- `rollback()` antes de set "erro" na exceção
+
+### Próximos Passos (Frontend)
+- Implementar polling de `GET /curtas/{id}/status` após upload (já feito no frontend)
+- Mostrar "A processar vídeo…" durante pipeline
+- Só navegar para página do filme quando `status === "publicado"`
 
 ## MediaMTX — Integração
 
@@ -58,11 +185,6 @@
 - API em `:9997`
 - Paths dinâmicos via `all: source: publisher` (WHIP cria `live/{id}` automaticamente)
 
-### Inicialização (`main.py:_start_mediamtx()`)
-- Procura binário em `mediamtx/bin/mediamtx.exe`
-- Passa `mediamtx/mediamtx.yml` como argumento posicional
-- Se o config não existir, MediaMTX usa config vazia → **paths não funcionam**
-
 ### WHIP Flow (Browser → MediaMTX → HLS)
 1. Browser cria `RTCPeerConnection` + SDP offer
 2. Frontend faz `POST /api/v1/live/{id}/whip` com `Content-Type: application/sdp`
@@ -72,103 +194,9 @@
 6. Browser faz `setRemoteDescription` → ICE negotiation
 7. MediaMTX gera HLS em `uploads/live-hls/{id}/` → servido via StaticFiles em `/live-hls/{id}/`
 
-### Flag `# DEPRECATED` no código `live_service.py`
-As funções `push_browser_segment()`, `finish_browser_hls()`, `_write_browser_playlist()`, `_try_atomic_write()` estão marcadas como **DEPRECATED**. WHIP é o método recomendado.
-
-## Browser HLS — Lógica Legacy (`app/services/live_service.py` — DEPRECATED)
-
-### Input
-- MediaRecorder envia chunks fMP4 via `POST /{live_id}/push-chunk`
-- Cada chunk é processado por `push_browser_segment()`
-
-### Buffer de init
-- Primeiros chunks podem ser minúsculos (36 B, 1223 B)
-- `_browser_hls[live_id]['init_buffer']` acumula chunks até encontrar `moof`
-- Quando `moof` é encontrado: `init.mp4` = tudo antes do `moof` (ftyp + moov), `seg_N.m4s` = `moof` em diante
-
-### Escrita de Playlist
-- `_write_browser_playlist()` chamado após cada chunk
-- `_try_atomic_write()`: tenta tmp + replace, fallback para escrita direta se `PermissionError`
-
-### Thread Safety (atualizado)
-- `_browser_locks`: `asyncio.Lock` por `live_id` (migrado de `threading.Lock`)
-- `push_browser_segment` e `finish_browser_hls` são `async`
-
-## SSE — Eventos em Tempo Real
-
-### Backend
-- `broadcast_live_event(live_id, event_type, data)`: envia SSE para todos os listeners dessa live
-- `_live_sse_listeners`: `dict[str, list[asyncio.Queue]]` mapeia live_id → filas SSE
-- Eventos: `live_started`, `live_ended`, `live_paused`, `live_resumed`, `viewer_update`
-- Chamadas a `broadcast_live_event()` nos endpoints `terminar`, `pausar`, `retomar`
-
-### Frontend
-- Player (`/live/player/[id].tsx`) usa `EventSource` em vez de polling
-- URL: `${BASE_URL}/live/${live_id}/events`
-- Recebe `live_ended` → mostra "Live terminada"; `viewer_update` → atualiza contador
-
-## Viewers
-- `_live_viewers: dict[str, int]` em `live_service.py`
-- Incrementado ao abrir player, decrementado ao fechar
-- `/api/v1/live/{id}/viewers` devolve contagem atual
-
-## Problemas Conhecidos / Resolvidos
-
-### Resolvidos (nesta sessão)
-1. **MediaMTX não encontra config**: `mediamtx.yml` estava em `mediamtx/` mas MediaMTX procurava na raiz → `main.py` passou a passar o caminho como argumento
-2. **Campos `cors: yes` e `corsAllowOrigin` inválidos**: versão v1.11.3 não suporta estes campos (CORS é configurado por protocolo: `hlsAllowOrigin`, `webrtcAllowOrigin`)
-3. **`webrtcICEHostNAT1To1IPs` deprecated**: substituído por `webrtcAdditionalHosts` + adicionado `webrtcICETCP: yes` + STUN servers
-4. **Path `live/{id}` não permitido no MediaMTX**: config só tinha `live:` literal → adicionado `all: source: publisher` para permitir paths dinâmicos
-5. **Frontend não passava `source` (whip/browser) da index para stream page**: `router.replace` só passava `id`; stream page hardcoded a `'whip'`
-
-### Por resolver
-1. **WHIP recebe `201 Created` mas WebRTC/ICE não estabelece**: MediaMTX aceita o SDP, browser recebe answer, mas a conexão real (ICE/DTLS) falha — DELETE devolve 404 (sessão já morta), nenhum HLS gerado. Possíveis causas:
-   - Deprecated `webrtcICEHostNAT1To1IPs` pode não estar a funcionar (trocado para `webrtcAdditionalHosts` mas ainda não testado)
-   - Browser e MediaMTX na mesma máquina com problemas de loopback/candidatos ICE
+### Problemas Conhecidos
+1. **WHIP recebe `201 Created` mas WebRTC/ICE não estabelece**: conexão real falha — DELETE devolve 404 (sessão já morta), nenhum HLS gerado. Possíveis causas:
+   - `webrtcAdditionalHosts` pode não estar a funcionar (não testado)
+   - Browser e MediaMTX na mesma máquina com problemas de loopback/ICE
    - Porta ICE/UDP 8189 pode ter firewall
 2. **`test_stream_com_range_retorna_206` falha** (pré-existente, retorna 200 em vez de 206)
-3. **`erro.txt` com console do utilizador**: `GET /live-hls/{id}/master.m3u8 404` quando HLS não foi gerado
-
-## MediaMTX Config Paths
-
-- Config principal: `curta_backend/mediamtx/mediamtx.yml`
-- Config em `mediamtx/bin/mediamtx.yml` (apenas se executado manualmente dessa pasta)
-- `main.py` agora passa explicitamente `mediamtx/mediamtx.yml` como argumento
-
-## Auto-terminação (`auto_terminate_stale_lives`)
-- Loop a cada 30s (iniciado no `lifespan` do FastAPI)
-- Termina lives `ativa` sem chunks há > 3 min
-- `ultimo_chunk_em` é atualizado a cada `push-chunk`
-- Fallback para `iniciado_em` se `ultimo_chunk_em` for NULL
-- Ignora lives `pausada`
-
-## Cleanup (`_schedule_cleanup`)
-- Após `terminar_live`, cleanup é **agendado 60s depois**
-- Usa `threading.Timer` (não bloqueia a response)
-
-## Migrations Alembic
-| Ficheiro | Descrição |
-|----------|-----------|
-| `922833646689_initial.py` | Tabelas iniciais (users, curtas, etc) |
-| `717e3cae0857_add_erro_and_a_processar_to_status_check.py` | Status "erro" + "a_processar" |
-| `d4e5f6a7b8c9_add_live_streams_table.py` | Cria `live_streams` |
-| `e5f6a7b8c9d0_add_ultimo_chunk_em_to_live_streams.py` | Coluna `ultimo_chunk_em` |
-
-## Ficheiros Modificados (nesta sessão)
-
-### Backend
-- `main.py`: `_start_mediamtx()` passa config path como argumento
-- `mediamtx/mediamtx.yml`: `webrtcAdditionalHosts`, `webrtcICETCP`, STUN, `all` path, removido `cors`/`corsAllowOrigin`
-- `mediamtx/bin/mediamtx.yml`: mesmas correções
-- `app/api/v1/routes/live.py`: WHIP endpoints, SSE, viewers, broadcast
-- `app/services/live_service.py`: Async locks, SSE broadcast, viewers, deprecation markers
-- `requirements.txt`: Added `httpx`, `sse-starlette>=1.0,<2.0`
-
-### Frontend
-- `src/app/live/index.tsx`: `router.replace` passa `?source=` no URL
-- `src/app/live/stream/[id].tsx`: Lê `source` dos params, `sourceRef` usa o valor recebido
-- `src/app/live/player/[id].tsx`: SSE com `EventSource` em vez de polling
-- `src/services/live-service.ts`: `pushChunkWithRetry()` com exponential backoff
-
-## Config Frontend
-- `.env`: `EXPO_PUBLIC_API_URL=http://localhost:8000/api/v1` (direto, sem proxy CORS)

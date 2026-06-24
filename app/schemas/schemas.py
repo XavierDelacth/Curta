@@ -166,6 +166,7 @@ class CurtaOut(BaseModel):
     categoria_id: UUID
     video_path: Optional[str] = None
     capa_path: Optional[str] = None
+    stream_url: Optional[str] = None
     status: str
     visualizacoes: int
     total_gostos: int = 0
@@ -182,6 +183,12 @@ class CurtaListResponse(BaseModel):
     """Esquema de saída para a listagem paginada de curtas-metragens."""
     total: int
     curtas: List[CurtaOut]
+
+
+class CurtaStatusOut(BaseModel):
+    """Esquema de saída para o estado de processamento de uma curta."""
+    id: UUID
+    status: str
 
 
 # ─── Visualização ────────────────────────────────────────────────────────────

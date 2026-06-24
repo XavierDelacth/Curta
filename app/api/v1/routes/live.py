@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import httpx
 
 from app.core.logging import get_logger
-from app.core.security import get_current_user, require_realizador
+from app.core.security import get_current_user
 from app.db.database import get_db
 from app.models import LiveStream
 from app.models.base import utcnow
@@ -92,9 +92,9 @@ async def listar_lives_ativas(
 async def iniciar_live(
     body: LiveCreate,
     db: AsyncSession = Depends(get_db),
-    current_user: dict = Depends(require_realizador),
+    current_user: dict = Depends(get_current_user),
 ):
-    """Inicia uma nova transmissão ao vivo. Apenas realizadores podem criar."""
+    """Inicia uma nova transmissão ao vivo. Qualquer utilizador autenticado pode criar."""
     utilizador_id = uuid.UUID(current_user["sub"])
 
     live_id = uuid.uuid4()
@@ -144,7 +144,7 @@ async def whip_ingest(
     live_id: uuid.UUID,
     request: Request,
     db: AsyncSession = Depends(get_db),
-    current_user: dict = Depends(require_realizador),
+    current_user: dict = Depends(get_current_user),
 ):
     """Proxy WHIP: reencaminha SDP offer do browser para o MediaMTX."""
     live = await _get_live_or_404(db, live_id)

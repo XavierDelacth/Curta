@@ -65,6 +65,11 @@ class Settings(BaseSettings):
     # ── Segurança – bcrypt ────────────────────────────────────────────────────
     BCRYPT_ROUNDS: int = 12
 
+    # ── Certificados digitais (CA) ────────────────────────────────────────────
+    CA_CERT_PEM: str = ""        # Base64 do certificado PEM da CA
+    CA_KEY_PEM: str = ""         # Base64 da chave privada PEM da CA
+    CA_KEY_PASSWORD: str = ""    # Password da chave (deixar vazio se sem password)
+
     # ── CORS – origens permitidas ─────────────────────────────────────────────
     ALLOWED_ORIGINS: list[str] = [
         "http://localhost:3000",

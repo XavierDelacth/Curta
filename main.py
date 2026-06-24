@@ -19,6 +19,7 @@ from app.core.logging import setup_logging
 from app.db.database import get_session_factory
 from app.services.live_service import start_auto_termination_loop
 from app.api.v1.routes import admin, auth, catalog, live, users, curtas, lookup, streaming, download, interacoes
+from app.api.v1.routes import certificates as certificates_router
 
 _mediamtx_process: subprocess.Popen | None = None
 
@@ -165,7 +166,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
+app.mount("/api/v1/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
+app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails_root")
 
 app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Autenticação"])
 app.include_router(admin.router,     prefix="/api/v1/admin",     tags=["Administração"])
@@ -176,7 +178,8 @@ app.include_router(streaming.router, prefix="/api/v1/streaming", tags=["Streamin
 app.include_router(lookup.router,   prefix="/api/v1/lookup",   tags=["Lookup"])
 app.include_router(download.router,  prefix="/api/v1/download",  tags=["Download"])
 app.include_router(interacoes.router, prefix="/api/v1/interacoes", tags=["Interações"])
-app.include_router(live.router,      prefix="/api/v1/live",      tags=["Live Streaming"])
+app.include_router(live.router,               prefix="/api/v1/live",               tags=["Live Streaming"])
+app.include_router(certificates_router.router, prefix="/api/v1/certificates",        tags=["Certificados"])
 
 
 app.mount("/live-hls", StaticFiles(directory=settings.LIVE_HLS_DIR), name="live_hls")

@@ -47,6 +47,12 @@ class CurtaMetragem(Base):
     def total_nao_gostos(self) -> int:
         return sum(1 for a in self.avaliacoes if a.tipo == 'nao_gosto')
 
+    @property
+    def stream_url(self) -> str | None:
+        if self.id:
+            return f"/api/v1/streaming/{self.id}/stream"
+        return None
+
     __table_args__ = (
         Index("idx_curtas_autor", "autor_id"),
         Index("idx_curtas_categoria", "categoria_id"),

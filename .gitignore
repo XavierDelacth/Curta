@@ -20,3 +20,10 @@ docs/
 
 Audi.md
 erro.txt
+
+# Uploads
+uploads/
+
+# CA (certificados)
+ca.crt
+ca.key

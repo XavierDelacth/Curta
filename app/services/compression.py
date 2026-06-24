@@ -12,6 +12,19 @@ from app.core.config import settings
 from app.core.logging import get_logger
 from app.models import CurtaMetragem, MediaAsset, StreamingVariante
 
+logger = get_logger(__name__)
+
+MAX_COMPRESS_TIMEOUT = 300
+MAX_HLS_TIMEOUT = 600
+MAX_THUMBNAIL_TIMEOUT = 120
+MAX_FFPROBE_TIMEOUT = 30
+
+HLS_VARIANTS = [
+    {"resolucao": "480p",  "width": 854,  "height": 480,  "bitrate_kbps": 800,  "video_bitrate": "800k",  "bufsize": "1600k"},
+    {"resolucao": "720p",  "width": 1280, "height": 720,  "bitrate_kbps": 2800, "video_bitrate": "2800k", "bufsize": "5600k"},
+    {"resolucao": "1080p", "width": 1920, "height": 1080, "bitrate_kbps": 5000, "video_bitrate": "5000k", "bufsize": "10000k"},
+]
+
 
 async def _run_process(*args: str, timeout: int) -> subprocess.CompletedProcess:
     """Executa um processo no thread pool para contornar limitações do event loop no Windows."""
@@ -21,34 +34,140 @@ async def _run_process(*args: str, timeout: int) -> subprocess.CompletedProcess:
         timeout=timeout + 10,
     )
 
-logger = get_logger(__name__)
 
-# ── Variantes HLS para streaming adaptativo (RF29) ─────────────────────────
-HLS_VARIANTS = [
-    {"resolucao": "480p",  "width": 854,  "height": 480,  "bitrate_kbps": 800,  "video_bitrate": "800k",  "bufsize": "1600k"},
-    {"resolucao": "720p",  "width": 1280, "height": 720,  "bitrate_kbps": 2800, "video_bitrate": "2800k", "bufsize": "5600k"},
-    {"resolucao": "1080p", "width": 1920, "height": 1080, "bitrate_kbps": 5000, "video_bitrate": "5000k", "bufsize": "10000k"},
-]
+async def get_video_info(input_path: str) -> dict:
+    """Obtém metadados de vídeo com ffprobe.
+
+    Validações:
+      - ficheiro existe e não está vazio
+      - ffprobe retorna JSON válido
+      - pelo menos uma stream de vídeo presente
+
+    Retorna: codec_video, width, height, resolucao, duracao_segundos,
+             bitrate_kbps, tamanho_bytes
+    """
+    path = Path(input_path)
+
+    if not path.exists():
+        raise RuntimeError(f"Ficheiro não encontrado: {input_path}")
+    if path.stat().st_size == 0:
+        raise RuntimeError(f"Ficheiro vazio: {input_path}")
+
+    proc = await _run_process(
+        "ffprobe",
+        "-v", "quiet",
+        "-print_format", "json",
+        "-show_streams",
+        "-show_format",
+        input_path,
+        timeout=MAX_FFPROBE_TIMEOUT,
+    )
+
+    if proc.returncode != 0:
+        stderr = proc.stderr.decode(errors="replace").strip()
+        msg = stderr if stderr else "ffprobe retornou código de erro sem mensagem"
+        raise RuntimeError(f"ffprobe falhou: {msg}")
+
+    stdout = proc.stdout.decode(errors="replace").strip()
+    if not stdout:
+        raise RuntimeError("ffprobe não produziu output")
+
+    try:
+        info = json.loads(stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"ffprobe devolveu JSON inválido: {exc}") from exc
+
+    fmt = info.get("format", {})
+    duracao_segundos = 0
+    if "duration" in fmt:
+        try:
+            duracao_segundos = int(float(fmt["duration"]))
+        except (ValueError, TypeError):
+            duracao_segundos = 0
+
+    bitrate_kbps = 0
+    if "bit_rate" in fmt:
+        try:
+            bitrate_kbps = int(fmt["bit_rate"]) // 1000
+        except (ValueError, TypeError):
+            pass
+
+    tamanho_bytes = 0
+    if "size" in fmt:
+        try:
+            tamanho_bytes = int(fmt["size"])
+        except (ValueError, TypeError):
+            pass
+
+    streams = info.get("streams", [])
+    video_stream = None
+    for stream in streams:
+        if stream.get("codec_type") == "video":
+            video_stream = stream
+            break
+
+    if not video_stream:
+        raise RuntimeError("Nenhuma stream de vídeo encontrada no ficheiro")
+
+    codec_video = video_stream.get("codec_name", "desconhecido")
+    width = video_stream.get("width", 0)
+    height = video_stream.get("height", 0)
+    resolucao = f"{width}x{height}" if width and height else "desconhecida"
+
+    if not duracao_segundos and "duration" in video_stream:
+        try:
+            duracao_segundos = int(float(video_stream["duration"]))
+        except (ValueError, TypeError):
+            pass
+
+    return {
+        "codec_video": codec_video,
+        "width": width,
+        "height": height,
+        "resolucao": resolucao,
+        "duracao_segundos": duracao_segundos,
+        "bitrate_kbps": bitrate_kbps,
+        "tamanho_bytes": tamanho_bytes,
+    }
 
 
-async def compress_video(input_path: str, output_path: str) -> dict:
-    """Comprime um ficheiro de vídeo utilizando FFmpeg e retorna métricas da compressão (tamanhos, taxa, tempo)."""
+async def compress_video(input_path: str, output_path: str, codec_video: str = "unknown") -> dict:
+    """Comprime (ou copia) vídeo conforme o codec de origem.
+
+    - Se codec_video for "h264": stream copy (-c:v copy -c:a copy), ~5s.
+    - Caso contrário: re-encode com libx264, CRF 23, preset veryfast.
+
+    Retorna métricas: tamanhos, taxa de compressão, tempo, codecs usados.
+    """
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
     tamanho_original = Path(input_path).stat().st_size
     inicio = time.monotonic()
+    usa_stream_copy = codec_video == "h264"
 
-    proc = await _run_process(
-        "ffmpeg", "-y", "-i", input_path,
-        "-c:v", settings.VIDEO_CODEC,
-        "-crf", str(settings.VIDEO_CRF),
-        "-preset", settings.VIDEO_PRESET,
-        "-c:a", settings.AUDIO_CODEC,
-        "-b:a", settings.AUDIO_BITRATE,
-        "-movflags", "+faststart",
-        output_path,
-        timeout=300,
-    )
+    if usa_stream_copy:
+        cmd = [
+            "ffmpeg", "-y",
+            "-i", input_path,
+            "-c:v", "copy",
+            "-c:a", "copy",
+            "-movflags", "+faststart",
+            output_path,
+        ]
+    else:
+        cmd = [
+            "ffmpeg", "-y",
+            "-i", input_path,
+            "-c:v", "libx264",
+            "-crf", str(settings.VIDEO_CRF),
+            "-preset", "veryfast",
+            "-c:a", settings.AUDIO_CODEC,
+            "-b:a", settings.AUDIO_BITRATE,
+            "-movflags", "+faststart",
+            output_path,
+        ]
+
+    proc = await _run_process(*cmd, timeout=MAX_COMPRESS_TIMEOUT)
 
     if proc.returncode != 0:
         erro = proc.stderr.decode(errors="replace")[-800:]
@@ -59,9 +178,10 @@ async def compress_video(input_path: str, output_path: str) -> dict:
     tamanho_comprimido = Path(output_path).stat().st_size
     taxa = round((1 - tamanho_comprimido / tamanho_original) * 100, 2) if tamanho_original > 0 else 0.0
 
+    modo = "stream copy" if usa_stream_copy else "re-encode"
     logger.info(
-        "Compressão concluída: %s → %s (%.1f%% em %.1fs)",
-        input_path, output_path, taxa, tempo,
+        "Compressão (%s) concluída: %s → %s (%.1f%% em %.1fs)",
+        modo, input_path, output_path, taxa, tempo,
     )
 
     return {
@@ -69,13 +189,13 @@ async def compress_video(input_path: str, output_path: str) -> dict:
         "tamanho_comprimido_bytes": tamanho_comprimido,
         "taxa_compressao": taxa,
         "tempo_compressao_s": tempo,
-        "codec_video": settings.VIDEO_CODEC,
-        "codec_audio": settings.AUDIO_CODEC,
+        "codec_video": "copy" if usa_stream_copy else settings.VIDEO_CODEC,
+        "codec_audio": "copy" if usa_stream_copy else settings.AUDIO_CODEC,
     }
 
 
 async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5) -> str:
-    """Gera uma miniatura (thumbnail) a partir de um vídeo num segundo específico, utilizando FFmpeg."""
+    """Gera uma miniatura (thumbnail) a partir de um vídeo num segundo específico."""
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
     if not output_path.endswith(".jpg"):
@@ -89,7 +209,7 @@ async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5
         "-vf", f"scale={settings.THUMBNAIL_WIDTH}:{settings.THUMBNAIL_HEIGHT}:force_original_aspect_ratio=decrease",
         "-q:v", "3",
         output_path,
-        timeout=120,
+        timeout=MAX_THUMBNAIL_TIMEOUT,
     )
 
     if proc.returncode != 0:
@@ -103,109 +223,87 @@ async def generate_thumbnail(input_path: str, output_path: str, segundo: int = 5
     return output_path
 
 
-async def get_video_info(input_path: str) -> dict:
-    """Obtém metadados de um ficheiro de vídeo (duração, resolução, codec) utilizando ffprobe."""
-    proc = await _run_process(
-        "ffprobe",
-        "-v", "quiet",
-        "-print_format", "json",
-        "-show_streams",
-        "-show_format",
-        input_path,
-        timeout=30,
+async def generate_hls_variants(input_path: str, output_dir: str, input_height: int = 0) -> list[dict]:
+    """Gera variantes HLS com FFmpeg multi-output (1 leitura → N encodes).
+
+    Usa filter_complex com split + scale e var_stream_map para gerar
+    todas as variantes (480p/720p/1080p) numa única passagem.
+
+    Retorna lista com resolução, bitrate e path do manifesto de cada variante.
+    """
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
+
+    applicable = [v for v in HLS_VARIANTS if input_height == 0 or v["height"] <= input_height]
+    if not applicable:
+        return []
+
+    n = len(applicable)
+
+    split_outputs = "".join(f"[v{i}]" for i in range(n))
+    scale_filters = ";".join(
+        f"[v{i}]scale='if(gt(a,{v['width']}/{v['height']}),{v['width']},-2)':"
+        f"'if(gt(a,{v['width']}/{v['height']}),-2,{v['height']})'[{i}out]"
+        for i, v in enumerate(applicable)
     )
+    filter_complex = f"[0:v]split={n}{split_outputs};{scale_filters}"
+
+    stream_pairs = []
+    bitrate_opts = []
+    for i, v in enumerate(applicable):
+        stream_pairs.append(f"v:{i},a:{i},name:{v['resolucao']}")
+        bitrate_opts.extend([
+            f"-b:v:{i}", v["video_bitrate"],
+            f"-b:a:{i}", "128k",
+            f"-maxrate:v:{i}", v["video_bitrate"],
+            f"-bufsize:v:{i}", v["bufsize"],
+        ])
+
+    var_stream_map = " ".join(stream_pairs)
+    hls_segment_pattern = str(Path(output_dir) / "%v" / "segment_%03d.ts")
+    hls_playlist_pattern = str(Path(output_dir) / "%v" / "playlist.m3u8")
+
+    cmd = [
+        "ffmpeg", "-y",
+        "-i", input_path,
+        "-filter_complex", filter_complex,
+    ]
+    for i in range(n):
+        cmd.extend(["-map", f"[{i}out]", "-map", "0:a"])
+
+    cmd.extend([
+        "-c:v", "libx264",
+        "-c:a", "aac",
+        "-preset", settings.VIDEO_PRESET,
+        "-crf", str(settings.VIDEO_CRF),
+        "-var_stream_map", var_stream_map,
+    ])
+    cmd.extend(bitrate_opts)
+    cmd.extend([
+        "-master_pl_name", "master.m3u8",
+        "-f", "hls",
+        "-hls_time", "6",
+        "-hls_playlist_type", "vod",
+        "-hls_segment_filename", hls_segment_pattern,
+        hls_playlist_pattern,
+    ])
+
+    proc = await _run_process(*cmd, timeout=MAX_HLS_TIMEOUT)
 
     if proc.returncode != 0:
-        erro = proc.stderr.decode(errors="replace")[-500:]
-        raise RuntimeError(f"ffprobe falhou: {erro}")
+        erro = proc.stderr.decode(errors="replace")[-800:]
+        raise RuntimeError(f"FFmpeg HLS multi-output falhou: {erro}")
 
-    try:
-        info = json.loads(proc.stdout.decode())
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"ffprobe devolveu JSON inválido: {exc}") from exc
-
-    duracao_segundos = 0
-    resolucao = "desconhecida"
-    codec_video = "desconhecido"
-
-    fmt = info.get("format", {})
-    if "duration" in fmt:
-        duracao_segundos = int(float(fmt["duration"]))
-
-    for stream in info.get("streams", []):
-        if stream.get("codec_type") == "video":
-            codec_video = stream.get("codec_name", "desconhecido")
-            w = stream.get("width")
-            h = stream.get("height")
-            if w and h:
-                resolucao = f"{w}x{h}"
-            if "duration" in stream and not duracao_segundos:
-                duracao_segundos = int(float(stream["duration"]))
-            break
-
-    return {
-        "duracao_segundos": duracao_segundos,
-        "resolucao": resolucao,
-        "codec_video": codec_video,
-    }
-
-
-async def generate_hls_variants(input_path: str, output_dir: str, max_height: int = 1080) -> list[dict]:
-    """Gera variantes HLS até à resolução máxima do vídeo para streaming adaptativo (RF29). Devolve lista com resolução, bitrate e path do manifesto de cada variante."""
-    Path(output_dir).mkdir(parents=True, exist_ok=True)
     resultados = []
-
-    input_info = await get_video_info(input_path)
-    input_height = int(input_info.get("resolucao", "0x0").split("x")[1]) if "x" in input_info.get("resolucao", "") else 0
-
-    for v in HLS_VARIANTS:
-        if input_height and v["height"] > input_height:
-            continue
-
-        variant_dir = Path(output_dir) / v["resolucao"]
-        variant_dir.mkdir(parents=True, exist_ok=True)
-        manifest_path = str(variant_dir / "playlist.m3u8")
-
-        proc = await _run_process(
-            "ffmpeg", "-y",
-            "-i", input_path,
-            "-vf", f"scale={v['width']}:{v['height']}:force_original_aspect_ratio=decrease",
-            "-c:v", "libx264",
-            "-preset", settings.VIDEO_PRESET,
-            "-crf", str(settings.VIDEO_CRF),
-            "-b:v", v["video_bitrate"],
-            "-maxrate", v["video_bitrate"],
-            "-bufsize", v["bufsize"],
-            "-c:a", "aac",
-            "-b:a", "128k",
-            "-f", "hls",
-            "-hls_time", "6",
-            "-hls_playlist_type", "vod",
-            "-hls_segment_filename", str(variant_dir / "segment_%03d.ts"),
-            manifest_path,
-            timeout=600,
-        )
-
-        if proc.returncode != 0:
-            erro = proc.stderr.decode(errors="replace")[-500:]
-            raise RuntimeError(f"FFmpeg HLS {v['resolucao']} falhou: {erro}")
-
-        resultados.append({
-            "resolucao": v["resolucao"],
-            "bitrate_kbps": v["bitrate_kbps"],
-            "path_manifest": manifest_path,
-        })
-
-    if not resultados:
-        return resultados
-
-    with open(Path(output_dir) / "master.m3u8", "w") as f:
-        f.write("#EXTM3U\n")
-        for r in resultados:
-            f.write(f"#EXT-X-STREAM-INF:BANDWIDTH={r['bitrate_kbps']*1000},RESOLUTION=")
-            res_match = next(x for x in HLS_VARIANTS if x["resolucao"] == r["resolucao"])
-            f.write(f"{res_match['width']}x{res_match['height']}\n")
-            f.write(f"{r['resolucao']}/playlist.m3u8\n")
+    for v in applicable:
+        manifest = str(Path(output_dir) / v["resolucao"] / "playlist.m3u8")
+        if Path(manifest).exists():
+            resultados.append({
+                "resolucao": v["resolucao"],
+                "bitrate_kbps": v["bitrate_kbps"],
+                "path_manifest": manifest,
+            })
+        else:
+            logger.warning("Manifesto HLS não encontrado: %s", manifest)
 
     return resultados
 
