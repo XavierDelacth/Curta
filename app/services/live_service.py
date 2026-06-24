@@ -1,6 +1,7 @@
 import asyncio
 import struct
 import subprocess
+import threading
 from pathlib import Path
 from datetime import timedelta
 
@@ -15,6 +16,17 @@ logger = get_logger(__name__)
 
 # Dicionário para rastrear processos FFmpeg ativos (apenas RTMP): {live_id: process}
 _active_processes: dict[str, subprocess.Popen] = {}
+
+# Locks por live_id para evitar race conditions no push_browser_segment
+_browser_locks: dict[str, threading.Lock] = {}
+_browser_locks_lock = threading.Lock()
+
+
+def _get_browser_lock(live_id: str) -> threading.Lock:
+    with _browser_locks_lock:
+        if live_id not in _browser_locks:
+            _browser_locks[live_id] = threading.Lock()
+        return _browser_locks[live_id]
 
 
 def _build_ffmpeg_command(rtmp_url: str, hls_output_dir: str) -> list[str]:
@@ -153,24 +165,39 @@ def _write_browser_playlist(live_id: str) -> None:
     segments = info['segments']
     has_init = info.get('has_init', False)
 
+    playlist_content = '#EXTM3U\n'
+    playlist_content += '#EXT-X-TARGETDURATION:4\n'
+    playlist_content += '#EXT-X-VERSION:7\n'
+    playlist_content += '#EXT-X-MEDIA-SEQUENCE:0\n'
+    playlist_content += '#EXT-X-PLAYLIST-TYPE:EVENT\n'
+    if has_init:
+        playlist_content += '#EXT-X-MAP:URI="init.mp4"\n'
+    for i in range(segments):
+        playlist_content += f'#EXTINF:2.000,\n'
+        playlist_content += f'seg_{i}.m4s\n'
+
     playlist_path = Path(hls_dir) / 'playlist.m3u8'
-    with open(playlist_path, 'w') as f:
-        f.write('#EXTM3U\n')
-        f.write('#EXT-X-TARGETDURATION:4\n')
-        f.write('#EXT-X-VERSION:7\n')
-        f.write('#EXT-X-MEDIA-SEQUENCE:0\n')
-        f.write('#EXT-X-PLAYLIST-TYPE:EVENT\n')
-        if has_init:
-            f.write('#EXT-X-MAP:URI="init.mp4"\n')
-        for i in range(segments):
-            f.write(f'#EXTINF:2.000,\n')
-            f.write(f'seg_{i}.m4s\n')
+    _try_atomic_write(playlist_path, playlist_content)
+
+    master_content = '#EXTM3U\n'
+    master_content += '#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n'
+    master_content += 'playlist.m3u8\n'
 
     master_path = Path(hls_dir) / 'master.m3u8'
-    with open(master_path, 'w') as f:
-        f.write('#EXTM3U\n')
-        f.write('#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=1280x720\n')
-        f.write('playlist.m3u8\n')
+    _try_atomic_write(master_path, master_content)
+
+
+def _try_atomic_write(path: Path, content: str) -> None:
+    """Tenta escrita atómica (tmp + replace). No Windows, se o ficheiro estiver
+    aberto (ex: StaticFiles a servir), fallback para escrita direta."""
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    try:
+        tmp.write_text(content, encoding='utf-8')
+        tmp.replace(path)
+    except (PermissionError, OSError):
+        # Windows: replace() falha se outro processo tiver o ficheiro aberto.
+        # Com thread lock, escrita direta é segura.
+        path.write_text(content, encoding='utf-8')
 
 
 def init_browser_hls(live_id: str) -> None:
@@ -180,45 +207,47 @@ def init_browser_hls(live_id: str) -> None:
         'dir': hls_dir,
         'segments': 0,
         'has_init': False,
+        'init_buffer': b'',
     }
     _write_browser_playlist(live_id)
 
 
 def push_browser_segment(live_id: str, data: bytes) -> None:
-    if live_id not in _browser_hls:
-        init_browser_hls(live_id)
+    lock = _get_browser_lock(live_id)
+    with lock:
+        if live_id not in _browser_hls:
+            init_browser_hls(live_id)
 
-    info = _browser_hls[live_id]
-    hls_dir = info['dir']
+        info = _browser_hls[live_id]
+        hls_dir = info['dir']
 
-    logger.info("Browser segment [%s]: received %d bytes (has_init=%s)", live_id, len(data), info['has_init'])
+        logger.info("Browser segment [%s]: received %d bytes (has_init=%s)", live_id, len(data), info['has_init'])
 
-    if not info['has_init']:
-        moof_offset = _find_moof_offset(data)
-        if moof_offset > 0:
-            with open(Path(hls_dir) / 'init.mp4', 'wb') as f:
-                f.write(data[:moof_offset])
-            seg_data = data[moof_offset:]
-            info['has_init'] = True
-            logger.info("Browser init [%s]: extracted init (%d bytes) + segment (%d bytes)", live_id, moof_offset, len(seg_data))
+        if not info['has_init']:
+            buffer = info.get('init_buffer', b'')
+            combined = buffer + data
+            moof_offset = _find_moof_offset(combined)
+            if moof_offset > 0:
+                (Path(hls_dir) / 'init.mp4').write_bytes(combined[:moof_offset])
+                seg_data = combined[moof_offset:]
+                info['has_init'] = True
+                info['init_buffer'] = b''
+                logger.info("Browser init [%s]: extracted init (%d bytes) + segment (%d bytes)", live_id, moof_offset, len(seg_data))
+            else:
+                info['init_buffer'] = combined
+                logger.info("Browser init [%s]: buffered %d bytes, waiting for moof...", live_id, len(combined))
+                return
         else:
-            with open(Path(hls_dir) / 'init.mp4', 'wb') as f:
-                f.write(data)
-            info['has_init'] = True
-            logger.info("Browser init [%s]: saved entire blob as init (%d bytes, no moof found)", live_id, len(data))
-            return
-    else:
-        seg_data = data
+            seg_data = data
 
-    if seg_data:
-        seg_num = info['segments']
-        with open(Path(hls_dir) / f'seg_{seg_num}.m4s', 'wb') as f:
-            f.write(seg_data)
-        info['segments'] = seg_num + 1
-        logger.info("Browser segment [%s]: saved seg_%d.m4s (%d bytes)", live_id, seg_num, len(seg_data))
+        if seg_data:
+            seg_num = info['segments']
+            (Path(hls_dir) / f'seg_{seg_num}.m4s').write_bytes(seg_data)
+            info['segments'] = seg_num + 1
+            logger.info("Browser segment [%s]: saved seg_%d.m4s (%d bytes)", live_id, seg_num, len(seg_data))
 
-    _write_browser_playlist(live_id)
-    logger.info("Browser playlist [%s]: updated — %d segments, has_init=%s", live_id, info['segments'], info['has_init'])
+        _write_browser_playlist(live_id)
+        logger.info("Browser playlist [%s]: updated — %d segments, has_init=%s", live_id, info['segments'], info['has_init'])
 
 
 def end_browser_playlist(live_id: str) -> None:
@@ -236,8 +265,11 @@ def end_browser_playlist(live_id: str) -> None:
 
 
 def finish_browser_hls(live_id: str) -> None:
-    end_browser_playlist(live_id)
-    _browser_hls.pop(live_id, None)
+    lock = _get_browser_lock(live_id)
+    with lock:
+        end_browser_playlist(live_id)
+        _browser_hls.pop(live_id, None)
+        _browser_locks.pop(live_id, None)
 
 
 def cleanup_hls_files(live_id: str) -> None:
@@ -246,6 +278,16 @@ def cleanup_hls_files(live_id: str) -> None:
         import shutil
         shutil.rmtree(hls_dir)
         logger.info("Ficheiros HLS da live %s eliminados", live_id)
+
+
+def _schedule_cleanup(live_id: str, delay: int = 60) -> None:
+    """Apaga os ficheiros HLS após `delay` segundos, dando tempo ao hls.js dos viewers
+    para ler o ENDLIST e parar sem erro."""
+    def _do_cleanup():
+        logger.info("Cleanup atrasado: a apagar ficheiros HLS da live %s", live_id)
+        cleanup_hls_files(live_id)
+    threading.Timer(delay, _do_cleanup).start()
+    logger.info("Cleanup da live %s agendado para daqui a %d segundos", live_id, delay)
 
 
 # ─── Auto-terminação de lives stale ─────────────────────────────────────
@@ -284,7 +326,7 @@ async def auto_terminate_stale_lives(db_session_factory) -> None:
             logger.info("Auto-terminação: %d live(s) stale terminada(s)", len(stale_lives))
 
             for live in stale_lives:
-                cleanup_hls_files(str(live.id))
+                _schedule_cleanup(str(live.id))
 
 
 async def start_auto_termination_loop(db_session_factory) -> asyncio.Task:

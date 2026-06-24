@@ -401,6 +401,16 @@ class LiveTerminarResponse(BaseModel):
     mensagem: str = "Transmissão terminada e dados eliminados."
 
 
+class LivePausarResponse(BaseModel):
+    """Esquema de saída para a resposta de pausa de transmissão ao vivo."""
+    mensagem: str
+
+
+class LiveRetomarResponse(BaseModel):
+    """Esquema de saída para a resposta de retoma de transmissão ao vivo."""
+    mensagem: str
+
+
 # ─── Extra ────────────────────────────────────────────────────────────────────
 
 class DecryptedResponse(BaseModel):

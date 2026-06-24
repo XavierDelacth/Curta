@@ -16,9 +16,12 @@ from app.schemas.schemas import (
     LiveIniciarResponse,
     LiveListOut,
     LiveOut,
+    LivePausarResponse,
+    LiveRetomarResponse,
     LiveTerminarResponse,
 )
 from app.services.live_service import (
+    _schedule_cleanup,
     cleanup_hls_files,
     end_browser_playlist,
     finish_browser_hls,
@@ -121,7 +124,7 @@ async def push_chunk(
     live = result.scalar_one_or_none()
     if not live:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Live não encontrada")
-    if live.status != "ativa":
+    if live.status not in ("ativa", "pausada"):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Live já terminou")
 
     utilizador_id = current_user["sub"]
@@ -169,7 +172,7 @@ async def terminar_live(
     if not live:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Live não encontrada")
 
-    if live.status != "ativa":
+    if live.status not in ("ativa", "pausada"):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Live já terminou")
 
     utilizador_id = current_user["sub"]
@@ -192,14 +195,82 @@ async def terminar_live(
 
     # Apagar dados (conforme requisito: não guardar nada)
     # Falha aqui NÃO afeta o estado da BD
-    try:
-        cleanup_hls_files(str(live_id))
-    except Exception as e:
-        logger.warning("Falha ao limpar ficheiros HLS da live %s: %s", live_id, e)
+    # Aguardar 60s para dar tempo aos viewers de ler o ENDLIST
+    _schedule_cleanup(str(live_id))
 
     logger.info("Live terminada e dados eliminados: %s", live_id)
 
     return LiveTerminarResponse()
+
+
+@router.post("/{live_id}/pausar", response_model=LivePausarResponse)
+async def pausar_live(
+    live_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Pausa uma transmissão ao vivo. Apenas o criador ou admin podem pausar."""
+    result = await db.execute(select(LiveStream).where(LiveStream.id == live_id))
+    live = result.scalar_one_or_none()
+    if not live:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Live não encontrada")
+
+    if live.status != "ativa":
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Live não está ativa")
+
+    utilizador_id = current_user["sub"]
+    role = current_user.get("role", "")
+    if str(live.criador_id) != utilizador_id and role not in ("admin", "administrador"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Apenas o criador ou admin podem pausar a live",
+        )
+
+    # Parar transcoding (RTMP)
+    await stop_live_transcoder(str(live_id))
+
+    live.status = "pausada"
+
+    # Não apagar ficheiros HLS — o viewer continua a ver o último frame
+    # Não terminar o browser HLS (não adicionar ENDLIST)
+
+    await db.commit()
+
+    logger.info("Live pausada: %s por %s", live_id, current_user.get("sub"))
+
+    return LivePausarResponse(mensagem="Transmissão pausada. Os viewers veem o último frame.")
+
+
+@router.post("/{live_id}/retomar", response_model=LiveRetomarResponse)
+async def retomar_live(
+    live_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Retoma uma transmissão ao vivo pausada. Apenas o criador ou admin podem retomar."""
+    result = await db.execute(select(LiveStream).where(LiveStream.id == live_id))
+    live = result.scalar_one_or_none()
+    if not live:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Live não encontrada")
+
+    if live.status != "pausada":
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Live não está pausada")
+
+    utilizador_id = current_user["sub"]
+    role = current_user.get("role", "")
+    if str(live.criador_id) != utilizador_id and role not in ("admin", "administrador"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Apenas o criador ou admin podem retomar a live",
+        )
+
+    live.status = "ativa"
+    live.ultimo_chunk_em = utcnow()
+    await db.commit()
+
+    logger.info("Live retomada: %s por %s", live_id, current_user.get("sub"))
+
+    return LiveRetomarResponse(mensagem="Transmissão retomada. Continue a enviar chunks.")
 
 
 @router.get("/{live_id}", response_model=LiveOut)

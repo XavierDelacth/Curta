@@ -17,7 +17,7 @@ class LiveStream(Base):
     criador_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     titulo: Mapped[str] = mapped_column(String(200), nullable=False)
     descricao: Mapped[str] = mapped_column(Text, default="", nullable=False)
-    status: Mapped[str] = mapped_column(String(20), default="ativa", nullable=False)  # ativa | terminada
+    status: Mapped[str] = mapped_column(String(20), default="ativa", nullable=False)  # ativa | pausada | terminada
     rtmp_url: Mapped[str] = mapped_column(String(500), nullable=False)
     hls_url: Mapped[str] = mapped_column(String(500), nullable=False)
     iniciado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
