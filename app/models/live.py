@@ -22,6 +22,7 @@ class LiveStream(Base):
     hls_url: Mapped[str] = mapped_column(String(500), nullable=False)
     iniciado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
     terminado_em: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    ultimo_chunk_em: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     criador: Mapped["User"] = relationship("User", back_populates="lives")  # noqa: F821
 

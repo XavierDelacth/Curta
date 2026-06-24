@@ -2,9 +2,14 @@ import asyncio
 import struct
 import subprocess
 from pathlib import Path
+from datetime import timedelta
+
+from sqlalchemy import or_, select
 
 from app.core.config import settings
 from app.core.logging import get_logger
+from app.models import LiveStream
+from app.models.base import utcnow
 
 logger = get_logger(__name__)
 
@@ -241,3 +246,70 @@ def cleanup_hls_files(live_id: str) -> None:
         import shutil
         shutil.rmtree(hls_dir)
         logger.info("Ficheiros HLS da live %s eliminados", live_id)
+
+
+# ─── Auto-terminação de lives stale ─────────────────────────────────────
+
+STALE_TIMEOUT_MINUTES = 3
+
+
+async def auto_terminate_stale_lives(db_session_factory) -> None:
+    """Verifica periodicamente lives sem chunks há mais de 3 min e termina-as."""
+    cutoff = utcnow() - timedelta(minutes=STALE_TIMEOUT_MINUTES)
+
+    async with db_session_factory() as session:
+        result = await session.execute(
+            select(LiveStream).where(
+                LiveStream.status == "ativa",
+                or_(
+                    LiveStream.ultimo_chunk_em < cutoff,
+                    (LiveStream.ultimo_chunk_em == None) & (LiveStream.iniciado_em < cutoff),
+                ),
+            )
+        )
+        stale_lives = result.scalars().all()
+
+        for live in stale_lives:
+            live_id_str = str(live.id)
+            logger.warning(
+                "Auto-terminação: live %s sem chunks desde %s (>%d min)",
+                live_id_str, live.ultimo_chunk_em, STALE_TIMEOUT_MINUTES,
+            )
+            stop_live_transcoder_sync(live_id_str)
+            finish_browser_hls(live_id_str)
+            await session.delete(live)
+
+        if stale_lives:
+            await session.commit()
+            logger.info("Auto-terminação: %d live(s) stale terminada(s)", len(stale_lives))
+
+            for live in stale_lives:
+                cleanup_hls_files(str(live.id))
+
+
+async def start_auto_termination_loop(db_session_factory) -> asyncio.Task:
+    """Inicia o loop em background que verifica lives stale a cada 30 segundos."""
+
+    async def loop():
+        while True:
+            try:
+                await auto_terminate_stale_lives(db_session_factory)
+            except Exception as e:
+                logger.error("Erro no auto-termination loop: %s", e, exc_info=True)
+            await asyncio.sleep(30)
+
+    task = asyncio.create_task(loop())
+    logger.info("Auto-terminação de lives stale iniciada (timeout=%d min)", STALE_TIMEOUT_MINUTES)
+    return task
+
+
+def stop_live_transcoder_sync(live_id: str) -> None:
+    """Versão síncrona para usar na auto-terminação (fora de contexto async request)."""
+    proc = _active_processes.pop(live_id, None)
+    if proc:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()

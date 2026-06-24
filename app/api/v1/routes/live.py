@@ -83,6 +83,7 @@ async def iniciar_live(
         rtmp_url=rtmp_url,
         hls_url=hls_url,
         iniciado_em=utcnow(),
+        ultimo_chunk_em=utcnow(),
     )
     db.add(live)
     await db.flush()
@@ -130,6 +131,9 @@ async def push_chunk(
     data = await request.body()
     if not data:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Chunk vazio")
+
+    live.ultimo_chunk_em = utcnow()
+    await db.flush()
 
     await asyncio.to_thread(push_browser_segment, str(live_id), data)
 
@@ -180,15 +184,18 @@ async def terminar_live(
     await stop_live_transcoder(str(live_id))
     finish_browser_hls(str(live_id))
 
-    # Atualizar BD
+    # Atualizar BD e comitar ANTES de apagar ficheiros
     live.status = "terminada"
     live.terminado_em = utcnow()
-    await db.flush()
+    await db.delete(live)
+    await db.commit()
 
     # Apagar dados (conforme requisito: não guardar nada)
-    cleanup_hls_files(str(live_id))
-    await db.delete(live)
-    await db.flush()
+    # Falha aqui NÃO afeta o estado da BD
+    try:
+        cleanup_hls_files(str(live_id))
+    except Exception as e:
+        logger.warning("Falha ao limpar ficheiros HLS da live %s: %s", live_id, e)
 
     logger.info("Live terminada e dados eliminados: %s", live_id)
 

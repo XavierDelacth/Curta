@@ -1,3 +1,4 @@
+import asyncio
 import subprocess
 import sys
 from contextlib import asynccontextmanager
@@ -16,6 +17,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.db.database import get_session_factory
+from app.services.live_service import start_auto_termination_loop
 from app.api.v1.routes import admin, auth, catalog, live, users, curtas, lookup, streaming, download, interacoes
 
 _mediamtx_process: subprocess.Popen | None = None
@@ -102,8 +104,16 @@ async def lifespan(app: FastAPI):
     # Tabelas geridas pelo Alembic — não usar create_tables()
     await seed_roles()
     await seed_categorias()
+
+    # Iniciar auto-terminação de lives stale
+    auto_term_task = await start_auto_termination_loop(get_session_factory())
     yield
 
+    auto_term_task.cancel()
+    try:
+        await auto_term_task
+    except asyncio.CancelledError:
+        pass
     _stop_mediamtx(_mediamtx_process)
 
 
