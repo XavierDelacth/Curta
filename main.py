@@ -1,4 +1,8 @@
+import asyncio
+import subprocess
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,7 +17,35 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.db.database import get_session_factory
-from app.api.v1.routes import admin, auth, catalog, users, curtas, lookup, streaming, download, interacoes
+from app.services.live_service import start_auto_termination_loop
+from app.api.v1.routes import admin, auth, catalog, live, users, curtas, lookup, streaming, download, interacoes
+from app.api.v1.routes import certificates as certificates_router
+
+_mediamtx_process: subprocess.Popen | None = None
+
+
+def _start_mediamtx() -> subprocess.Popen | None:
+    """Inicia o MediaMTX em background."""
+    mediamtx_bin = Path("mediamtx/bin/mediamtx.exe" if sys.platform == "win32" else "mediamtx/bin/mediamtx")
+    if not mediamtx_bin.exists():
+        return None
+    mediamtx_config = Path("mediamtx/mediamtx.yml")
+    cmd = [str(mediamtx_bin)]
+    if mediamtx_config.exists():
+        cmd.append(str(mediamtx_config))
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return proc
+
+
+def _stop_mediamtx(proc: subprocess.Popen | None) -> None:
+    if proc is None:
+        return
+    proc.terminate()
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
 
 setup_logging()
 
@@ -66,16 +98,28 @@ async def seed_categorias():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Gerencia o ciclo de vida da aplicação: cria diretórios necessários e
-     insere dados iniciais ao arrancar."""
-    import pathlib
-    for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR]:
-        pathlib.Path(d).mkdir(parents=True, exist_ok=True)
+    """Gerencia o ciclo de vida da aplicação: cria diretórios necessários,
+     insere dados iniciais e inicia o MediaMTX ao arrancar."""
+    global _mediamtx_process
+    for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR, settings.LIVE_HLS_DIR, settings.CAPA_DIR]:
+        Path(d).mkdir(parents=True, exist_ok=True)
+
+    _mediamtx_process = _start_mediamtx()
 
     # Tabelas geridas pelo Alembic — não usar create_tables()
     await seed_roles()
     await seed_categorias()
+
+    # Iniciar auto-terminação de lives stale
+    auto_term_task = await start_auto_termination_loop(get_session_factory())
     yield
+
+    auto_term_task.cancel()
+    try:
+        await auto_term_task
+    except asyncio.CancelledError:
+        pass
+    _stop_mediamtx(_mediamtx_process)
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -88,13 +132,16 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        r2_host = settings.R2_PUBLIC_URL.replace("https://", "").split("/")[0] if settings.R2_PUBLIC_URL else ""
+        csp_img = f"img-src 'self' https://fastapi.tiangolo.com data: https://{r2_host}" if r2_host else "img-src 'self' https://fastapi.tiangolo.com data:"
+        csp_connect = f"connect-src 'self' https://{r2_host}" if r2_host else "connect-src 'self'"
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; "
-            "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
-            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
-            "img-src 'self' https://fastapi.tiangolo.com data:; "
-            "font-src 'self' data:; "
-            "connect-src 'self'"
+            f"default-src 'self'; "
+            f"script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            f"style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            f"{csp_img}; "
+            f"font-src 'self' data:; "
+            f"{csp_connect}"
         )
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
@@ -122,10 +169,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-import pathlib
-pathlib.Path(settings.THUMBNAIL_DIR).mkdir(parents=True, exist_ok=True)
- # Disponibiliza as miniaturas estaticamente em /thumbnails.
-app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
+if not settings.USE_R2:
+    app.mount("/api/v1/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
+    app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails_root")
+
+app.mount("/capas", StaticFiles(directory=settings.CAPA_DIR), name="capas")
 
 app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Autenticação"])
 app.include_router(admin.router,     prefix="/api/v1/admin",     tags=["Administração"])
@@ -136,6 +184,11 @@ app.include_router(streaming.router, prefix="/api/v1/streaming", tags=["Streamin
 app.include_router(lookup.router,   prefix="/api/v1/lookup",   tags=["Lookup"])
 app.include_router(download.router,  prefix="/api/v1/download",  tags=["Download"])
 app.include_router(interacoes.router, prefix="/api/v1/interacoes", tags=["Interações"])
+app.include_router(live.router,               prefix="/api/v1/live",               tags=["Live Streaming"])
+app.include_router(certificates_router.router, prefix="/api/v1/certificates",        tags=["Certificados"])
+
+
+app.mount("/live-hls", StaticFiles(directory=settings.LIVE_HLS_DIR), name="live_hls")
 
 
 @app.get("/health", tags=["Sistema"])

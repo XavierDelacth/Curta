@@ -6,8 +6,6 @@ __pycache__/
 testar.bat
 .venv/
 
-uploads/
-logs/
 
 docs/
 
@@ -23,3 +21,10 @@ docs/
 
 Audi.md
 erro.txt
+
+# Uploads
+uploads/
+
+# CA (certificados)
+ca.crt
+ca.key

@@ -1,4 +1,5 @@
 # app/utils/files.py
+import re
 import uuid
 from pathlib import Path
 
@@ -26,8 +27,8 @@ async def save_upload_file(upload_file, destination_dir: str) -> str:
     """
     Path(destination_dir).mkdir(parents=True, exist_ok=True)
 
-    # Sanitizar nome original (remover caracteres perigosos)
-    safe_name = Path(upload_file.filename).name.replace(" ", "_")
+    # Sanitizar nome original (apenas letras, números, . - _)
+    safe_name = re.sub(r'[^\w.-]', '_', Path(upload_file.filename).name)
     filename = f"{uuid.uuid4()}_{safe_name}"
     dest = Path(destination_dir) / filename
 

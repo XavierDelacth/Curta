@@ -1,0 +1,41 @@
+# Visão Geral — Live Streaming (Browser → fMP4 HLS)
+
+## Arquitetura
+- Broadcaster: MediaRecorder (browser) → HTTP POST chunks → Backend → fMP4 HLS files
+- Viewer: HLS player (hls.js web / expo-av mobile) ← HTTP GET ← Backend (StaticFiles)
+- Backend: FastAPI, PostgreSQL, sem FFmpeg para browser streaming
+
+## Fluxo
+1. Criador faz POST `/live/iniciar` → cria registo `LiveStream` com `status="ativa"`
+2. Frontend navega para `/live/stream/{id}`
+3. MediaRecorder captura áudio/vídeo, `ondataavailable` a cada 2000ms
+4. Cada chunk é enviado via POST `/live/{id}/push-chunk` (raw binary)
+5. Backend: `push_browser_segment` extrai `init.mp4` (ftyp+moov) do primeiro chunk, guarda `seg_N.m4s` (moof+mdat), gera `playlist.m3u8` + `master.m3u8`
+6. HLS servido via `StaticFiles` montado em `/live-hls`
+7. Viewer: `player/[id].tsx` → hls.js (web) ou expo-av Video (mobile) → reproduz
+
+## Ficheiros Chave
+
+### Backend
+- `app/api/v1/routes/live.py` — Rotas: listar, iniciar, push-chunk, finish-push, terminar, obter
+- `app/services/live_service.py` — Lógica fMP4 HLS: `push_browser_segment`, `_find_moof_offset`, `_write_browser_playlist`, `init/finish/end_browser_hls`, `cleanup_hls_files`
+- `app/models/live.py` — Modelo `LiveStream`: id, criador_id, titulo, descricao, status, rtmp_url, hls_url, iniciado_em, terminado_em
+
+### Frontend
+- `live/index.tsx` — Formulário: título + descrição → chama `liveService.iniciar` → navega para `/live/stream/{id}`
+- `live/stream/[id].tsx` — Broadcaster: camera, MediaRecorder, push-chunks, terminar live. Botão de voltar na tela inicial.
+- `live/player/[id].tsx` — Viewer: hls.js (web, `liveSyncDurationCount:2`), expo-av Video (mobile). Overlay "Live Encerrada" com polling 5s.
+- `services/live-service.ts` — `listarAtivas`, `iniciar`, `terminar`, `obter`, `pushChunk`, `finishPush`
+- `types/index.ts` — `LiveOut`, `LiveCreateRequest`, `LiveIniciarResponse`, `LiveDetail`
+
+## Detalhes Técnicos
+- Chunks: 2s de fMP4 (MediaRecorder timeslice=2000ms), codecs `video/mp4;codecs=avc1.64001F,mp4a.40.2` (fallback webm)
+- HLS: Event playlist, `TARGETDURATION:4`, `EXTINF:2.000`, `EXT-X-MAP:init.mp4`
+- Delay: ~4-6s (hls.js espera 2 segmentos com `liveSyncDurationCount:2`)
+- Autenticação: Bearer token nos headers
+- Base URL: `EXPO_PUBLIC_API_URL=http://localhost:8000/api/v1`
+
+## Problemas Conhecidos
+- Lives ficam "stale" se o broadcaster fechar o tab sem clicar "Terminar" (sem auto-terminação)
+- Delay mínimo de ~4s devido a chunks de 2s + buffer do hls.js
+- Sem suporte a adaptive bitrate (apenas 720p constante)

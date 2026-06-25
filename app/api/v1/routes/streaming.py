@@ -5,11 +5,12 @@ from pathlib import Path
 
 import aiofiles
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from fastapi.responses import Response
-from sqlalchemy import select
+from fastapi.responses import RedirectResponse, Response
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.responses import StreamingResponse
 
+from app.core.config import settings
 from app.core.logging import get_logger
 from app.core.security import get_current_user, get_current_user_optional
 from app.db.database import get_db
@@ -39,6 +40,15 @@ async def stream_video(
 
     if not curta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
+
+    # ═══ R2: redirecionar directamente se for URL ═══════════════════════════
+    if (
+        settings.USE_R2
+        and curta.video_path
+        and curta.video_path.startswith("http")
+    ):
+        return RedirectResponse(url=curta.video_path, status_code=307)
+    # ═══════════════════════════════════════════════════════════════════════
 
     curta_path = curta.curta_path
     if not curta_path or not Path(curta_path).exists():
@@ -98,40 +108,60 @@ async def atualizar_progresso(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """Atualiza o progresso de visualização. Contabiliza visualização se >= 80%."""
-    result = await db.execute(select(CurtaMetragem).where(CurtaMetragem.id == curta_id))
-    curta = result.scalar_one_or_none()
-    if not curta:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
-
+    """Atualiza o progresso de visualização. Contabiliza visualização se >= 10 segundos assistidos."""
     utilizador_id = uuid.UUID(current_user["sub"])
+    conta = (body.segundos_assistidos or 0) >= 10
+
+    result = await db.execute(
+        select(CurtaMetragem).where(CurtaMetragem.id == curta_id).with_for_update()
+    )
+    if not result.scalar_one_or_none():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
 
     result = await db.execute(
         select(Visualizacao).where(
             Visualizacao.utilizador_id == utilizador_id,
             Visualizacao.curta_id == curta_id,
-        )
+        ).with_for_update()
     )
     viz = result.scalar_one_or_none()
 
     if viz:
         viz.percentagem_assistida = body.percentagem_assistida
+        viz.segundos_assistidos = body.segundos_assistidos
         viz.assistido_em = datetime.now(timezone.utc)
-        if not viz.contabilizada and viz.percentagem_assistida >= 80:
-            viz.contabilizada = True
-            curta.visualizacoes = (curta.visualizacoes or 0) + 1
+        if conta and not viz.contabilizada:
+            r = await db.execute(
+                update(Visualizacao)
+                .where(
+                    Visualizacao.id == viz.id,
+                    Visualizacao.contabilizada == False,
+                )
+                .values(contabilizada=True)
+            )
+            if r.rowcount:
+                viz.contabilizada = True
+                await db.execute(
+                    update(CurtaMetragem)
+                    .where(CurtaMetragem.id == curta_id)
+                    .values(visualizacoes=CurtaMetragem.visualizacoes + 1)
+                )
     else:
-        contabilizada = body.percentagem_assistida >= 80
+        if conta:
+            await db.execute(
+                update(CurtaMetragem)
+                .where(CurtaMetragem.id == curta_id)
+                .values(visualizacoes=CurtaMetragem.visualizacoes + 1)
+            )
         viz = Visualizacao(
             id=uuid.uuid4(),
             utilizador_id=utilizador_id,
             curta_id=curta_id,
             percentagem_assistida=body.percentagem_assistida,
-            contabilizada=contabilizada,
+            segundos_assistidos=body.segundos_assistidos,
+            contabilizada=conta,
         )
         db.add(viz)
-        if contabilizada:
-            curta.visualizacoes = (curta.visualizacoes or 0) + 1
 
     await db.flush()
     return viz

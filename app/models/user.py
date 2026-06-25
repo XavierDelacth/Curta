@@ -32,6 +32,7 @@ class User(Base):
     comentarios: Mapped[list["Comentario"]] = relationship("Comentario", back_populates="utilizador", cascade="all, delete-orphan")
     favoritos: Mapped[list["Favorito"]] = relationship("Favorito", back_populates="utilizador", cascade="all, delete-orphan")
     downloads: Mapped[list["Download"]] = relationship("Download", back_populates="utilizador", cascade="all, delete-orphan")
+    lives: Mapped[list["LiveStream"]] = relationship("LiveStream", back_populates="criador", cascade="all, delete-orphan")
 
     __table_args__ = (
         Index("idx_users_email", "email"),

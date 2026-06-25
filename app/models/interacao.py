@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Numeric, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Numeric, String, Text, UniqueConstraint
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -17,6 +17,7 @@ class Visualizacao(Base):
     utilizador_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     curta_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("curtas_metragens.id", ondelete="CASCADE"), nullable=False)
     percentagem_assistida: Mapped[float] = mapped_column(Numeric(5, 2), default=0, nullable=False)
+    segundos_assistidos: Mapped[float | None] = mapped_column(Float, default=0, nullable=True)
     contabilizada: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     assistido_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
 
@@ -24,6 +25,7 @@ class Visualizacao(Base):
     curta: Mapped["CurtaMetragem"] = relationship("CurtaMetragem", back_populates="visualizacoes_rel")
 
     __table_args__ = (
+        UniqueConstraint("utilizador_id", "curta_id", name="visualizacoes_utilizador_id_curta_id_key"),
         Index("idx_visualizacoes_curta", "curta_id"),
         Index("idx_visualizacoes_utilizador", "utilizador_id"),
     )

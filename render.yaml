@@ -50,6 +50,6 @@ services:
       - key: THUMBNAIL_HEIGHT
         value: "360"
       - key: ALLOWED_ORIGINS
-        value: '["http://localhost:3000","http://localhost:8080"]'
+        value: '["http://localhost:3000","http://localhost:8080","http://localhost:8081"]'
       - key: PYTHON_VERSION
         value: 3.12.0

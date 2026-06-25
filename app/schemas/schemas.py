@@ -166,6 +166,8 @@ class CurtaOut(BaseModel):
     categoria_id: UUID
     video_path: Optional[str] = None
     capa_path: Optional[str] = None
+    capa_importada_path: Optional[str] = None
+    stream_url: Optional[str] = None
     status: str
     visualizacoes: int
     total_gostos: int = 0
@@ -184,11 +186,18 @@ class CurtaListResponse(BaseModel):
     curtas: List[CurtaOut]
 
 
+class CurtaStatusOut(BaseModel):
+    """Esquema de saída para o estado de processamento de uma curta."""
+    id: UUID
+    status: str
+
+
 # ─── Visualização ────────────────────────────────────────────────────────────
 
 class VisualizacaoCreate(BaseModel):
     """Esquema de entrada para registar a visualização de uma curta-metragem."""
     percentagem_assistida: float
+    segundos_assistidos: float | None = None
     contabilizada: bool = False
 
 
@@ -198,6 +207,7 @@ class VisualizacaoOut(BaseModel):
     utilizador_id: Optional[UUID] = None
     curta_id: UUID
     percentagem_assistida: float
+    segundos_assistidos: float | None = None
     contabilizada: bool
     assistido_em: datetime
 
@@ -347,6 +357,68 @@ class UserStats(BaseModel):
     total_uploads: int
     total_favoritos: int
     total_comentarios: int
+
+
+# ─── Live Streaming (RF24) ─────────────────────────────────────────────────────
+
+class LiveCreate(BaseModel):
+    """Esquema de entrada para iniciar uma transmissão ao vivo."""
+    titulo: str
+    descricao: str = ""
+    source: str = "rtmp"  # "rtmp" | "browser"
+
+
+class LiveOut(BaseModel):
+    """Esquema de saída para uma transmissão ao vivo."""
+    id: UUID
+    criador_id: UUID
+    titulo: str
+    descricao: str
+    status: str
+    rtmp_url: str
+    hls_url: str
+    iniciado_em: datetime
+    terminado_em: datetime | None = None
+
+    model_config = {"from_attributes": True}
+
+
+class LiveListOut(BaseModel):
+    """Esquema de saída para a listagem de transmissões ao vivo ativas."""
+    id: UUID
+    criador_id: UUID
+    criador_nome: str
+    titulo: str
+    descricao: str
+    hls_url: str
+    iniciado_em: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class LiveIniciarResponse(BaseModel):
+    """Esquema de saída para a resposta de início de transmissão ao vivo."""
+    id: UUID
+    titulo: str
+    rtmp_url: str
+    hls_url: str
+    source: str
+    mensagem: str = "Transmissão iniciada. Envie o stream para o URL RTMP."
+
+
+class LiveTerminarResponse(BaseModel):
+    """Esquema de saída para a resposta de término de transmissão ao vivo."""
+    mensagem: str = "Transmissão terminada e dados eliminados."
+
+
+class LivePausarResponse(BaseModel):
+    """Esquema de saída para a resposta de pausa de transmissão ao vivo."""
+    mensagem: str
+
+
+class LiveRetomarResponse(BaseModel):
+    """Esquema de saída para a resposta de retoma de transmissão ao vivo."""
+    mensagem: str
 
 
 # ─── Extra ────────────────────────────────────────────────────────────────────
