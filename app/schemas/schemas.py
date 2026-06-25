@@ -45,6 +45,8 @@ class TokenResponse(BaseModel):
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
+    certificate_serial: str | None = None
+    certificado: dict | None = None
 
 
 class RefreshRequest(BaseModel):
@@ -172,6 +174,8 @@ class CurtaOut(BaseModel):
     visualizacoes: int
     total_gostos: int = 0
     total_nao_gostos: int = 0
+    content_hash: Optional[str] = None
+    certificate_serial: Optional[str] = None
     publicado_em: Optional[datetime] = None
     criado_em: datetime
     media_assets: List[MediaAssetOut] = []

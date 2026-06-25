@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import json
 import subprocess
 import time
@@ -129,6 +130,21 @@ async def get_video_info(input_path: str) -> dict:
         "bitrate_kbps": bitrate_kbps,
         "tamanho_bytes": tamanho_bytes,
     }
+
+
+async def calcular_hash_video(file_path: str) -> str:
+    """Calcula SHA-256 hexadecimal de um ficheiro de vídeo (stream-copy MP4).
+
+    Lê em blocos de 64KB para suportar ficheiros grandes sem carregar tudo em memória.
+    """
+    sha256 = hashlib.sha256()
+    with open(file_path, "rb") as f:
+        while True:
+            chunk = f.read(65536)
+            if not chunk:
+                break
+            sha256.update(chunk)
+    return sha256.hexdigest()
 
 
 async def compress_video(input_path: str, output_path: str, codec_video: str = "unknown") -> dict:

@@ -155,7 +155,7 @@ async def require_realizador(
     if current_user.get("role") not in ("realizador", "admin", "administrador"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Apenas realizadores podem executar esta acção",
+            detail="O utilizador não tem permissão para publicar vídeos",
         )
     return current_user
 

@@ -186,7 +186,7 @@ async def estado_certificado(
     if not db_cert:
         return {"tem_certificado": False, "certificado": None}
 
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.timezone.utc)
     ativo = not db_cert.revoked and db_cert.valid_until > now
 
     return {

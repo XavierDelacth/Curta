@@ -7,7 +7,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.security import get_current_user, hash_password, require_admin, verify_password
 from app.db.database import get_db
-from app.models import Comentario, CurtaMetragem, Favorito, User
+from app.models import Comentario, CurtaMetragem, Favorito, Role, SystemLog, User
 from app.schemas.schemas import PasswordChange, UserOut, UserStats, UserUpdate
 
 router = APIRouter()
@@ -109,6 +109,50 @@ async def update_user(
 
 
 # ─── PUT /me/password ────────────────────────────────────────────────────────
+
+
+# ─── POST /me/solicitar-permissao ─────────────────────────────────────────────
+
+@router.post("/me/solicitar-permissao")
+async def solicitar_permissao(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Solicita elevação de permissão para 'realizador'."""
+    user_id = uuid.UUID(current_user["sub"])
+    role_atual = current_user.get("role", "espectador")
+
+    if role_atual in ("realizador", "admin", "administrador"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Já tens permissão de realizador.",
+        )
+
+    user = await _get_user_or_404(str(user_id), db)
+
+    # Obter role "realizador"
+    result = await db.execute(select(Role).where(Role.nome == "realizador"))
+    role_realizador = result.scalar_one_or_none()
+    if not role_realizador:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Role 'realizador' não encontrada no sistema.",
+        )
+
+    # Atualizar diretamente a role do utilizador
+    user.role_id = role_realizador.id
+
+    log = SystemLog(
+        id=uuid.uuid4(),
+        utilizador_id=user_id,
+        tipo_evento="permissao_solicitada",
+        descricao=f"Utilizador {user.nome} ({user.email}) elevado para realizador.",
+        dados_extras={"role_anterior": role_atual, "nova_role": "realizador"},
+    )
+    db.add(log)
+    await db.commit()
+
+    return {"mensagem": "Permissão de realizador atribuída com sucesso."}
 
 
 @router.put("/me/password", status_code=status.HTTP_204_NO_CONTENT)

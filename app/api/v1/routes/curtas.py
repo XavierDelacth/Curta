@@ -13,8 +13,10 @@ from app.core.logging import get_logger
 from app.core.security import get_current_user, require_realizador
 from app.db.database import get_db, get_session_factory
 from app.models import CurtaMetragem, CurtaTag, SystemLog, Tag
+from app.models.certificate import UserCertificate
 from app.schemas.schemas import CurtaCreate, CurtaOut, CurtaStatusOut, CurtaUpdate
 from app.services.compression import (
+    calcular_hash_video,
     compress_video,
     criar_media_asset,
     criar_streaming_variante,
@@ -245,6 +247,62 @@ async def obter_status_curta(
     return CurtaStatusOut(id=curta.id, status=curta.status)
 
 
+# ─── GET /verificar-autoria/{id} ──────────────────────────────────────────────
+
+@router.get("/verificar-autoria/{curta_id}")
+async def verificar_autoria(
+    curta_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+):
+    """Devolve dados de non-repudiation para verificação externa de autoria.
+
+    Retorna content_hash (SHA-256 do MP4 comprimido) e certificate_serial
+    do autor no momento da publicação, mais os dados do certificado (common_name,
+    validade) para que terceiros possam verificar que a curta foi publicada
+    pelo detentor do certificado.
+    """
+    result = await db.execute(
+        select(CurtaMetragem).where(CurtaMetragem.id == curta_id)
+    )
+    curta = result.scalar_one_or_none()
+    if not curta:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
+
+    if not curta.content_hash or not curta.certificate_serial:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Esta curta não possui dados de non-repudiation (publicada antes da funcionalidade).",
+        )
+
+    cert_result = await db.execute(
+        select(UserCertificate).where(
+            UserCertificate.serial_number == curta.certificate_serial
+        )
+    )
+    cert = cert_result.scalar_one_or_none()
+
+    dados_certificado = None
+    if cert:
+        dados_certificado = {
+            "serial_number": cert.serial_number,
+            "common_name": cert.common_name,
+            "emitido_em": cert.issued_at.isoformat(),
+            "valido_ate": cert.valid_until.isoformat(),
+            "revogado": cert.revoked,
+        }
+
+    return {
+        "curta_id": str(curta.id),
+        "titulo": curta.titulo,
+        "autor_id": str(curta.autor_id),
+        "content_hash": curta.content_hash,
+        "algoritmo_hash": "sha-256",
+        "certificate_serial": curta.certificate_serial,
+        "certificado": dados_certificado,
+        "publicado_em": curta.publicado_em.isoformat() if curta.publicado_em else None,
+    }
+
+
 async def _processar_curta_background(
     curta_id: uuid.UUID,
     original_path: str,
@@ -310,17 +368,38 @@ async def _processar_curta_background(
             except Exception:
                 await db.rollback()
 
-    # ── FASE 1: carregar curta (rápido) ──────────────────────────────────
+    # ── FASE 1: carregar curta + certificado do autor (rápido) ────────────
     curta = await _carregar_curta()
     if not curta:
         logger.error("Background: curta %s não encontrada", curta_id)
         return
+
+    # Carregar serial do certificado do autor (para non-repudiation)
+    autor_cert_serial = None
+    async with factory() as db:
+        cert_query = await db.execute(
+            select(UserCertificate)
+            .where(
+                UserCertificate.user_id == utilizador_id,
+                UserCertificate.revoked == False,
+            )
+            .order_by(UserCertificate.issued_at.desc())
+            .limit(1)
+        )
+        cert_ativo = cert_query.scalar_one_or_none()
+        if cert_ativo:
+            autor_cert_serial = cert_ativo.serial_number
+        else:
+            logger.warning("Autor %s não tem certificado ativo — non-repudiation não disponível", utilizador_id)
 
     try:
         info = await get_video_info(original_path)
 
         compressed_path = build_output_path(settings.COMPRESSED_DIR, original_path, ".mp4")
         compressao = await compress_video(original_path, compressed_path, info.get("codec_video", "unknown"))
+
+        # Calcular hash do MP4 comprimido (stream copy) antes da encriptação .curta
+        content_hash = await calcular_hash_video(compressed_path)
 
         thumbnail_path = await generate_thumbnail(
             compressed_path,
@@ -382,6 +461,8 @@ async def _processar_curta_background(
             "curta_path": db_curta_path,
             "capa_path": db_capa_path,
             "video_path": db_video_path,
+            "content_hash": content_hash,
+            "certificate_serial": autor_cert_serial,
             "status": "publicado",
             "publicado_em": datetime.now(timezone.utc).replace(tzinfo=None),
             "atualizado_em": datetime.now(timezone.utc).replace(tzinfo=None),

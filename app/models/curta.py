@@ -24,6 +24,8 @@ class CurtaMetragem(Base):
     curta_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     status: Mapped[str] = mapped_column(String(30), default="rascunho", nullable=False)
     visualizacoes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    certificate_serial: Mapped[str | None] = mapped_column(String(64), nullable=True)
     publicado_em: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
     atualizado_em: Mapped[datetime | None] = mapped_column(DateTime, onupdate=utcnow, nullable=True)

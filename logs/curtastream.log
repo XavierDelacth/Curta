@@ -7086,3 +7086,146 @@ sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) <class
 2026-06-25 05:33:35 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
 2026-06-25 05:34:04 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
 2026-06-25 05:34:23 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 13:13:07 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 13:19:21 | INFO     | app.api.v1.routes.auth | Novo registo: mulas@gmail.com (92300b0f-2784-44f2-9ed1-b0ff03e4c34a)
+2026-06-25 14:05:23 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:05:40 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:06:15 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:06:36 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:06:53 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:07:10 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:07:25 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:07:46 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:14:08 | ERROR    | app.api.v1.routes.auth | Erro inesperado ao emitir certificado para messi@gmail.com: name 'settings' is not defined
+2026-06-25 14:14:08 | INFO     | app.api.v1.routes.auth | Novo registo: messi@gmail.com (ae05a86d-ec21-49d6-9fa2-2da7747a3ee4)
+2026-06-25 14:14:27 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/6d97fcdb-027c-4b55-93fc-ac8fc1796efb/82ddb631-501f-4f59-a90f-7c443b1defbe_1-minute-timer.curta "HTTP/1.1 200 OK"
+2026-06-25 14:14:30 | INFO     | app.api.v1.routes.download | Download registado: curta 6d97fcdb-027c-4b55-93fc-ac8fc1796efb
+2026-06-25 14:20:06 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:24:04 | INFO     | app.api.v1.routes.auth | Certificado emitido para mulato@gmail.com: 49d615fae2d8655de418bfe48b3ddafae31e4832
+2026-06-25 14:24:04 | INFO     | app.api.v1.routes.auth | Novo registo: mulato@gmail.com (ede31217-16d7-4033-bee7-e76cb95a6308)
+2026-06-25 14:30:02 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:55:54 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:59:26 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 14:59:41 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 15:16:32 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 15:16:34 | ERROR    | asyncio | an error occurred during closing of asynchronous generator <async_generator object get_db at 0x000001BCFDF7C4F0>
+asyncgen: <async_generator object get_db at 0x000001BCFDF7C4F0>
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\app\db\database.py", line 71, in get_db
+    await session.close()
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1025, in close
+    await greenlet_spawn(self.sync_session.close)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2518, in close
+    self._close_impl(invalidate=False)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2587, in _close_impl
+    transaction.close(invalidate)
+  File "<string>", line 2, in close
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 121, in _go
+    raise sa_exc.IllegalStateChangeError(
+sqlalchemy.exc.IllegalStateChangeError: Method 'close()' can't be called here; method '_connection_for_bind()' is already in progress and this would cause an unexpected state change to <SessionTransactionState.CLOSED: 5> (Background on this error at: https://sqlalche.me/e/20/isce)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\app\db\database.py", line 63, in get_db
+    async with factory() as session:
+               ^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1080, in __aexit__
+    await asyncio.shield(task)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1025, in close
+    await greenlet_spawn(self.sync_session.close)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2518, in close
+    self._close_impl(invalidate=False)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2587, in _close_impl
+    transaction.close(invalidate)
+  File "<string>", line 2, in close
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 121, in _go
+    raise sa_exc.IllegalStateChangeError(
+sqlalchemy.exc.IllegalStateChangeError: Method 'close()' can't be called here; method '_connection_for_bind()' is already in progress and this would cause an unexpected state change to <SessionTransactionState.CLOSED: 5> (Background on this error at: https://sqlalche.me/e/20/isce)
+2026-06-25 15:16:36 | ERROR    | asyncio | an error occurred during closing of asynchronous generator <async_generator object get_db at 0x000001BCFDF7F790>
+asyncgen: <async_generator object get_db at 0x000001BCFDF7F790>
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\app\db\database.py", line 71, in get_db
+    await session.close()
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1025, in close
+    await greenlet_spawn(self.sync_session.close)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2518, in close
+    self._close_impl(invalidate=False)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2587, in _close_impl
+    transaction.close(invalidate)
+  File "<string>", line 2, in close
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 121, in _go
+    raise sa_exc.IllegalStateChangeError(
+sqlalchemy.exc.IllegalStateChangeError: Method 'close()' can't be called here; method '_connection_for_bind()' is already in progress and this would cause an unexpected state change to <SessionTransactionState.CLOSED: 5> (Background on this error at: https://sqlalche.me/e/20/isce)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\app\db\database.py", line 63, in get_db
+    async with factory() as session:
+               ^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1080, in __aexit__
+    await asyncio.shield(task)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1025, in close
+    await greenlet_spawn(self.sync_session.close)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2518, in close
+    self._close_impl(invalidate=False)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2587, in _close_impl
+    transaction.close(invalidate)
+  File "<string>", line 2, in close
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 121, in _go
+    raise sa_exc.IllegalStateChangeError(
+sqlalchemy.exc.IllegalStateChangeError: Method 'close()' can't be called here; method '_connection_for_bind()' is already in progress and this would cause an unexpected state change to <SessionTransactionState.CLOSED: 5> (Background on this error at: https://sqlalche.me/e/20/isce)
+2026-06-25 15:16:36 | ERROR    | asyncio | an error occurred during closing of asynchronous generator <async_generator object get_db at 0x000001BCFDFD93F0>
+asyncgen: <async_generator object get_db at 0x000001BCFDFD93F0>
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\app\db\database.py", line 71, in get_db
+    await session.close()
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1025, in close
+    await greenlet_spawn(self.sync_session.close)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2518, in close
+    self._close_impl(invalidate=False)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2587, in _close_impl
+    transaction.close(invalidate)
+  File "<string>", line 2, in close
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 121, in _go
+    raise sa_exc.IllegalStateChangeError(
+sqlalchemy.exc.IllegalStateChangeError: Method 'close()' can't be called here; method '_connection_for_bind()' is already in progress and this would cause an unexpected state change to <SessionTransactionState.CLOSED: 5> (Background on this error at: https://sqlalche.me/e/20/isce)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\app\db\database.py", line 63, in get_db
+    async with factory() as session:
+               ^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1080, in __aexit__
+    await asyncio.shield(task)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 1025, in close
+    await greenlet_spawn(self.sync_session.close)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 190, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2518, in close
+    self._close_impl(invalidate=False)
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2587, in _close_impl
+    transaction.close(invalidate)
+  File "<string>", line 2, in close
+  File "C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 121, in _go
+    raise sa_exc.IllegalStateChangeError(
+sqlalchemy.exc.IllegalStateChangeError: Method 'close()' can't be called here; method '_connection_for_bind()' is already in progress and this would cause an unexpected state change to <SessionTransactionState.CLOSED: 5> (Background on this error at: https://sqlalche.me/e/20/isce)
+2026-06-25 15:16:51 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
