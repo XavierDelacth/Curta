@@ -166,6 +166,7 @@ class CurtaOut(BaseModel):
     categoria_id: UUID
     video_path: Optional[str] = None
     capa_path: Optional[str] = None
+    capa_importada_path: Optional[str] = None
     stream_url: Optional[str] = None
     status: str
     visualizacoes: int
@@ -196,6 +197,7 @@ class CurtaStatusOut(BaseModel):
 class VisualizacaoCreate(BaseModel):
     """Esquema de entrada para registar a visualização de uma curta-metragem."""
     percentagem_assistida: float
+    segundos_assistidos: float | None = None
     contabilizada: bool = False
 
 
@@ -205,6 +207,7 @@ class VisualizacaoOut(BaseModel):
     utilizador_id: Optional[UUID] = None
     curta_id: UUID
     percentagem_assistida: float
+    segundos_assistidos: float | None = None
     contabilizada: bool
     assistido_em: datetime
 

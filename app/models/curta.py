@@ -20,6 +20,7 @@ class CurtaMetragem(Base):
     categoria_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("categorias.id"), nullable=False)
     video_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     capa_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    capa_importada_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     curta_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     status: Mapped[str] = mapped_column(String(30), default="rascunho", nullable=False)
     visualizacoes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -49,9 +50,11 @@ class CurtaMetragem(Base):
 
     @property
     def stream_url(self) -> str | None:
-        if self.id:
-            return f"/api/v1/streaming/{self.id}/stream"
-        return None
+        if not self.id:
+            return None
+        if self.video_path and self.video_path.startswith("http"):
+            return self.video_path
+        return f"/api/v1/streaming/{self.id}/stream"
 
     __table_args__ = (
         Index("idx_curtas_autor", "autor_id"),

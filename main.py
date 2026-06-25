@@ -101,7 +101,7 @@ async def lifespan(app: FastAPI):
     """Gerencia o ciclo de vida da aplicação: cria diretórios necessários,
      insere dados iniciais e inicia o MediaMTX ao arrancar."""
     global _mediamtx_process
-    for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR, settings.LIVE_HLS_DIR]:
+    for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR, settings.LIVE_HLS_DIR, settings.CAPA_DIR]:
         Path(d).mkdir(parents=True, exist_ok=True)
 
     _mediamtx_process = _start_mediamtx()
@@ -132,13 +132,16 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        r2_host = settings.R2_PUBLIC_URL.replace("https://", "").split("/")[0] if settings.R2_PUBLIC_URL else ""
+        csp_img = f"img-src 'self' https://fastapi.tiangolo.com data: https://{r2_host}" if r2_host else "img-src 'self' https://fastapi.tiangolo.com data:"
+        csp_connect = f"connect-src 'self' https://{r2_host}" if r2_host else "connect-src 'self'"
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; "
-            "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
-            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
-            "img-src 'self' https://fastapi.tiangolo.com data:; "
-            "font-src 'self' data:; "
-            "connect-src 'self'"
+            f"default-src 'self'; "
+            f"script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            f"style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+            f"{csp_img}; "
+            f"font-src 'self' data:; "
+            f"{csp_connect}"
         )
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
@@ -166,8 +169,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.mount("/api/v1/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
-app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails_root")
+if not settings.USE_R2:
+    app.mount("/api/v1/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
+    app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails_root")
+
+app.mount("/capas", StaticFiles(directory=settings.CAPA_DIR), name="capas")
 
 app.include_router(auth.router,      prefix="/api/v1/auth",      tags=["Autenticação"])
 app.include_router(admin.router,     prefix="/api/v1/admin",     tags=["Administração"])

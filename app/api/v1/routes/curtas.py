@@ -23,6 +23,14 @@ from app.services.compression import (
     get_video_info,
 )
 from app.services.encryption import encrypt_to_curta
+from app.services.r2_media import (
+    upload_capa_importada,
+    upload_thumbnail,
+    upload_video as r2_upload_video,
+    upload_curta,
+    upload_hls_directory,
+)
+from app.services.r2_service import delete_from_r2
 from app.utils.files import (
     build_output_path,
     save_upload_file,
@@ -173,6 +181,34 @@ async def atualizar_curta(
 
 # ─── DELETE /{id} ────────────────────────────────────────────────────────────
 
+def _extract_r2_key(r2_url: str) -> str | None:
+    """Extrai a key (caminho) de uma URL pública R2."""
+    if not r2_url or not r2_url.startswith("http"):
+        return None
+    try:
+        # URL: https://pub-xxx.r2.dev/thumbnails/abc.jpg → key: thumbnails/abc.jpg
+        parts = r2_url.split("/")
+        idx = next(i for i, p in enumerate(parts) if p == parts[2] and "." in p)
+        return "/".join(parts[idx + 1:])
+    except (StopIteration, IndexError):
+        return None
+
+
+def _limpar_r2(curta: CurtaMetragem) -> None:
+    """Apaga do R2 todos os objectos associados a uma curta (best-effort)."""
+    if not settings.USE_R2:
+        return
+    bucket = settings.R2_BUCKET_VIDEOS
+    for path in [curta.capa_path, curta.video_path, curta.curta_path]:
+        key = _extract_r2_key(path)
+        if key:
+            delete_from_r2(bucket, key)
+    for variante in curta.streaming_variantes:
+        key = _extract_r2_key(variante.path_manifest)
+        if key:
+            delete_from_r2(bucket, key)
+
+
 @router.delete("/{curta_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def eliminar_curta(
     curta_id: uuid.UUID,
@@ -188,6 +224,7 @@ async def eliminar_curta(
             detail="Apenas o autor pode eliminar esta curta",
         )
 
+    _limpar_r2(curta)
     await db.delete(curta)
 
 
@@ -300,24 +337,59 @@ async def _processar_curta_background(
         # ── FASE 2: HLS (demorado, sem DB) ─────────────────────────────────
         hls_variants = await generate_hls_variants(compressed_path, hls_dir, input_height)
 
-        Path(compressed_path).unlink(missing_ok=True)
-        Path(original_path).unlink(missing_ok=True)
+        # ═══ R2: Upload artefactos para Cloudflare ════════════════════════
+        r2_thumbnail_url = None
+        r2_video_url = None
+        r2_curta_url = None
+        r2_hls_master_url = None
+
+        if settings.USE_R2:
+            try:
+                r2_thumbnail_url = upload_thumbnail(thumbnail_path, str(curta.id))
+                r2_video_url = r2_upload_video(
+                    compressed_path, str(curta.id), Path(compressed_path).name
+                )
+                r2_curta_url = upload_curta(
+                    curta_path, str(curta.id), Path(curta_path).name
+                )
+                r2_hls_master_url = upload_hls_directory(hls_dir, str(curta.id))
+            except RuntimeError as e:
+                logger.error("R2 upload falhou para curta %s: %s", curta_id, e)
+
+        # ─── Cleanup ficheiros temporários ─────────────────────────────────
+        if settings.USE_R2 and r2_video_url:
+            import shutil
+            for path in [compressed_path, original_path, thumbnail_path, curta_path]:
+                Path(path).unlink(missing_ok=True)
+            shutil.rmtree(hls_dir, ignore_errors=True)
+        else:
+            Path(compressed_path).unlink(missing_ok=True)
+            Path(original_path).unlink(missing_ok=True)
 
         thumbnail_size = Path(thumbnail_path).stat().st_size if Path(thumbnail_path).exists() else 0
 
         # ── FASE 3: persistir na DB (sessão fresca) ────────────────────────
+        if settings.USE_R2 and r2_video_url:
+            db_curta_path = r2_curta_url
+            db_capa_path = r2_thumbnail_url
+            db_video_path = r2_video_url
+        else:
+            db_curta_path = curta_path
+            db_capa_path = "/thumbnails/" + Path(thumbnail_path).name
+            db_video_path = compressed_path
+
         curta_data = {
-            "curta_path": curta_path,
-            "capa_path": "/thumbnails/" + Path(thumbnail_path).name,
-            "video_path": curta_path,
+            "curta_path": db_curta_path,
+            "capa_path": db_capa_path,
+            "video_path": db_video_path,
             "status": "publicado",
             "publicado_em": datetime.now(timezone.utc).replace(tzinfo=None),
             "atualizado_em": datetime.now(timezone.utc).replace(tzinfo=None),
             "_media_assets": [
                 {
                     "tipo": "video",
-                    "path_original": original_path,
-                    "path_comprimido": compressed_path,
+                    "path_original": r2_video_url if settings.USE_R2 and r2_video_url else original_path,
+                    "path_comprimido": r2_video_url if settings.USE_R2 and r2_video_url else compressed_path,
                     "tamanho_original": compressao["tamanho_original_bytes"],
                     "tamanho_comprimido": compressao["tamanho_comprimido_bytes"],
                     "taxa_compressao": compressao["taxa_compressao"],
@@ -327,7 +399,7 @@ async def _processar_curta_background(
                 {
                     "tipo": "thumbnail",
                     "path_original": "",
-                    "path_comprimido": "/thumbnails/" + Path(thumbnail_path).name,
+                    "path_comprimido": r2_thumbnail_url if settings.USE_R2 and r2_thumbnail_url else "/thumbnails/" + Path(thumbnail_path).name,
                     "tamanho_original": 0,
                     "tamanho_comprimido": thumbnail_size,
                     "taxa_compressao": None,
@@ -340,14 +412,18 @@ async def _processar_curta_background(
                     {
                         "resolucao": v["resolucao"],
                         "bitrate_kbps": v["bitrate_kbps"],
-                        "path_manifest": v["path_manifest"],
+                        "path_manifest": (
+                            f"{settings.R2_PUBLIC_URL}/hls/{curta.id}/{v['resolucao']}/playlist.m3u8"
+                            if settings.USE_R2 and r2_hls_master_url
+                            else v["path_manifest"]
+                        ),
                     }
                     for v in hls_variants
                 ],
                 {
                     "resolucao": resolucao,
                     "bitrate_kbps": 2000,
-                    "path_manifest": curta_path,
+                    "path_manifest": db_curta_path,
                 },
             ],
             "_log": SystemLog(
@@ -409,3 +485,42 @@ async def upload_video(
 
     logger.info("Upload aceite para processamento: curta %s", curta_id)
     return {"id": curta_id, "status": "a_processar"}
+
+
+# ─── PUT /{curta_id}/capa ─────────────────────────────────────────────────────
+
+@router.put("/{curta_id}/capa")
+async def upload_capa_curta(
+    curta_id: uuid.UUID,
+    file: UploadFile = File(...),
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_realizador),
+):
+    """Faz upload de uma imagem de capa personalizada para a curta."""
+    curta = await _get_curta_or_404(curta_id, db)
+
+    if str(curta.autor_id) != current_user["sub"] and current_user.get("role") not in ("admin", "administrador"):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem permissão para alterar esta curta")
+
+    ext = Path(file.filename or "capa.jpg").suffix or ".jpg"
+    filename = f"{curta_id}{ext}"
+    local_path = str(Path(settings.CAPA_DIR) / filename)
+
+    content = await file.read()
+    Path(settings.CAPA_DIR).mkdir(parents=True, exist_ok=True)
+    Path(local_path).write_bytes(content)
+
+    if settings.USE_R2:
+        try:
+            capa_url = upload_capa_importada(local_path, str(curta.id))
+        except RuntimeError as e:
+            logger.error("R2 capa upload falhou: %s", e)
+            capa_url = f"/capas/{filename}"
+    else:
+        capa_url = f"/capas/{filename}"
+
+    curta.capa_importada_path = capa_url
+    await db.commit()
+
+    logger.info("Capa atualizada para curta %s", curta_id)
+    return {"capa_importada_path": capa_url}

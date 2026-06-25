@@ -3,11 +3,14 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.responses import FileResponse
+from starlette.responses import FileResponse, StreamingResponse
 
+from app.core.config import settings
 from app.core.logging import get_logger
 from app.core.security import get_current_user
 from app.db.database import get_db
@@ -71,6 +74,13 @@ async def descarregar_ficheiro(
     if not curta:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Curta não encontrada")
 
+    # ═══ R2: fazer proxy pelo backend (evita CORS do bucket) ══════════════
+    if settings.USE_R2 and curta.curta_path and curta.curta_path.startswith("http"):
+        if desencriptar:
+            return await _proxy_e_desencriptar(curta)
+        return await _proxy_r2_com_header(curta.curta_path, curta.titulo, anexo)
+    # ═══════════════════════════════════════════════════════════════════════
+
     if desencriptar and curta.curta_path and Path(curta.curta_path).exists():
         try:
             video_bytes = await asyncio.to_thread(decrypt_curta, curta.curta_path)
@@ -109,6 +119,41 @@ async def descarregar_ficheiro(
     if file_path.endswith(".curta"):
         return FileResponse(file_path, media_type="application/x-cryptocurta")
     return FileResponse(file_path, media_type="video/mp4")
+
+
+async def _proxy_r2_com_header(r2_url: str, titulo: str, anexo: bool = False) -> StreamingResponse:
+    """Proxy de um ficheiro R2. Se anexo=true, adiciona Content-Disposition para download nativo."""
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(r2_url)
+        filename = r2_url.split("/")[-1]
+        headers = {
+            "Content-Type": resp.headers.get("content-type", "application/octet-stream"),
+        }
+        if "content-length" in resp.headers:
+            headers["Content-Length"] = resp.headers["content-length"]
+        if anexo:
+            headers["Content-Disposition"] = f'attachment; filename="{filename}"'
+        return StreamingResponse(resp.aiter_bytes(), headers=headers)
+
+
+async def _proxy_e_desencriptar(curta) -> Response:
+    """Descarrega .curta do R2, desencripta e retorna MP4."""
+    import asyncio
+    import tempfile
+    async with httpx.AsyncClient() as client:
+        resp = await client.get(curta.curta_path)
+        with tempfile.NamedTemporaryFile(suffix=".curta", delete=False) as tmp:
+            tmp.write(resp.content)
+            tmp_path = tmp.name
+    try:
+        video_bytes = await asyncio.to_thread(decrypt_curta, tmp_path)
+    finally:
+        Path(tmp_path).unlink(missing_ok=True)
+    return Response(
+        content=video_bytes,
+        media_type="video/mp4",
+        headers={"Content-Length": str(len(video_bytes))},
+    )
 
 
 @router.delete("/{curta_id}", status_code=status.HTTP_204_NO_CONTENT)

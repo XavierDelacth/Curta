@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     # ── Live Streaming (RF24) ─────────────────────────────────────────────────
     LIVE_HLS_DIR: str = "uploads/live-hls"      # diretório para segmentos HLS de lives
     MEDIAMTX_CONFIG_DIR: str = "mediamtx"        # diretório de configuração do MediaMTX
+    CAPA_DIR: str = "uploads/capas"              # diretório para capas importadas pelo utilizador
 
     # ── Segurança – bcrypt ────────────────────────────────────────────────────
     BCRYPT_ROUNDS: int = 12
@@ -77,6 +78,16 @@ class Settings(BaseSettings):
         "http://localhost:8081",
         "http://127.0.0.1:3000",
     ]
+
+    # ── Cloudflare R2 ─────────────────────────────────────────────────────────
+    R2_ACCESS_KEY_ID: str = ""
+    R2_SECRET_ACCESS_KEY: str = ""
+    R2_ENDPOINT: str = ""
+    R2_REGION: str = "auto"
+    R2_BUCKET_VIDEOS: str = "curta-media"
+    R2_BUCKET_THUMBNAILS: str = "curta-media"
+    R2_PUBLIC_URL: str = ""
+    USE_R2: bool = False
 
 
 # instância global – importar em todo o projecto com:
