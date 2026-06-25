@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
@@ -5,8 +6,12 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.db.database import get_db
+from app.models.certificate import UserCertificate
 
 # ── Contexto de hashing (bcrypt) ──────────────────────────────────────────────
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto", bcrypt__rounds=settings.BCRYPT_ROUNDS)
@@ -142,10 +147,11 @@ async def get_current_user(
 
 async def require_realizador(
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ) -> dict:
     """
-    Dependência: garante que o utilizador autenticado tem role 'realizador' ou 'admin'.
-    Lança HTTP 403 caso contrário.
+    Dependência: garante que o utilizador autenticado tem role 'realizador' ou 'admin'
+    E possui um certificado digital ativo. Lança HTTP 403 caso contrário.
 
     Uso nas rotas:
         @router.post("/curtas")
@@ -157,6 +163,21 @@ async def require_realizador(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="O utilizador não tem permissão para publicar vídeos",
         )
+
+    result = await db.execute(
+        select(UserCertificate).where(
+            UserCertificate.user_id == uuid.UUID(current_user["sub"]),
+            UserCertificate.revoked == False,
+            UserCertificate.valid_until > datetime.now(timezone.utc),
+        )
+    )
+    cert = result.scalar_one_or_none()
+    if not cert:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="É necessário ter um certificado digital ativo para publicar vídeos. Emitir em Perfil > Certificado Digital.",
+        )
+
     return current_user
 
 

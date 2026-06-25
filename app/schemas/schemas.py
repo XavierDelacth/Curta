@@ -354,6 +354,28 @@ class DashboardStats(BaseModel):
     curtas_rascunho: int
 
 
+# ─── Solicitações de Permissão ─────────────────────────────────────
+
+class SolicitacaoPermissaoOut(BaseModel):
+    id: UUID
+    estado: str
+    criado_em: datetime
+    respondido_em: datetime | None = None
+    motivo_rejeicao: str | None = None
+
+    model_config = {"from_attributes": True}
+
+
+class SolicitacaoAdminOut(SolicitacaoPermissaoOut):
+    utilizador_id: UUID
+    utilizador_nome: str
+    utilizador_email: str
+
+
+class RejeitarMotivo(BaseModel):
+    motivo: str | None = None
+
+
 # ─── User Stats ───────────────────────────────────────────────────
 
 class UserStats(BaseModel):

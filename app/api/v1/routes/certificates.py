@@ -19,6 +19,7 @@ from fastapi.responses import Response, JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
+from app.core.logging import get_logger
 from app.core.security import get_current_user, require_admin
 from app.db.database import get_db
 from app.models.user import User
@@ -30,6 +31,7 @@ from app.services.certificate_service import (
 )
 
 router = APIRouter(tags=["certificados"])
+logger = get_logger(__name__)
 
 
 async def _get_user(db: AsyncSession, user_id: str) -> User:
@@ -76,12 +78,15 @@ async def emitir_certificado(
             ),
         )
 
+    logger.info("A emitir certificado para %s (%s)", user.nome, user.email)
+
     try:
         pfx_bytes, cert = issue_user_certificate(
             user_name=user.nome,
             user_email=user.email,
         )
     except RuntimeError as e:
+        logger.error("Falha ao emitir certificado para %s: %s", user.nome, e)
         raise HTTPException(status_code=503, detail=str(e))
 
     serial_hex = format(cert.serial_number, "x")

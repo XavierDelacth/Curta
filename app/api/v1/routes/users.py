@@ -7,8 +7,8 @@ from sqlalchemy.orm import selectinload
 
 from app.core.security import get_current_user, hash_password, require_admin, verify_password
 from app.db.database import get_db
-from app.models import Comentario, CurtaMetragem, Favorito, Role, SystemLog, User
-from app.schemas.schemas import PasswordChange, UserOut, UserStats, UserUpdate
+from app.models import Comentario, CurtaMetragem, Favorito, Role, SolicitacaoPermissao, SystemLog, User
+from app.schemas.schemas import PasswordChange, SolicitacaoPermissaoOut, UserOut, UserStats, UserUpdate
 
 router = APIRouter()
 
@@ -111,14 +111,14 @@ async def update_user(
 # ─── PUT /me/password ────────────────────────────────────────────────────────
 
 
-# ─── POST /me/solicitar-permissao ─────────────────────────────────────────────
+# ─── Solicitar Permissão (v2 — fluxo de aprovação) ───────────────────────────
 
-@router.post("/me/solicitar-permissao")
+@router.post("/me/solicitar-permissao", status_code=status.HTTP_201_CREATED)
 async def solicitar_permissao(
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """Solicita elevação de permissão para 'realizador'."""
+    """Cria uma solicitação de permissão de realizador (estado='pendente')."""
     user_id = uuid.UUID(current_user["sub"])
     role_atual = current_user.get("role", "espectador")
 
@@ -130,29 +130,112 @@ async def solicitar_permissao(
 
     user = await _get_user_or_404(str(user_id), db)
 
-    # Obter role "realizador"
-    result = await db.execute(select(Role).where(Role.nome == "realizador"))
-    role_realizador = result.scalar_one_or_none()
-    if not role_realizador:
+    # Verificar se já existe solicitação pendente
+    result = await db.execute(
+        select(SolicitacaoPermissao).where(
+            SolicitacaoPermissao.utilizador_id == user_id,
+            SolicitacaoPermissao.estado == "pendente",
+        )
+    )
+    if result.scalar_one_or_none():
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Role 'realizador' não encontrada no sistema.",
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Já tens uma solicitação pendente.",
         )
 
-    # Atualizar diretamente a role do utilizador
-    user.role_id = role_realizador.id
+    # Verificar se existe solicitação rejeitada — obrigar a eliminar primeiro
+    result = await db.execute(
+        select(SolicitacaoPermissao).where(
+            SolicitacaoPermissao.utilizador_id == user_id,
+            SolicitacaoPermissao.estado == "rejeitado",
+        )
+    )
+    if result.scalar_one_or_none():
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Já tens uma solicitação rejeitada. Elimina-a antes de criar uma nova.",
+        )
+
+    solicitacao = SolicitacaoPermissao(
+        id=uuid.uuid4(),
+        utilizador_id=user_id,
+        estado="pendente",
+    )
+    db.add(solicitacao)
 
     log = SystemLog(
         id=uuid.uuid4(),
         utilizador_id=user_id,
         tipo_evento="permissao_solicitada",
-        descricao=f"Utilizador {user.nome} ({user.email}) elevado para realizador.",
-        dados_extras={"role_anterior": role_atual, "nova_role": "realizador"},
+        descricao=f"Utilizador {user.nome} ({user.email}) solicitou permissão de realizador.",
+        dados_extras={"user_id": str(user_id), "email": user.email},
+    )
+    db.add(log)
+    await db.commit()
+    await db.refresh(solicitacao)
+
+    return {
+        "mensagem": "Solicitação enviada. Aguarda aprovação do administrador.",
+        "solicitacao": SolicitacaoPermissaoOut.model_validate(solicitacao),
+    }
+
+
+@router.get("/me/solicitar-permissao")
+async def obter_solicitacao(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Devolve a solicitação mais recente do utilizador ou null."""
+    user_id = uuid.UUID(current_user["sub"])
+    result = await db.execute(
+        select(SolicitacaoPermissao)
+        .where(SolicitacaoPermissao.utilizador_id == user_id)
+        .order_by(SolicitacaoPermissao.criado_em.desc())
+        .limit(1)
+    )
+    solicitacao = result.scalar_one_or_none()
+    if not solicitacao:
+        return {"solicitacao": None}
+    return {
+        "solicitacao": SolicitacaoPermissaoOut.model_validate(solicitacao),
+    }
+
+
+@router.delete("/me/solicitar-permissao")
+async def eliminar_solicitacao(
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Elimina a solicitação pendente ou rejeitada do utilizador."""
+    user_id = uuid.UUID(current_user["sub"])
+    result = await db.execute(
+        select(SolicitacaoPermissao)
+        .where(
+            SolicitacaoPermissao.utilizador_id == user_id,
+            SolicitacaoPermissao.estado.in_(["pendente", "rejeitado"]),
+        )
+        .limit(1)
+    )
+    solicitacao = result.scalar_one_or_none()
+    if not solicitacao:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Não tens solicitações ativas.",
+        )
+
+    await db.delete(solicitacao)
+
+    log = SystemLog(
+        id=uuid.uuid4(),
+        utilizador_id=user_id,
+        tipo_evento="permissao_cancelada",
+        descricao=f"Utilizador eliminou solicitação de permissão (estado anterior: {solicitacao.estado}).",
+        dados_extras={"user_id": str(user_id), "estado_anterior": solicitacao.estado},
     )
     db.add(log)
     await db.commit()
 
-    return {"mensagem": "Permissão de realizador atribuída com sucesso."}
+    return {"mensagem": "Solicitação eliminada com sucesso."}
 
 
 @router.put("/me/password", status_code=status.HTTP_204_NO_CONTENT)

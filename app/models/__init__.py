@@ -7,6 +7,7 @@ from app.models.interacao import Visualizacao, Avaliacao, Comentario, Favorito, 
 from app.models.live import LiveStream
 from app.models.system_log import SystemLog
 from app.models.certificate import UserCertificate  # noqa: F401
+from app.models.solicitacao_permissao import SolicitacaoPermissao  # noqa: F401
 
 __all__ = [
     "Base",
@@ -18,4 +19,5 @@ __all__ = [
     "LiveStream",
     "SystemLog",
     "UserCertificate",
+    "SolicitacaoPermissao",
 ]

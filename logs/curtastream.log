@@ -7105,3 +7105,26 @@ sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) <class
 2026-06-25 16:14:23 | INFO     | app.api.v1.routes.download | Download registado: curta 6d97fcdb-027c-4b55-93fc-ac8fc1796efb
 2026-06-25 16:17:38 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/6d97fcdb-027c-4b55-93fc-ac8fc1796efb/82ddb631-501f-4f59-a90f-7c443b1defbe_1-minute-timer.curta "HTTP/1.1 200 OK"
 2026-06-25 16:17:41 | INFO     | app.api.v1.routes.download | Download registado: curta 6d97fcdb-027c-4b55-93fc-ac8fc1796efb
+2026-06-25 18:29:30 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 18:29:49 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 18:45:38 | INFO     | app.api.v1.routes.admin | Solicitação 3053ccc2-866b-4600-b28e-9c6148dc72b6 aprovada — user ede31217-16d7-4033-bee7-e76cb95a6308 promovido a realizador
+2026-06-25 18:47:30 | INFO     | app.api.v1.routes.curtas | Curta criada: Certificado
+2026-06-25 18:47:39 | INFO     | app.api.v1.routes.curtas | Upload iniciado: Demostracao_Certificado.mp4
+2026-06-25 18:47:41 | INFO     | app.api.v1.routes.curtas | Upload aceite para processamento: curta 75cee90a-cc9b-4776-a320-e8e3023d6fad
+2026-06-25 18:48:08 | INFO     | app.services.compression | Compressão (stream copy) concluída: C:\Users\hp\Desktop\Kiko's Docs\4 ano\multimidea\curta_backend\uploads\originals\611545f3-8cd0-4727-8ccd-84a46281a1d7_Demostracao_Certificado.mp4 → uploads\compressed\611545f3-8cd0-4727-8ccd-84a46281a1d7_Demostracao_Certificado.mp4 (-0.1% em 6.5s)
+2026-06-25 18:48:10 | INFO     | app.services.compression | Thumbnail gerado: uploads\thumbnails\611545f3-8cd0-4727-8ccd-84a46281a1d7_Demostracao_Certificado.jpg
+2026-06-25 18:53:11 | INFO     | app.api.v1.routes.curtas | Background pipeline concluído para curta 75cee90a-cc9b-4776-a320-e8e3023d6fad
+2026-06-25 18:54:44 | INFO     | app.api.v1.routes.auth | Certificado emitido para cristianoronaldo@gmail.com: 2948964526f60dc597011012855f6eb2ceebf57f
+2026-06-25 18:54:44 | INFO     | app.api.v1.routes.auth | Novo registo: cristianoronaldo@gmail.com (3b173e0e-ccd6-491c-87d6-f0442699fe72)
+2026-06-25 18:57:33 | INFO     | app.api.v1.routes.admin | Solicitação 3c6f6f5b-3be0-4589-ac07-82faefcb90fc aprovada — user 3b173e0e-ccd6-491c-87d6-f0442699fe72 promovido a realizador
+2026-06-25 19:01:01 | INFO     | app.api.v1.routes.auth | Certificado emitido para ludmar@gmail.com: 16fdb2d3f3f0952a64f99a18bd51242df48d0664
+2026-06-25 19:01:01 | INFO     | app.api.v1.routes.auth | Novo registo: ludmar@gmail.com (1d126382-d401-433a-907b-a51a8647f2fc)
+2026-06-25 19:01:49 | INFO     | app.api.v1.routes.admin | Solicitação db741d62-ee7a-4b39-9d30-7c1c495f98fd aprovada — user 1d126382-d401-433a-907b-a51a8647f2fc promovido a realizador
+2026-06-25 19:08:49 | INFO     | app.api.v1.routes.auth | Certificado emitido para keth@gmail.com: 55c037bdd77f67976182dcbb53936dd15c4b6be5
+2026-06-25 19:08:49 | INFO     | app.api.v1.routes.auth | Novo registo: keth@gmail.com (3be6d52d-7aa3-4cad-b0b1-379c36513260)
+2026-06-25 19:09:25 | INFO     | app.api.v1.routes.admin | Solicitação 20e7309f-8862-4af1-923e-af79958ea711 rejeitada
+2026-06-25 19:15:52 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 19:16:07 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 19:17:53 | INFO     | app.api.v1.routes.admin | Solicitação d2c472dd-dd7d-451d-86a0-dc8fa7610e0e aprovada — user 4197929b-fc9a-4b01-b9a8-2a85806d832c promovido a realizador
+2026-06-25 19:22:38 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 19:22:51 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)

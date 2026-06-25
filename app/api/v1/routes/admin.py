@@ -1,6 +1,8 @@
 import uuid
 from datetime import datetime, timezone
 
+import datetime as dt_mod
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -11,15 +13,166 @@ from app.core.security import require_admin
 from app.db.database import get_db
 from app.models import (
     Avaliacao, Comentario, CurtaMetragem, Download, Permission,
-    Role, RolePermission, SystemLog, User, Visualizacao,
+    Role, RolePermission, SolicitacaoPermissao, SystemLog, User, Visualizacao,
 )
 from app.schemas.schemas import (
     DashboardStats, LogFilterParams, PermissionCreate, PermissionOut,
-    RoleCreate, RoleOut, RolePermissionUpdate, SystemLogOut, UserOut,
+    RejeitarMotivo, RoleCreate, RoleOut, RolePermissionUpdate,
+    SolicitacaoAdminOut, SystemLogOut, UserOut,
 )
 
 router = APIRouter()
 logger = get_logger(__name__)
+
+
+# ─── Solicitações de Permissão ──────────────────────────────────────────────
+
+@router.get("/solicitacoes")
+async def listar_solicitacoes(
+    estado: str = Query("pendente", alias="estado"),
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    """Lista solicitações de permissão com filtro de estado."""
+    query = select(
+        SolicitacaoPermissao,
+        User.nome,
+        User.email,
+    ).join(User, SolicitacaoPermissao.utilizador_id == User.id)
+
+    if estado and estado != "todos":
+        query = query.where(SolicitacaoPermissao.estado == estado)
+
+    query = query.order_by(SolicitacaoPermissao.criado_em.desc())
+    result = await db.execute(query)
+    rows = result.all()
+
+    solicitacoes = [
+        SolicitacaoAdminOut(
+            id=row.SolicitacaoPermissao.id,
+            estado=row.SolicitacaoPermissao.estado,
+            criado_em=row.SolicitacaoPermissao.criado_em,
+            respondido_em=row.SolicitacaoPermissao.respondido_em,
+            motivo_rejeicao=row.SolicitacaoPermissao.motivo_rejeicao,
+            utilizador_id=row.SolicitacaoPermissao.utilizador_id,
+            utilizador_nome=row.nome,
+            utilizador_email=row.email,
+        )
+        for row in rows
+    ]
+
+    return {"solicitacoes": solicitacoes, "total": len(solicitacoes)}
+
+
+@router.put("/solicitacoes/{solicitacao_id}/aprovar")
+async def aprovar_solicitacao(
+    solicitacao_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    """Aprova uma solicitação pendente e promove o utilizador a realizador."""
+    admin_id = uuid.UUID(current_user["sub"])
+
+    result = await db.execute(
+        select(SolicitacaoPermissao)
+        .where(SolicitacaoPermissao.id == solicitacao_id)
+    )
+    solicitacao = result.scalar_one_or_none()
+    if not solicitacao:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Solicitação não encontrada")
+
+    if solicitacao.estado != "pendente":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Esta solicitação já foi respondida.",
+        )
+
+    # Buscar utilizador
+    result = await db.execute(
+        select(User).where(User.id == solicitacao.utilizador_id)
+    )
+    user = result.scalar_one_or_none()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Utilizador não encontrado")
+
+    # Buscar role realizador
+    result = await db.execute(select(Role).where(Role.nome == "realizador"))
+    role_realizador = result.scalar_one_or_none()
+    if not role_realizador:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Role 'realizador' não encontrada")
+
+    # Atualizar solicitação
+    solicitacao.estado = "aceite"
+    solicitacao.respondido_em = dt_mod.datetime.now(timezone.utc)
+    solicitacao.respondido_por = admin_id
+
+    # Alterar role do utilizador
+    user.role_id = role_realizador.id
+
+    log = SystemLog(
+        id=uuid.uuid4(),
+        utilizador_id=admin_id,
+        tipo_evento="permissao_aprovada",
+        descricao=f"Solicitação de {user.nome} ({user.email}) aprovada. Utilizador promovido a realizador.",
+        dados_extras={"user_id": str(user.id), "admin_id": str(admin_id), "email": user.email},
+    )
+    db.add(log)
+    await db.commit()
+
+    logger.info("Solicitação %s aprovada — user %s promovido a realizador", solicitacao_id, user.id)
+    return {"mensagem": "Solicitação aprovada. Utilizador promovido a realizador."}
+
+
+@router.put("/solicitacoes/{solicitacao_id}/rejeitar")
+async def rejeitar_solicitacao(
+    solicitacao_id: uuid.UUID,
+    body: RejeitarMotivo = RejeitarMotivo(motivo=None),
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(require_admin),
+):
+    """Rejeita uma solicitação pendente (não altera a role do utilizador)."""
+    admin_id = uuid.UUID(current_user["sub"])
+
+    result = await db.execute(
+        select(SolicitacaoPermissao)
+        .where(SolicitacaoPermissao.id == solicitacao_id)
+    )
+    solicitacao = result.scalar_one_or_none()
+    if not solicitacao:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Solicitação não encontrada")
+
+    if solicitacao.estado != "pendente":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Esta solicitação já foi respondida.",
+        )
+
+    result = await db.execute(
+        select(User).where(User.id == solicitacao.utilizador_id)
+    )
+    user = result.scalar_one_or_none()
+
+    solicitacao.estado = "rejeitado"
+    solicitacao.respondido_em = dt_mod.datetime.now(timezone.utc)
+    solicitacao.respondido_por = admin_id
+    solicitacao.motivo_rejeicao = body.motivo or "Solicitação não aprovada."
+
+    log = SystemLog(
+        id=uuid.uuid4(),
+        utilizador_id=admin_id,
+        tipo_evento="permissao_rejeitada",
+        descricao=f"Solicitação de {user.nome} ({user.email}) rejeitada.",
+        dados_extras={
+            "user_id": str(solicitacao.utilizador_id),
+            "admin_id": str(admin_id),
+            "motivo": solicitacao.motivo_rejeicao,
+        },
+    )
+    db.add(log)
+    await db.commit()
+
+    logger.info("Solicitação %s rejeitada", solicitacao_id)
+    return {"mensagem": "Solicitação rejeitada."}
 
 
 # ─── Utilizadores (RF49, RF50) ──────────────────────────────────────────────

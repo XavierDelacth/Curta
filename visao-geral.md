@@ -5,6 +5,15 @@
 Tudo implementado e funcional. Aguarda push para origin e restart do servidor.
 3 commits ahead of origin: `222c048`, `16e7b39`, `a024bc2`.
 
+### Últimas Alterações (Frontend — sessão atual)
+- Botão Offline oculto na web (`Platform.OS !== 'web'`) em `film/[id].tsx` e `profile.tsx`
+- Botão "Descarregar" oculto no mobile (`Platform.OS === 'web'`) em `film/[id].tsx`
+- Extensão do download na web alterada de `.mp4` para `.curta` (download-service.ts)
+- Badge "Offline" no player (`player/[id].tsx:362-367`) quando em modo offline
+- Restauro de progresso offline ao abrir player (seek para posição guardada no AsyncStorage)
+- `unregisterDownload` chamado ao remover filmes em `downloads.tsx` (individual e "Limpar tudo")
+- `confirmClearAll` corrigido para usar `Promise.all` com async/await
+
 ---
 
 ## Funcionalidades Implementadas
