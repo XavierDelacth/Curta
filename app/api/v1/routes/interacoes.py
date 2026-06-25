@@ -1,6 +1,4 @@
 import uuid
-from datetime import datetime, timezone
-
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,6 +7,7 @@ from app.core.logging import get_logger
 from app.core.security import get_current_user, get_current_user_optional
 from app.db.database import get_db
 from app.models import Avaliacao, Comentario, CurtaMetragem, Favorito
+from app.models.base import utcnow
 from app.schemas.schemas import (
     AvaliacaoCreate,
     AvaliacaoOut,
@@ -67,7 +66,7 @@ async def avaliar_curta(
         if avaliacao.tipo == body.tipo:
             return avaliacao
         avaliacao.tipo = body.tipo
-        avaliacao.atualizado_em = datetime.now(timezone.utc)
+        avaliacao.atualizado_em = utcnow()
     else:
         avaliacao = Avaliacao(
             id=uuid.uuid4(),
@@ -184,7 +183,7 @@ async def eliminar_comentario(
             detail="Apenas o autor ou administrador pode eliminar este comentário",
         )
 
-    comentario.eliminado_em = datetime.now(timezone.utc)
+    comentario.eliminado_em = utcnow()
     await db.flush()
 
 

@@ -82,14 +82,14 @@ async def seed_categorias():
         if result.first():
             return
         import uuid
-        from datetime import datetime, timezone
+        from app.models.base import utcnow
         categorias = [
-            Categoria(id=uuid.uuid4(), nome="Drama", descricao="Filmes dramáticos", criado_em=datetime.now(timezone.utc)),
-            Categoria(id=uuid.uuid4(), nome="Comédia", descricao="Filmes de comédia", criado_em=datetime.now(timezone.utc)),
-            Categoria(id=uuid.uuid4(), nome="Terror", descricao="Filmes de terror", criado_em=datetime.now(timezone.utc)),
-            Categoria(id=uuid.uuid4(), nome="Ficção Científica", descricao="Filmes de ficção científica", criado_em=datetime.now(timezone.utc)),
-            Categoria(id=uuid.uuid4(), nome="Documentário", descricao="Documentários", criado_em=datetime.now(timezone.utc)),
-            Categoria(id=uuid.uuid4(), nome="Animação", descricao="Filmes de animação", criado_em=datetime.now(timezone.utc)),
+            Categoria(id=uuid.uuid4(), nome="Drama", descricao="Filmes dramáticos", criado_em=utcnow()),
+            Categoria(id=uuid.uuid4(), nome="Comédia", descricao="Filmes de comédia", criado_em=utcnow()),
+            Categoria(id=uuid.uuid4(), nome="Terror", descricao="Filmes de terror", criado_em=utcnow()),
+            Categoria(id=uuid.uuid4(), nome="Ficção Científica", descricao="Filmes de ficção científica", criado_em=utcnow()),
+            Categoria(id=uuid.uuid4(), nome="Documentário", descricao="Documentários", criado_em=utcnow()),
+            Categoria(id=uuid.uuid4(), nome="Animação", descricao="Filmes de animação", criado_em=utcnow()),
         ]
         for cat in categorias:
             session.add(cat)
@@ -168,6 +168,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+for _d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR, settings.LIVE_HLS_DIR, settings.CAPA_DIR]:
+    Path(_d).mkdir(parents=True, exist_ok=True)
 
 if not settings.USE_R2:
     app.mount("/api/v1/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
