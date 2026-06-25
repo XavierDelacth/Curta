@@ -7100,3 +7100,8 @@ sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) <class
 2026-06-25 14:59:02 | INFO     | app.api.v1.routes.curtas | Curta criada: Teste
 2026-06-25 14:59:32 | INFO     | app.api.v1.routes.curtas | Curta criada: Teste
 2026-06-25 16:04:29 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 16:10:13 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 16:14:19 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/6d97fcdb-027c-4b55-93fc-ac8fc1796efb/82ddb631-501f-4f59-a90f-7c443b1defbe_1-minute-timer.curta "HTTP/1.1 200 OK"
+2026-06-25 16:14:23 | INFO     | app.api.v1.routes.download | Download registado: curta 6d97fcdb-027c-4b55-93fc-ac8fc1796efb
+2026-06-25 16:17:38 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/6d97fcdb-027c-4b55-93fc-ac8fc1796efb/82ddb631-501f-4f59-a90f-7c443b1defbe_1-minute-timer.curta "HTTP/1.1 200 OK"
+2026-06-25 16:17:41 | INFO     | app.api.v1.routes.download | Download registado: curta 6d97fcdb-027c-4b55-93fc-ac8fc1796efb
