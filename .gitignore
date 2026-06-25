@@ -24,6 +24,9 @@ erro.txt
 # Uploads
 uploads/
 
+# Logs runtime
+logs/
+
 # CA (certificados)
 ca.crt
 ca.key
