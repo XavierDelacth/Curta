@@ -7086,3 +7086,16 @@ sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) <class
 2026-06-25 05:33:35 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
 2026-06-25 05:34:04 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
 2026-06-25 05:34:23 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 12:31:33 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-25 12:38:59 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/fbbb17c3-dbe3-43fe-82fe-53156dacc90a/9684fb93-238b-44f7-a887-fee182efb0cc_Mensagens_para_Isabelle.curta "HTTP/1.1 200 OK"
+2026-06-25 12:39:03 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/fbbb17c3-dbe3-43fe-82fe-53156dacc90a/9684fb93-238b-44f7-a887-fee182efb0cc_Mensagens_para_Isabelle.curta "HTTP/1.1 200 OK"
+2026-06-25 12:39:04 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/fbbb17c3-dbe3-43fe-82fe-53156dacc90a/9684fb93-238b-44f7-a887-fee182efb0cc_Mensagens_para_Isabelle.curta "HTTP/1.1 200 OK"
+2026-06-25 12:39:04 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/fbbb17c3-dbe3-43fe-82fe-53156dacc90a/9684fb93-238b-44f7-a887-fee182efb0cc_Mensagens_para_Isabelle.curta "HTTP/1.1 200 OK"
+2026-06-25 12:39:05 | INFO     | httpx | HTTP Request: GET https://pub-d364dd2129804417a741c9d9c8b3eb62.r2.dev/curta/fbbb17c3-dbe3-43fe-82fe-53156dacc90a/9684fb93-238b-44f7-a887-fee182efb0cc_Mensagens_para_Isabelle.curta "HTTP/1.1 200 OK"
+2026-06-25 12:46:39 | INFO     | app.api.v1.routes.live | Live iniciada: d68a2674-4746-4af5-b307-1bd279ed2b5a por dc9fbc1c-5569-49ee-a0e2-dcca989f9303 (fonte: whip) — RTMP: rtmp://localhost:1935/live/d68a2674-4746-4af5-b307-1bd279ed2b5a — HLS: /live-hls/d68a2674-4746-4af5-b307-1bd279ed2b5a/master.m3u8
+2026-06-25 12:50:10 | WARNING  | app.services.live_service | Auto-terminação: live d68a2674-4746-4af5-b307-1bd279ed2b5a sem chunks desde 2026-06-25 11:46:38.204747 (>3 min)
+2026-06-25 12:50:11 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-25 12:50:11 | INFO     | app.services.live_service | Cleanup da live d68a2674-4746-4af5-b307-1bd279ed2b5a agendado para daqui a 60 segundos
+2026-06-25 12:51:11 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live d68a2674-4746-4af5-b307-1bd279ed2b5a
+2026-06-25 14:59:02 | INFO     | app.api.v1.routes.curtas | Curta criada: Teste
+2026-06-25 14:59:32 | INFO     | app.api.v1.routes.curtas | Curta criada: Teste

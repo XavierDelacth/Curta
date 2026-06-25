@@ -169,6 +169,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+for _d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR, settings.LIVE_HLS_DIR, settings.CAPA_DIR]:
+    Path(_d).mkdir(parents=True, exist_ok=True)
+
 if not settings.USE_R2:
     app.mount("/api/v1/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails")
     app.mount("/thumbnails", StaticFiles(directory=settings.THUMBNAIL_DIR), name="thumbnails_root")
