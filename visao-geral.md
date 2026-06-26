@@ -1,160 +1,87 @@
-# CurtaStream — Visão Geral (Backend)
+# CurtaStream — Visão Geral
 
-## Estado Atual (25 Jun 2026)
+## Objetivo
+Plataforma de publicação e streaming de curtas-metragens com autenticação, certificados digitais X.509, processamento de vídeo com HLS, e fluxo de aprovação de permissões.
 
-Tudo implementado e funcional. Aguarda push para origin e restart do servidor.
-3 commits ahead of origin: `222c048`, `16e7b39`, `a024bc2`.
+## Stack
+- **Backend:** FastAPI (Python), SQLAlchemy asyncio, PostgreSQL (Neon), Alembic, OpenSSL
+- **Frontend:** React Native (Expo), TypeScript
+- **Storage:** Cloudflare R2 (vídeos, capas, HLS)
+- **Streaming:** HLS (master playlist com variantes de resolução)
 
-### Últimas Alterações (Frontend — sessão atual)
-- Botão Offline oculto na web (`Platform.OS !== 'web'`) em `film/[id].tsx` e `profile.tsx`
-- Botão "Descarregar" oculto no mobile (`Platform.OS === 'web'`) em `film/[id].tsx`
-- Extensão do download na web alterada de `.mp4` para `.curta` (download-service.ts)
-- Badge "Offline" no player (`player/[id].tsx:362-367`) quando em modo offline
-- Restauro de progresso offline ao abrir player (seek para posição guardada no AsyncStorage)
-- `unregisterDownload` chamado ao remover filmes em `downloads.tsx` (individual e "Limpar tudo")
-- `confirmClearAll` corrigido para usar `Promise.all` com async/await
+## Funcionalidades Principais
 
----
+### Autenticação (auth.py)
+- Registo, login, refresh token (JWT)
+- Auto-emissão de certificado X.509 no registo (non-blocking — falha silenciosa)
+- `certificate_serial` e `certificado` no payload do JWT
 
-## Funcionalidades Implementadas
+### Roles e Permissões
+- **Roles:** `utilizador`, `realizador`, `administrador`
+- `require_realizador` — verifica role + certificado ativo na BD (security.py:147)
+- `require_admin` — apenas administradores
+- Solicitação de permissão: `POST /users/me/solicitar-permissao` (cria registo pendente)
+- Admin aprova/rejeita: `PUT /admin/aprovar`, `PUT /admin/rejeitar`
+- Migração: `0012_solicitacoes_permissao`
 
-### 1. Certificado Digital Automático
-- `auth.py`: `issue_user_certificate()` chamado no registo (non-blocking try/except)
-- `UserCertificate` persistido automaticamente
-- Certificado serial no JWT (register, login, refresh)
-- `TokenResponse` com `certificate_serial` e `certificado`
+### Certificados Digitais
+- Emissão via OpenSSL (CA privada CurtaStream)
+- **Endpoints:**
+  - `POST /emitir` — emite certificado (logger: "A emitir certificado para...")
+  - `GET /status` — estado do certificado
+  - `GET /download` — download PFX
+  - `POST /revogar` — revogar certificado
+  - `GET /ca.crt` — download certificado raiz da CA
+- Modelo: `UserCertificate` (serial_number, common_name, valid_until, revoked, cert_pem)
+- Botão "Emitir Certificado" fica amarelo com "Pedido pendente" enquanto emite
+- Botão "CA-CurtaStream.crt" descarrega o certificado raiz para confiar na cadeia
 
-### 2. Não Repudiação (Pipeline de Vídeo)
-- `calcular_hash_video()` em `compression.py` — SHA-256 do MP4 comprimido (stream-copy) **antes** da encriptação .curta
-- Hash + serial do certificado do autor guardados em `curta_data` na Fase 1
-- `content_hash` + `certificate_serial` persistidos na BD (colunas nullable)
-- `GET /verificar-autoria/{curta_id}` devolve hash, serial e detalhes do certificado
+### Upload e Processamento de Vídeo
+- **POST /curtas** — criar curta (rascunho)
+- **POST /{id}/upload** — upload + processamento background (compressão, thumbnail, HLS, encriptação .curta)
+- Pipeline: `compress_video` → `generate_hls_variants` → `generate_thumbnail` → `encrypt_to_curta`
+- `calcular_hash_video` — SHA-256 do MP4 comprimido (antes de encriptar)
+- `content_hash` e `certificate_serial` persistidos na curta (prova de não-repúdio)
+- `GET /verificar-autoria/{curta_id}` — devolve hash + certificado
+- Upload bloqueado sem role realizador + certificado ativo (403)
 
-### 3. Download / Offline
-- `GET /download/{curta_id}?desencriptar=true/false&anexo=true/false`
-- `.curta` → `application/x-cryptocurta` (MIME custom, Chrome não intercepta)
-- MP4 → `video/mp4`
-- `anexo=true` → `Content-Disposition: attachment` (download nativo browser)
-- `FileResponse` streaming (sem carregar ficheiro todo em memória)
-- R2 proxy através do backend para evitar CORS
+### Streaming (HLS)
+- **GET /streaming/{curta_id}/master.m3u8** — master playlist
+- **GET /streaming/{curta_id}/{variante}.m3u8** — variante playlist
+- **GET /streaming/{curta_id}/segment/{segment}.ts** — segmentos
+- Progresso: `PUT /{curta_id}/progress` (a cada 10s online, 5s offline)
+- Histórico: `GET /historico` com percentagem, barra de progresso
 
-### 4. Perfil e Estado
-- `GET /certificates/estado` — estado do certificado (fixed datetime comparison)
-- `POST /users/me/solicitar-permissao` — eleva role para realizador
+### Offline
+- `download-service.ts` — descarrega vídeo + capa para AsyncStorage/FileSystem
+- Extensão `.curta` na web (não `.mp4`)
+- Botão Offline só em mobile (`Platform.OS !== 'web'`)
+- Botão Descarregar só em web (`Platform.OS === 'web'`)
+- Badge verde "Offline" no player
+- Restore de posição via `@offline_progress_{id}` no AsyncStorage
+- `unregisterDownload` ao remover
 
----
+### Admin
+- `GET /admin/solicitacoes` — filtrar por estado
+- `PUT /admin/aprovar` — promove user a realizador
+- `PUT /admin/rejeitar` — com motivo opcional
+- Logs de sistema para todas as ações
 
-## Base de Dados (PostgreSQL — Neon)
+### Sistema de Logs
+- `SystemLog` model (user_id, acao, detalhes, ip)
+- `logs/` no `.gitignore` para evitar conflitos em pull
 
-### Migrations
-| Migration | Descrição |
-|-----------|-----------|
-| `0008_add_capa_importada_path` | Coluna `capa_importada_path` em `curtas_metragens` |
-| `0009_add_segundos_assistidos` | Coluna `segundos_assistidos` em `visualizacoes` |
-| `0010_visualizacoes_uc` | UniqueConstraint `(utilizador_id, curta_id)` |
-| `0011_curtas_content_hash` | Colunas `content_hash` + `certificate_serial` em `curtas_metragens` |
+## Base de Dados (Neon PostgreSQL)
+- Migrations em `alembic/versions/`
+- Head atual: `0012_solicitacoes_permissao`
+- Roles existentes: `utilizador` (UUID `30c70b7d-...`), `realizador` (UUID `8215515c-...`), `administrador` (UUID `4b078f71-...`)
+- Tabela `solicitacoes_permissao` com estados: `pendente`, `aceite`, `rejeitado`
 
-### Head: `0011_curtas_content_hash`
+## Convenções Frontend
+- `useTheme()` com paleta vermelho/branco (cores do projeto, não custom)
+- `headerShown: false` no root layout — botões de voltar manuais ou Stack.Screen overrides
+- Erros 403/401 extraem `detail` do response body
 
----
-
-## API — Endpoints
-
-| Método | Endpoint | Auth | Descrição |
-|--------|----------|------|-----------|
-| GET | `/` | — | Lista curtas (filtros: categoria, título, tag, data) |
-| POST | `/` | realizador | Cria curta em `rascunho` |
-| GET | `/{id}` | — | Detalhes da curta |
-| PUT | `/{id}` | autor/admin | Atualiza campos |
-| DELETE | `/{id}` | autor/admin | Elimina curta |
-| GET | `/{id}/status` | — | Estado de processamento |
-| POST | `/{id}/upload` | realizador | Upload vídeo → 202 + pipeline background |
-| PUT | `/{curta_id}/capa` | autor/admin | Upload capa personalizada |
-| GET | `/download/` | user | Lista downloads do utilizador |
-| POST | `/download/{curta_id}` | user | Regista download |
-| GET | `/download/{curta_id}` | user | Download ficheiro (.curta ou MP4) |
-| DELETE | `/download/{curta_id}` | user | Soft-delete download |
-| GET | `/{curta_id}/stream` | — | Stream vídeo |
-| PUT | `/{curta_id}/progress` | user | Atualiza progresso + contabiliza view |
-| GET | `/{curta_id}/progress` | user | Obtém progresso |
-| GET | `/historico` | user | Histórico de visualizações |
-| GET | `/verificar-autoria/{curta_id}` | — | Hash, serial e certificado |
-| POST | `/auth/register` | — | Registo com certificado automático |
-| POST | `/auth/login` | — | Login com certificate_serial no JWT |
-| POST | `/auth/refresh` | — | Refresh com certificate_serial |
-| POST | `/users/me/solicitar-permissao` | user | Elevar role a realizador |
-
----
-
-## Contagem de Visualizações
-
-5 barreiras anti-race:
-1. `FOR UPDATE` na `CurtaMetragem` — serializa pedidos para mesma curta
-2. `FOR UPDATE` na `Visualizacao` — serializa pedidos mesmo user+curta
-3. `UPDATE ... WHERE contabilizada = False` + `rowcount` — atómico
-4. `SET visualizacoes = visualizacoes + 1` — incremento SQL puro
-5. `UniqueConstraint(utilizador_id, curta_id)` — impede duplicados
-
-Contabilizada quando `segundos_assistidos >= 10`.
-
----
-
-## Estrutura de Diretórios
-
-```
-curta_backend/
-├── main.py
-├── alembic/versions/       # 0011 ficheiros
-├── app/
-│   ├── api/v1/routes/
-│   │   ├── curtas.py        # CRUD + upload + capa + status + verificar-autoria
-│   │   ├── download.py      # Download endpoints (proxy R2)
-│   │   ├── streaming.py     # Streaming + progresso + view counting
-│   │   ├── auth.py          # Register (com certificado), login, refresh
-│   │   ├── certificates.py  # Estado do certificado
-│   │   ├── users.py         # Solicitar permissão realizador
-│   │   └── live.py          # Live streaming
-│   ├── services/
-│   │   ├── compression.py   # Pipeline + calcular_hash_video()
-│   │   ├── encryption.py    # AES-256-CBC .curta
-│   │   ├── files.py         # Upload, paths, sanitização
-│   │   ├── r2_media.py      # Cloudflare R2 upload/proxy
-│   │   └── live_service.py  # Gestão de lives
-│   ├── models/
-│   │   ├── curta.py         # content_hash, certificate_serial columns
-│   │   └── interacao.py     # Download, Visualizacao, Avaliacao
-│   ├── schemas/schemas.py   # CurtaOut com content_hash, certificate_serial
-│   └── db/database.py
-├── uploads/                 # originals, compressed, thumbnails, capas, curta, hls
-├── mediamtx/                # bin/mediamtx.exe + mediamtx.yml
-├── logs/                    # gitignored
-├── tests/
-└── docs/                    # sync-backend.md + documentação
-```
-
----
-
-## Formato .curta
-
-- Cabeçalho de 37 bytes: MAGIC "CURT" (4), versão (1), IV (16), key_id (8), tamanho_original (8)
-- AES-256-CBC com chave derivada via PBKDF2 (`settings.ENCRYPTION_KEY` + salt)
-- Content hash = SHA-256 do MP4 comprimido ANTES da encriptação .curta
-
-## Segurança
-
-- `require_realizador` → 403: "O utilizador não tem permissão para publicar vídeos"
-- `application/pdf` permitido no upload (além de vídeo)
-- `pool_pre_ping=True` na engine SQLAlchemy (Neon fecha conexões idle)
-- Download requer autenticação
-
-## Problemas Conhecidos
-
-1. **WHIP recebe `201 Created` mas WebRTC/ICE não estabelece**
-2. **`test_stream_com_range_retorna_206` falha** (retorna 200 em vez de 206)
-3. **R2 CORS** — bucket não tem `localhost:8081` na whitelist; proxy no backend contorna
-
-## Próximos Passos
-
-1. `git push origin main`
-2. Restart uvicorn no servidor
-3. Verificar fluxo: registar → obter certificado → upload vídeo → verificar-autoria
+## Sincronização
+- `docs/sync-backend.md` — guia de pull + reinício do servidor
+- `docs/sync-frontend.md` — re-aplicação de alterações frontend após pull
