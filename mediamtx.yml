@@ -12,23 +12,22 @@ rtmpAddress: :1935
 # HLS - output for web/mobile playback (Low-Latency HLS)
 hls: yes
 hlsAddress: :8888
+hlsAlwaysRemux: true
+hlsVariant: lowLatency
 hlsDirectory: ./uploads/live-hls
 hlsSegmentCount: 7
 hlsSegmentDuration: 2s
 hlsPartDuration: 200ms
 hlsSegmentMaxSize: 50M
-hlsAllowOrigin: "*"
-hlsVariant: lowLatency
+hlsAllowOrigins: ["*"]
 
 # WebRTC - ingest (WHIP) and playback (WHEP)
 webrtc: yes
 webrtcAddress: :8889
-webrtcICEHostNAT1To1IPs: ["127.0.0.1"]
+webrtcAdditionalHosts: ["127.0.0.1"]
 webrtcAllowOrigin: "*"
-
-# CORS
-cors: yes
-corsAllowOrigin: "*"
+webrtcICEServers2:
+  - url: stun:stun.l.google.com:19302
 
 # API
 api: yes
@@ -39,9 +38,5 @@ metrics: no
 
 # Path defaults
 paths:
-  live:
-    name: live
-    source: publisher
-    # WHIP / RTMP em sub-paths (live/{id}) sem pré-configuração
   all:
     source: publisher

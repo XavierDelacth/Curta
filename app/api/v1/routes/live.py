@@ -111,7 +111,7 @@ async def iniciar_live(
         rtmp_url=rtmp_url,
         hls_url=hls_url,
         iniciado_em=utcnow(),
-        ultimo_chunk_em=utcnow(),
+        ultimo_chunk_em=None,
     )
     db.add(live)
     await db.flush()
@@ -157,7 +157,16 @@ async def whip_ingest(
     if not sdp_offer:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="SDP offer vazio")
 
-    mediamtx_whip_url = f"{MEDIAMTX_WHIP_URL}/live/{live_id}/whip"
+    sdp_text = sdp_offer.decode("utf-8", errors="replace")
+    tem_video = "m=video" in sdp_text
+    tem_audio = "m=audio" in sdp_text
+    linhas_video = [l for l in sdp_text.split("\r\n") if "video" in l.lower() or "h264" in l.lower() or "vp8" in l.lower() or "vp9" in l.lower()]
+    logger.info(
+        "WHIP ingest [%s]: SDP (%d bytes, audio=%s, video=%s) — linhas de vídeo: %s",
+        live_id, len(sdp_offer), tem_audio, tem_video, linhas_video,
+    )
+
+    mediamtx_whip_url = f"{MEDIAMTX_WHIP_URL}/{live_id}/whip"
     logger.info("WHIP ingest [%s]: a reencaminhar SDP (%d bytes) para %s", live_id, len(sdp_offer), mediamtx_whip_url)
 
     async with httpx.AsyncClient() as client:
@@ -166,6 +175,14 @@ async def whip_ingest(
             content=sdp_offer,
             headers={"Content-Type": "application/sdp"},
         )
+
+    logger.info(
+        "WHIP ingest [%s]: MediaMTX answer (%d bytes, status=%d): audio=%s, video=%s, candidate=%s\n---ANSWER START---\n%s\n---ANSWER END---",
+        live_id, len(resp.content), resp.status_code,
+        "m=audio" in resp.text, "m=video" in resp.text,
+        "a=candidate" in resp.text,
+        resp.text,
+    )
 
     if resp.status_code != 201:
         logger.error("WHIP ingest [%s]: MediaMTX retornou %d: %s", live_id, resp.status_code, resp.text)
@@ -200,7 +217,7 @@ async def whip_delete(
     if str(live.criador_id) != utilizador_id and role not in ("admin", "administrador"):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Não autorizado")
 
-    mediamtx_whip_url = f"{MEDIAMTX_WHIP_URL}/live/{live_id}/whip"
+    mediamtx_whip_url = f"{MEDIAMTX_WHIP_URL}/{live_id}/whip"
     logger.info("WHIP delete [%s]: a terminar sessão", live_id)
 
     async with httpx.AsyncClient() as client:

@@ -5,6 +5,7 @@ import threading
 from pathlib import Path
 from datetime import timedelta
 
+import httpx
 from sqlalchemy import or_, select
 
 from app.core.config import settings
@@ -30,37 +31,48 @@ def _get_browser_lock(live_id: str) -> asyncio.Lock:
 def _build_ffmpeg_command(rtmp_url: str, hls_output_dir: str) -> list[str]:
     Path(hls_output_dir).mkdir(parents=True, exist_ok=True)
 
+    common_video = [
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-tune", "zerolatency",
+        "-g", "60",
+        "-force_key_frames", "expr:gte(t,n_forced*2)",
+    ]
+    common_hls = [
+        "-f", "hls",
+        "-hls_time", "2",
+        "-hls_flags", "independent_segments+temp_file",
+        "-hls_playlist_type", "event",
+    ]
+
     return [
         "ffmpeg", "-y",
+        "-fflags", "nobuffer",
+        "-flags", "low_delay",
+        "-probesize", "100000",
+        "-analyzeduration", "500000",
         "-i", rtmp_url,
         # 480p
         "-vf", "scale=854:480:force_original_aspect_ratio=decrease",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        *common_video,
         "-b:v", "800k", "-maxrate", "800k", "-bufsize", "1600k",
         "-c:a", "aac", "-b:a", "64k",
-        "-f", "hls",
-        "-hls_time", "4",
-        "-hls_playlist_type", "event",
+        *common_hls,
         "-hls_segment_filename", f"{hls_output_dir}/480p/segment_%03d.ts",
         f"{hls_output_dir}/480p/playlist.m3u8",
         # 720p
         "-vf", "scale=1280:720:force_original_aspect_ratio=decrease",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        *common_video,
         "-b:v", "2800k", "-maxrate", "2800k", "-bufsize", "5600k",
         "-c:a", "aac", "-b:a", "96k",
-        "-f", "hls",
-        "-hls_time", "4",
-        "-hls_playlist_type", "event",
+        *common_hls,
         "-hls_segment_filename", f"{hls_output_dir}/720p/segment_%03d.ts",
         f"{hls_output_dir}/720p/playlist.m3u8",
         # 1080p
         "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        *common_video,
         "-b:v", "5000k", "-maxrate", "5000k", "-bufsize", "10000k",
         "-c:a", "aac", "-b:a", "128k",
-        "-f", "hls",
-        "-hls_time", "4",
-        "-hls_playlist_type", "event",
+        *common_hls,
         "-hls_segment_filename", f"{hls_output_dir}/1080p/segment_%03d.ts",
         f"{hls_output_dir}/1080p/playlist.m3u8",
     ]
@@ -134,7 +146,7 @@ def get_hls_url(live_id: str) -> str:
 
 
 def get_rtmp_url(live_id: str) -> str:
-    return f"rtmp://localhost:1935/live/{live_id}"
+    return f"rtmp://localhost:1935/{live_id}"
 
 
 # ─── Browser streaming (MediaRecorder → HTTP → fMP4 HLS, sem FFmpeg) ─────────
@@ -292,41 +304,84 @@ def _schedule_cleanup(live_id: str, delay: int = 60) -> None:
 
 # ─── Auto-terminação de lives stale ─────────────────────────────────────
 
-STALE_TIMEOUT_MINUTES = 3
+STALE_INIT_TIMEOUT_MINUTES = 10   # tempo para o utilizador iniciar a transmissão (WHIP/browser)
+STALE_ACTIVE_TIMEOUT_MINUTES = 3  # tempo sem chunks depois de já estar ativa
+
+
+MEDIAMTX_API_URL = "http://localhost:9997"
+
+
+async def _is_stream_active_in_mediamtx(live_id: str) -> bool:
+    """Verifica no MediaMTX se o stream ainda está ativo (WHIP/WebRTC)."""
+    try:
+        async with httpx.AsyncClient(timeout=5) as client:
+            resp = await client.get(f"{MEDIAMTX_API_URL}/v3/paths/list")
+            if resp.status_code != 200:
+                return False
+            data = resp.json()
+            for entry in data.get("items", []):
+                if entry.get("name") == f"{live_id}" and entry.get("state") == "active":
+                    return True
+    except Exception:
+        logger.warning("Não foi possível verificar MediaMTX para live %s", live_id, exc_info=True)
+    return False
 
 
 async def auto_terminate_stale_lives(db_session_factory) -> None:
-    """Verifica periodicamente lives sem chunks há mais de 3 min e termina-as."""
-    cutoff = utcnow() - timedelta(minutes=STALE_TIMEOUT_MINUTES)
+    """Verifica periodicamente lives sem chunks e termina-as.
+    
+    Lives com atividade prévia (ultimo_chunk_em != None) têm timeout de STALE_ACTIVE_TIMEOUT_MINUTES,
+    mas antes de terminar verifica se o stream ainda está ativo no MediaMTX (WHIP/WebRTC).
+    Lives recém-criadas sem qualquer chunk/WHIP têm timeout de STALE_INIT_TIMEOUT_MINUTES.
+    """
+    active_cutoff = utcnow() - timedelta(minutes=STALE_ACTIVE_TIMEOUT_MINUTES)
+    init_cutoff = utcnow() - timedelta(minutes=STALE_INIT_TIMEOUT_MINUTES)
 
     async with db_session_factory() as session:
         result = await session.execute(
             select(LiveStream).where(
                 LiveStream.status == "ativa",
                 or_(
-                    LiveStream.ultimo_chunk_em < cutoff,
-                    (LiveStream.ultimo_chunk_em == None) & (LiveStream.iniciado_em < cutoff),
+                    (LiveStream.ultimo_chunk_em != None) & (LiveStream.ultimo_chunk_em < active_cutoff),
+                    (LiveStream.ultimo_chunk_em == None) & (LiveStream.iniciado_em < init_cutoff),
                 ),
             )
         )
         stale_lives = result.scalars().all()
 
+        to_delete: list[LiveStream] = []
         for live in stale_lives:
             live_id_str = str(live.id)
+
+            if live.ultimo_chunk_em and await _is_stream_active_in_mediamtx(live_id_str):
+                logger.info(
+                    "Live %s ainda ativa no MediaMTX (WHIP), a renovar ultimo_chunk_em",
+                    live_id_str,
+                )
+                live.ultimo_chunk_em = utcnow()
+                continue
+
+            timeout = STALE_ACTIVE_TIMEOUT_MINUTES if live.ultimo_chunk_em else STALE_INIT_TIMEOUT_MINUTES
             logger.warning(
                 "Auto-terminação: live %s sem chunks desde %s (>%d min)",
-                live_id_str, live.ultimo_chunk_em, STALE_TIMEOUT_MINUTES,
+                live_id_str, live.ultimo_chunk_em or live.iniciado_em, timeout,
             )
             stop_live_transcoder_sync(live_id_str)
             await finish_browser_hls(live_id_str)
+            to_delete.append(live)
+
+        for live in to_delete:
             await session.delete(live)
 
-        if stale_lives:
+        if to_delete:
             await session.commit()
-            logger.info("Auto-terminação: %d live(s) stale terminada(s)", len(stale_lives))
+            logger.info("Auto-terminação: %d live(s) stale terminada(s)", len(to_delete))
 
-            for live in stale_lives:
+            for live in to_delete:
                 _schedule_cleanup(str(live.id))
+        elif stale_lives:
+            await session.commit()
+            logger.info("Auto-terminação: %d live(s) verificadas, todas ativas no MediaMTX", len(stale_lives))
 
 
 async def start_auto_termination_loop(db_session_factory) -> asyncio.Task:
@@ -341,7 +396,10 @@ async def start_auto_termination_loop(db_session_factory) -> asyncio.Task:
             await asyncio.sleep(30)
 
     task = asyncio.create_task(loop())
-    logger.info("Auto-terminação de lives stale iniciada (timeout=%d min)", STALE_TIMEOUT_MINUTES)
+    logger.info(
+        "Auto-terminação de lives stale iniciada (init=%d min, active=%d min)",
+        STALE_INIT_TIMEOUT_MINUTES, STALE_ACTIVE_TIMEOUT_MINUTES,
+    )
     return task
 
 

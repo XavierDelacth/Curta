@@ -1,0 +1,261 @@
+2026/07/03 00:54:56 WAR parameter 'hlsAllowOrigin' is deprecated and has been replaced with 'hlsAllowOrigins'
+2026/07/03 00:54:56 INF MediaMTX v1.19.2, windows, amd64
+2026/07/03 00:54:56 INF configuration loaded from C:\Users\User\Documents\4 ano\multimidea\curta_backend\mediamtx\bin\mediamtx.yml
+2026/07/03 00:54:56 DEB path manager created
+2026/07/03 00:54:56 INF [RTMP] started with listener on :1935 (TCP/RTMP)
+2026/07/03 00:54:56 INF [HLS] started with listener on :8888 (TCP/HTTP)
+2026/07/03 00:54:56 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE)
+2026/07/03 00:54:56 INF [SRT] started with listener on :8890 (UDP/SRT)
+2026/07/03 00:54:56 INF [MoQ] started with listeners on :8892 (TCP/HTTP2), :8892 (UDP/HTTP3)
+2026/07/03 00:54:56 INF [API] started with listener on :9997 (TCP/HTTP)
+2026/07/03 01:02:55 DEB [WebRTC] [conn [::1]:59822] [c->s] POST /bcda6948-b7c1-4223-b7e6-8d91b6faa738/whip HTTP/1.1
+Host: localhost:8889
+Accept: */*
+Accept-Encoding: gzip, deflate
+Connection: keep-alive
+Content-Length: 5352
+Content-Type: application/sdp
+User-Agent: python-httpx/0.27.2
+
+v=0
+o=- 797601372984425541 2 IN IP4 127.0.0.1
+s=-
+t=0 0
+a=group:BUNDLE 0 1
+a=extmap-allow-mixed
+a=msid-semantic: WMS 9c6595c9-d2ee-4911-9dcd-587c08ad5a72
+m=audio 43030 UDP/TLS/RTP/SAVPF 111 63 9 0 8 13 110 126
+c=IN IP4 102.218.85.120
+a=rtcp:9 IN IP4 0.0.0.0
+a=candidate:455033958 1 udp 2122260223 192.168.56.1 53392 typ host generation 0 network-id 1
+a=candidate:1506162599 1 udp 2122194687 192.168.86.98 53393 typ host generation 0 network-id 2 network-cost 10
+a=candidate:1708173054 1 tcp 1518280447 192.168.56.1 9 typ host tcptype active generation 0 network-id 1
+a=candidate:654955839 1 tcp 1518214911 192.168.86.98 9 typ host tcptype active generation 0 network-id 2 network-cost 10
+a=candidate:4136425113 1 udp 1685987071 102.218.85.120 43030 typ srflx raddr 192.168.86.98 rport 53393 generation 0 network-id 2 network-cost 10
+a=ice-ufrag:5tF6
+a=ice-pwd:mfgGBNUua3bcU/wDK8jJM9ar
+a=ice-options:trickle
+a=fingerprint:sha-256 97:DF:57:6D:18:C4:4B:B9:43:23:C5:C2:6A:8C:64:D4:F7:57:CC:F8:2C:D6:12:38:48:18:44:0D:F2:6B:BE:DA
+a=setup:actpass
+a=mid:0
+a=extmap:1 urn:ietf:params:rtp-hdrext:ssrc-audio-level
+a=extmap:2 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=sendrecv
+a=msid:9c6595c9-d2ee-4911-9dcd-587c08ad5a72 4c138ea2-3c1d-4a6e-b82a-4278eae6434e
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=rtcp-fb:111 transport-cc
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtpmap:63 red/48000/2
+a=fmtp:63 111/111
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=rtpmap:13 CN/8000
+a=rtpmap:110 telephone-event/48000
+a=rtpmap:126 telephone-event/8000
+a=ssrc:3123870346 cname:MvK51Y4cETW+uQMP
+a=ssrc:3123870346 msid:9c6595c9-d2ee-4911-9dcd-587c08ad5a72 4c138ea2-3c1d-4a6e-b82a-4278eae6434e
+m=video 9664 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119
+c=IN IP4 102.218.85.120
+a=rtcp:9 IN IP4 0.0.0.0
+a=candidate:455033958 1 udp 2122260223 192.168.56.1 53394 typ host generation 0 network-id 1
+a=candidate:1506162599 1 udp 2122194687 192.168.86.98 53395 typ host generation 0 network-id 2 network-cost 10
+a=candidate:1708173054 1 tcp 1518280447 192.168.56.1 9 typ host tcptype active generation 0 network-id 1
+a=candidate:654955839 1 tcp 1518214911 192.168.86.98 9 typ host tcptype active generation 0 network-id 2 network-cost 10
+a=candidate:4136425113 1 udp 1685987071 102.218.85.120 9664 typ srflx raddr 192.168.86.98 rport 53395 generation 0 network-id 2 network-cost 10
+a=ice-ufrag:5tF6
+a=ice-pwd:mfgGBNUua3bcU/wDK8jJM9ar
+a=ice-options:trickle
+a=fingerprint:sha-256 97:DF:57:6D:18:C4:4B:B9:43:23:C5:C2:6A:8C:64:D4:F7:57:CC:F8:2C:D6:12:38:48:18:44:0D:F2:6B:BE:DA
+a=setup:actpass
+a=mid:1
+a=extmap:14 urn:ietf:params:rtp-hdrext:toffset
+a=extmap:2 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time
+a=extmap:13 urn:3gpp:video-orientation
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:5 http://www.webrtc.org/experiments/rtp-hdrext/playout-delay
+a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type
+a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing
+a=extmap:8 http://www.webrtc.org/experiments/rtp-hdrext/color-space
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=sendrecv
+a=msid:9c6595c9-d2ee-4911-9dcd-587c08ad5a72 2335b02c-3509-4ad4-86d3-0feb968fb545
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=rtcp-fb:103 goog-remb
+a=rtcp-fb:103 transport-cc
+a=rtcp-fb:103 ccm fir
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtpmap:107 H264/90000
+a=rtcp-fb:107 goog-remb
+a=rtcp-fb:107 transport-cc
+a=rtcp-fb:107 ccm fir
+a=rtcp-fb:107 nack
+a=rtcp-fb:107 nack pli
+a=fmtp:107 level-asymmetry-allowed=1;packetization-mode=0;profile-level-id=42001f
+a=rtpmap:109 H264/90000
+a=rtcp-fb:109 goog-remb
+a=rtcp-fb:109 transport-cc
+a=rtcp-fb:109 ccm fir
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtpmap:115 H264/90000
+a=rtcp-fb:115 goog-remb
+a=rtcp-fb:115 transport-cc
+a=rtcp-fb:115 ccm fir
+a=rtcp-fb:115 nack
+a=rtcp-fb:115 nack pli
+a=fmtp:115 level-asymmetry-allowed=1;packetization-mode=0;profile-level-id=42e01f
+a=rtpmap:117 H264/90000
+a=rtcp-fb:117 goog-remb
+a=rtcp-fb:117 transport-cc
+a=rtcp-fb:117 ccm fir
+a=rtcp-fb:117 nack
+a=rtcp-fb:117 nack pli
+a=fmtp:117 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=4d001f
+a=rtpmap:39 H264/90000
+a=rtcp-fb:39 goog-remb
+a=rtcp-fb:39 transport-cc
+a=rtcp-fb:39 ccm fir
+a=rtcp-fb:39 nack
+a=rtcp-fb:39 nack pli
+a=fmtp:39 level-asymmetry-allowed=1;packetization-mode=0;profile-level-id=4d001f
+a=rtpmap:119 H264/90000
+a=rtcp-fb:119 goog-remb
+a=rtcp-fb:119 transport-cc
+a=rtcp-fb:119 ccm fir
+a=rtcp-fb:119 nack
+a=rtcp-fb:119 nack pli
+a=fmtp:119 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=64001f
+a=ssrc:3371232195 cname:MvK51Y4cETW+uQMP
+a=ssrc:3371232195 msid:9c6595c9-d2ee-4911-9dcd-587c08ad5a72 2335b02c-3509-4ad4-86d3-0feb968fb545
+
+2026/07/03 01:02:55 INF [WebRTC] [session 119f6876] created by [::1]:59822
+2026/07/03 01:02:55 DEB [WebRTC] [session 119f6876] peer connection state: connecting
+2026/07/03 01:02:55 DEB [WebRTC] [conn [::1]:59822] [s->c] HTTP/1.1 201 Created
+Accept-Patch: application/trickle-ice-sdpfrag
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, ID, Accept-Patch, Link, Location
+Content-Type: application/sdp
+Etag: *
+Id: 119f6876-bda4-47d1-af3b-09bce2254ee4
+Link: <stun:stun.l.google.com:19302>; rel="ice-server"
+Location: /bcda6948-b7c1-4223-b7e6-8d91b6faa738/whip/eb8dd6b2-6237-452a-9e71-1c6cd028387f
+Server: mediamtx
+
+v=0
+o=- 1744361903918784545 1783036975 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 A2:E6:85:D7:A9:80:7B:6C:C2:72:80:26:AE:BB:D1:1C:AE:7E:F9:67:D3:41:14:DE:40:53:D3:55:5C:E1:EC:E0
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:pRfmrcIOPvNZtZTP
+a=ice-pwd:tvaFJHkKLmugogyxSLxIXGKphBGEFeQF
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 45566 typ srflx raddr 0.0.0.0 rport 64335 ufrag pRfmrcIOPvNZtZTP
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 45566 typ srflx raddr 0.0.0.0 rport 64335 ufrag pRfmrcIOPvNZtZTP
+a=candidate:3810866952 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:3810866952 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:pRfmrcIOPvNZtZTP
+a=ice-pwd:tvaFJHkKLmugogyxSLxIXGKphBGEFeQF
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+2026/07/03 01:02:56 DEB [WebRTC] [session 119f6876] peer connection state: connected
+2026/07/03 01:02:56 INF [WebRTC] [session 119f6876] peer connection established, local candidate: host/udp/192.168.56.1/8189, remote candidate: host/udp/192.168.56.1/53392
+2026/07/03 01:02:56 DEB [path bcda6948-b7c1-4223-b7e6-8d91b6faa738] created
+2026/07/03 01:02:56 INF [path bcda6948-b7c1-4223-b7e6-8d91b6faa738] stream is available and online, 2 tracks (Opus, H264)
+2026/07/03 01:02:56 INF [WebRTC] [session 119f6876] is publishing to path 'bcda6948-b7c1-4223-b7e6-8d91b6faa738'
+2026/07/03 01:02:56 INF [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] created automatically
+2026/07/03 01:02:56 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance created
+2026/07/03 01:02:56 ERR [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] muxer instance crashed: Low-Latency HLS requires at least 7 segments
+2026/07/03 01:03:06 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance created
+2026/07/03 01:03:06 ERR [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] muxer instance crashed: Low-Latency HLS requires at least 7 segments
+2026/07/03 01:03:16 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance created
+2026/07/03 01:03:16 ERR [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] muxer instance crashed: Low-Latency HLS requires at least 7 segments
+2026/07/03 01:03:26 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance created
+2026/07/03 01:03:26 ERR [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] muxer instance crashed: Low-Latency HLS requires at least 7 segments
+2026/07/03 01:03:36 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance created
+2026/07/03 01:03:36 ERR [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] muxer instance crashed: Low-Latency HLS requires at least 7 segments
+2026/07/03 01:03:46 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance created
+2026/07/03 01:03:46 ERR [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] muxer instance crashed: Low-Latency HLS requires at least 7 segments
+2026/07/03 01:03:47 INF reloading configuration (file changed)
+2026/07/03 01:03:47 INF [API] closing
+2026/07/03 01:03:47 INF [HLS] closing
+2026/07/03 01:03:47 INF [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] destroyed: terminated
+2026/07/03 01:03:47 INF [HLS] started with listener on :8888 (TCP/HTTP)
+2026/07/03 01:03:47 INF [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] created automatically
+2026/07/03 01:03:47 INF [API] started with listener on :9997 (TCP/HTTP)
+2026/07/03 01:03:47 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance created
+2026/07/03 01:03:47 INF [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] is converting into HLS, 2 tracks (H264, Opus)
+2026/07/03 01:03:52 INF reloading configuration (file changed)
+2026/07/03 01:03:52 INF [API] closing
+2026/07/03 01:03:52 INF [SRT] closing
+2026/07/03 01:03:52 INF [MoQ] closing
+2026/07/03 01:03:52 INF [WebRTC] closing
+2026/07/03 01:03:52 DEB [path bcda6948-b7c1-4223-b7e6-8d91b6faa738] destroyed: terminated
+2026/07/03 01:03:52 DEB [WebRTC] [session 119f6876] peer connection state: closed
+2026/07/03 01:03:52 INF [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] destroyed: terminated
+2026/07/03 01:03:52 DEB [HLS] [muxer bcda6948-b7c1-4223-b7e6-8d91b6faa738] instance destroyed: terminated
+2026/07/03 01:03:52 INF [WebRTC] [session 119f6876] closed: terminated
+2026/07/03 01:03:52 INF [HLS] closing
+2026/07/03 01:03:52 INF [RTMP] closing
+2026/07/03 01:03:52 DEB path manager is shutting down
+2026/07/03 01:03:52 INF [RTMP] started with listener on :1935 (TCP/RTMP)
+2026/07/03 01:03:52 INF [HLS] started with listener on :8888 (TCP/HTTP)
+2026/07/03 01:03:52 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE)
+2026/07/03 01:03:52 INF [SRT] started with listener on :8890 (UDP/SRT)
+2026/07/03 01:03:52 INF [MoQ] started with listeners on :8892 (TCP/HTTP2), :8892 (UDP/HTTP3)
+2026/07/03 01:03:52 INF [API] started with listener on :9997 (TCP/HTTP)

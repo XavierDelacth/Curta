@@ -1,3 +1,5 @@
+logLevel: info
+
 # MediaMTX Configuration for CurtaStream Live Streaming
 # Download: https://github.com/bluenviron/mediamtx/releases
 # Docs: https://github.com/bluenviron/mediamtx
@@ -12,19 +14,21 @@ rtmpAddress: :1935
 # HLS - output for web/mobile playback
 hls: yes
 hlsAddress: :8888
-hlsDirectory: ./uploads/live-hls
-hlsSegmentCount: 6
+hlsAlwaysRemux: true
+hlsVariant: lowLatency
+hlsDirectory: ""
+hlsSegmentCount: 7
 hlsSegmentDuration: 2s
 hlsPartDuration: 200ms
 hlsSegmentMaxSize: 50M
-hlsAllowOrigin: "*"
+hlsAllowOrigins: ["*"]
 
 # WebRTC - permite ingestão do browser (WHIP)
 webrtc: yes
 webrtcAddress: :8889
 webrtcAdditionalHosts: ["127.0.0.1"]
-webrtcICETCP: yes
-webrtcICEServers: ["stun:stun.l.google.com:19302"]
+webrtcICEServers2:
+  - url: stun:stun.l.google.com:19302
 
 
 
@@ -37,9 +41,6 @@ metrics: no
 
 # Path defaults
 paths:
-  live:
-    name: live
-    source: publisher
-    # WHIP / RTMP em sub-paths (live/{id}) sem pré-configuração
   all:
     source: publisher
+

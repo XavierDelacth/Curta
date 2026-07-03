@@ -4,9 +4,10 @@ import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import httpx
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -191,7 +192,55 @@ app.include_router(live.router,               prefix="/api/v1/live",            
 app.include_router(certificates_router.router, prefix="/api/v1/certificates",        tags=["Certificados"])
 
 
-app.mount("/live-hls", StaticFiles(directory=settings.LIVE_HLS_DIR), name="live_hls")
+MEDIAMTX_HLS_URL = "http://localhost:8888"
+
+
+@app.api_route("/live-hls/{path:path}", methods=["GET", "HEAD"])
+async def serve_live_hls(path: str, request: Request):
+    """Serve HLS segments: from disk (RTMP/FFmpeg) or proxy to MediaMTX (WHIP).
+
+    MediaMTX usa index.m3u8 como nome da playlist (em vez de master.m3u8).
+    O proxy faz a tradução master.m3u8 → index.m3u8 quando necessário.
+
+    MediaMTX redireciona /index.m3u8 → /index.m3u8?session=... (302).
+    O httpx deve seguir o redirect e passar os query params para os segments.
+    """
+    file_path = Path(settings.LIVE_HLS_DIR) / path
+    if file_path.exists() and file_path.is_file():
+        return Response(content=file_path.read_bytes(), media_type=_hls_mime(path))
+
+    mediamtx_path = path.replace("/master.m3u8", "/index.m3u8")
+
+    if request.url.query:
+        mediamtx_url = f"{MEDIAMTX_HLS_URL}/{mediamtx_path}?{request.url.query}"
+    else:
+        mediamtx_url = f"{MEDIAMTX_HLS_URL}/{mediamtx_path}"
+
+    async with httpx.AsyncClient(timeout=10, follow_redirects=True) as client:
+        try:
+            resp = await client.get(mediamtx_url)
+            if resp.status_code == 200:
+                return StreamingResponse(
+                    resp.aiter_bytes(),
+                    status_code=resp.status_code,
+                    media_type=_hls_mime(path),
+                )
+        except httpx.RequestError:
+            pass
+
+    return Response(status_code=404)
+
+
+def _hls_mime(path: str) -> str:
+    if path.endswith(".m3u8"):
+        return "application/vnd.apple.mpegurl"
+    if path.endswith(".ts"):
+        return "video/mp2t"
+    if path.endswith(".m4s"):
+        return "video/iso.segment"
+    if path.endswith(".mp4"):
+        return "video/mp4"
+    return "application/octet-stream"
 
 
 @app.get("/health", tags=["Sistema"])

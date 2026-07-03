@@ -82,7 +82,7 @@ Resposta:
 {
   "id": "uuid-da-live",
   "titulo": "Minha Primeira Live",
-  "rtmp_url": "rtmp://localhost:1935/live/uuid-da-live",
+  "rtmp_url": "rtmp://localhost:1935/uuid-da-live",
   "hls_url": "/live-hls/uuid-da-live/master.m3u8",
   "mensagem": "Transmissão iniciada. Envie o stream para o URL RTMP."
 }
@@ -92,13 +92,13 @@ Resposta:
 
 **Com OBS Studio**:
 - Settings → Stream → Service: Custom
-- Server: `rtmp://localhost:1935/live`
+- Server: `rtmp://localhost:1935`
 - Stream Key: `uuid-da-live` (o ID devolvido no passo 3)
 - Start Streaming
 
 **Com FFmpeg** (para testar com um ficheiro de vídeo):
 ```bash
-ffmpeg -re -i video.mp4 -c:v libx264 -preset veryfast -b:v 1000k -c:a aac -b:a 128k -f flv rtmp://localhost:1935/live/uuid-da-live
+ffmpeg -re -i video.mp4 -c:v libx264 -preset veryfast -b:v 1000k -c:a aac -b:a 128k -f flv rtmp://localhost:1935/uuid-da-live
 ```
 
 ### 5. Ver lives ativas

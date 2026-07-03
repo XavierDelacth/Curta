@@ -10200,3 +10200,1473 @@ socket.gaierror: [Errno 11001] getaddrinfo failed
 2026-06-26 08:08:44 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: 5f98dd6e-e033-4e8a-bff7-83d6ab2758b7
 2026-06-26 08:09:44 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 5f98dd6e-e033-4e8a-bff7-83d6ab2758b7
 2026-06-26 08:09:45 | INFO     | app.services.live_service | Ficheiros HLS da live 5f98dd6e-e033-4e8a-bff7-83d6ab2758b7 eliminados
+2026-06-30 21:15:49 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-30 21:18:53 | INFO     | app.api.v1.routes.live | Live iniciada: 2c02098d-4aee-491b-adec-4ccd3a0da848 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/2c02098d-4aee-491b-adec-4ccd3a0da848 — HLS: /live-hls/2c02098d-4aee-491b-adec-4ccd3a0da848/master.m3u8
+2026-06-30 21:19:23 | INFO     | app.api.v1.routes.live | WHIP ingest [2c02098d-4aee-491b-adec-4ccd3a0da848]: a reencaminhar SDP (6833 bytes) para http://localhost:8889/live/2c02098d-4aee-491b-adec-4ccd3a0da848/whip
+2026-06-30 21:19:25 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/2c02098d-4aee-491b-adec-4ccd3a0da848/whip "HTTP/1.1 400 Bad Request"
+2026-06-30 21:19:25 | ERROR    | app.api.v1.routes.live | WHIP ingest [2c02098d-4aee-491b-adec-4ccd3a0da848]: MediaMTX retornou 400: {"error":"path 'live/2c02098d-4aee-491b-adec-4ccd3a0da848' is not configured"}
+2026-06-30 21:22:07 | WARNING  | app.services.live_service | Auto-terminação: live 2c02098d-4aee-491b-adec-4ccd3a0da848 sem chunks desde 2026-06-30 20:18:51.931050 (>3 min)
+2026-06-30 21:22:08 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 21:22:08 | INFO     | app.services.live_service | Cleanup da live 2c02098d-4aee-491b-adec-4ccd3a0da848 agendado para daqui a 60 segundos
+2026-06-30 21:23:08 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 2c02098d-4aee-491b-adec-4ccd3a0da848
+2026-06-30 21:27:16 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (timeout=3 min)
+2026-06-30 21:45:13 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-06-30 21:46:04 | INFO     | app.api.v1.routes.live | Live iniciada: 7beb1f29-91c5-4581-92bd-de3867607ac1 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/7beb1f29-91c5-4581-92bd-de3867607ac1 — HLS: /live-hls/7beb1f29-91c5-4581-92bd-de3867607ac1/master.m3u8
+2026-06-30 21:46:29 | INFO     | app.api.v1.routes.live | WHIP ingest [7beb1f29-91c5-4581-92bd-de3867607ac1]: a reencaminhar SDP (6832 bytes) para http://localhost:8889/live/7beb1f29-91c5-4581-92bd-de3867607ac1/whip
+2026-06-30 21:46:35 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/7beb1f29-91c5-4581-92bd-de3867607ac1/whip "HTTP/1.1 400 Bad Request"
+2026-06-30 21:46:35 | ERROR    | app.api.v1.routes.live | WHIP ingest [7beb1f29-91c5-4581-92bd-de3867607ac1]: MediaMTX retornou 400: {"error":"path 'live/7beb1f29-91c5-4581-92bd-de3867607ac1' is not configured"}
+2026-06-30 21:56:01 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-06-30 21:56:33 | WARNING  | app.services.live_service | Auto-terminação: live 7beb1f29-91c5-4581-92bd-de3867607ac1 sem chunks desde 2026-06-30 20:46:02.892188 (>10 min)
+2026-06-30 21:56:34 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 21:56:34 | INFO     | app.services.live_service | Cleanup da live 7beb1f29-91c5-4581-92bd-de3867607ac1 agendado para daqui a 60 segundos
+2026-06-30 21:56:59 | INFO     | app.api.v1.routes.live | Live iniciada: 9b3e6b17-8fab-43b2-b899-c503176d0060 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/9b3e6b17-8fab-43b2-b899-c503176d0060 — HLS: /live-hls/9b3e6b17-8fab-43b2-b899-c503176d0060/master.m3u8
+2026-06-30 21:57:13 | INFO     | app.api.v1.routes.live | WHIP ingest [9b3e6b17-8fab-43b2-b899-c503176d0060]: a reencaminhar SDP (6830 bytes) para http://localhost:8889/live/9b3e6b17-8fab-43b2-b899-c503176d0060/whip
+2026-06-30 21:57:14 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/9b3e6b17-8fab-43b2-b899-c503176d0060/whip "HTTP/1.1 201 Created"
+2026-06-30 21:57:15 | INFO     | app.api.v1.routes.live | WHIP ingest [9b3e6b17-8fab-43b2-b899-c503176d0060]: conectado com sucesso
+2026-06-30 21:57:34 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 7beb1f29-91c5-4581-92bd-de3867607ac1
+2026-06-30 21:58:24 | INFO     | app.api.v1.routes.live | WHIP delete [9b3e6b17-8fab-43b2-b899-c503176d0060]: a terminar sessão
+2026-06-30 21:58:27 | INFO     | httpx | HTTP Request: DELETE http://localhost:8889/live/9b3e6b17-8fab-43b2-b899-c503176d0060/whip "HTTP/1.1 404 Not Found"
+2026-06-30 21:58:29 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live 9b3e6b17-8fab-43b2-b899-c503176d0060
+2026-06-30 21:58:30 | INFO     | app.services.live_service | Cleanup da live 9b3e6b17-8fab-43b2-b899-c503176d0060 agendado para daqui a 60 segundos
+2026-06-30 21:58:30 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: 9b3e6b17-8fab-43b2-b899-c503176d0060
+2026-06-30 21:59:30 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 9b3e6b17-8fab-43b2-b899-c503176d0060
+2026-06-30 21:59:38 | INFO     | app.api.v1.routes.live | Live iniciada: 96d35b3b-d460-46f9-a8b8-ba8ba4944de7 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/96d35b3b-d460-46f9-a8b8-ba8ba4944de7 — HLS: /live-hls/96d35b3b-d460-46f9-a8b8-ba8ba4944de7/master.m3u8
+2026-06-30 21:59:50 | INFO     | app.api.v1.routes.live | WHIP ingest [96d35b3b-d460-46f9-a8b8-ba8ba4944de7]: a reencaminhar SDP (6834 bytes) para http://localhost:8889/live/96d35b3b-d460-46f9-a8b8-ba8ba4944de7/whip
+2026-06-30 21:59:51 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/96d35b3b-d460-46f9-a8b8-ba8ba4944de7/whip "HTTP/1.1 201 Created"
+2026-06-30 21:59:51 | INFO     | app.api.v1.routes.live | WHIP ingest [96d35b3b-d460-46f9-a8b8-ba8ba4944de7]: conectado com sucesso
+2026-06-30 22:03:24 | WARNING  | app.services.live_service | Auto-terminação: live 96d35b3b-d460-46f9-a8b8-ba8ba4944de7 sem chunks desde 2026-06-30 20:59:51.146289 (>3 min)
+2026-06-30 22:03:25 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 22:03:25 | INFO     | app.services.live_service | Cleanup da live 96d35b3b-d460-46f9-a8b8-ba8ba4944de7 agendado para daqui a 60 segundos
+2026-06-30 22:04:25 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 96d35b3b-d460-46f9-a8b8-ba8ba4944de7
+2026-06-30 22:17:04 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-06-30 22:17:35 | INFO     | app.api.v1.routes.live | Live iniciada: 92101e44-1b5e-439c-9543-cf21ce9163d1 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/92101e44-1b5e-439c-9543-cf21ce9163d1 — HLS: /live-hls/92101e44-1b5e-439c-9543-cf21ce9163d1/master.m3u8
+2026-06-30 22:20:05 | INFO     | app.api.v1.routes.live | Live iniciada: e6ab3293-1f50-402b-9e41-d70149e1cfe0 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/e6ab3293-1f50-402b-9e41-d70149e1cfe0 — HLS: /live-hls/e6ab3293-1f50-402b-9e41-d70149e1cfe0/master.m3u8
+2026-06-30 22:20:16 | INFO     | app.api.v1.routes.live | WHIP ingest [e6ab3293-1f50-402b-9e41-d70149e1cfe0]: a reencaminhar SDP (6827 bytes) para http://localhost:8889/live/e6ab3293-1f50-402b-9e41-d70149e1cfe0/whip
+2026-06-30 22:20:17 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/e6ab3293-1f50-402b-9e41-d70149e1cfe0/whip "HTTP/1.1 201 Created"
+2026-06-30 22:20:18 | INFO     | app.api.v1.routes.live | WHIP ingest [e6ab3293-1f50-402b-9e41-d70149e1cfe0]: conectado com sucesso
+2026-06-30 22:23:25 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-06-30 22:23:25 | WARNING  | app.services.live_service | Auto-terminação: live e6ab3293-1f50-402b-9e41-d70149e1cfe0 sem chunks desde 2026-06-30 21:20:17.715269 (>3 min)
+2026-06-30 22:23:25 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 22:23:25 | INFO     | app.services.live_service | Cleanup da live e6ab3293-1f50-402b-9e41-d70149e1cfe0 agendado para daqui a 60 segundos
+2026-06-30 22:24:25 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live e6ab3293-1f50-402b-9e41-d70149e1cfe0
+2026-06-30 22:27:38 | WARNING  | app.services.live_service | Auto-terminação: live 92101e44-1b5e-439c-9543-cf21ce9163d1 sem chunks desde 2026-06-30 21:17:34.623439 (>10 min)
+2026-06-30 22:27:39 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 22:27:39 | INFO     | app.services.live_service | Cleanup da live 92101e44-1b5e-439c-9543-cf21ce9163d1 agendado para daqui a 60 segundos
+2026-06-30 22:28:39 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 92101e44-1b5e-439c-9543-cf21ce9163d1
+2026-06-30 22:28:57 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-06-30 22:29:38 | INFO     | app.api.v1.routes.live | Live iniciada: c9d6fa18-d231-412c-9817-6e091425d885 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/c9d6fa18-d231-412c-9817-6e091425d885 — HLS: /live-hls/c9d6fa18-d231-412c-9817-6e091425d885/master.m3u8
+2026-06-30 22:29:49 | INFO     | app.api.v1.routes.live | WHIP ingest [c9d6fa18-d231-412c-9817-6e091425d885]: SDP (6834 bytes, audio=True, video=True) — primeiras 300B: v=0 | o=- 3355880630195153270 2 IN IP4 127.0.0.1 | s=- | t=0 0 | a=group:BUNDLE 0 1 | a=extmap-allow-mixed | a=msid-semantic: WMS 2dc8f254-9391-4951-878c-8a7f06cc68db | m=audio 38406 UDP/TLS/RTP/SAVPF 111 63 9 0 8 13 110 126 | c=IN IP4 102.218.85.253 | a=rtcp:9 IN IP4 0.0.0.0 | a=candidate:28566638 1 udp 2122
+2026-06-30 22:29:49 | INFO     | app.api.v1.routes.live | WHIP ingest [c9d6fa18-d231-412c-9817-6e091425d885]: a reencaminhar SDP (6834 bytes) para http://localhost:8889/live/c9d6fa18-d231-412c-9817-6e091425d885/whip
+2026-06-30 22:29:50 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/c9d6fa18-d231-412c-9817-6e091425d885/whip "HTTP/1.1 201 Created"
+2026-06-30 22:29:50 | INFO     | app.api.v1.routes.live | WHIP ingest [c9d6fa18-d231-412c-9817-6e091425d885]: conectado com sucesso
+2026-06-30 22:32:34 | INFO     | app.api.v1.routes.live | WHIP delete [c9d6fa18-d231-412c-9817-6e091425d885]: a terminar sessão
+2026-06-30 22:32:35 | INFO     | httpx | HTTP Request: DELETE http://localhost:8889/live/c9d6fa18-d231-412c-9817-6e091425d885/whip "HTTP/1.1 404 Not Found"
+2026-06-30 22:32:36 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live c9d6fa18-d231-412c-9817-6e091425d885
+2026-06-30 22:32:37 | INFO     | app.services.live_service | Cleanup da live c9d6fa18-d231-412c-9817-6e091425d885 agendado para daqui a 60 segundos
+2026-06-30 22:32:37 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: c9d6fa18-d231-412c-9817-6e091425d885
+2026-06-30 22:33:37 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live c9d6fa18-d231-412c-9817-6e091425d885
+2026-06-30 22:33:56 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-06-30 22:38:17 | INFO     | app.api.v1.routes.live | Live iniciada: 8842bbc5-c898-4b71-b3a6-d4bf35366792 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/8842bbc5-c898-4b71-b3a6-d4bf35366792 — HLS: /live-hls/8842bbc5-c898-4b71-b3a6-d4bf35366792/master.m3u8
+2026-06-30 22:38:29 | INFO     | app.api.v1.routes.live | WHIP ingest [8842bbc5-c898-4b71-b3a6-d4bf35366792]: SDP (6830 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 40084 UDP/TLS/RTP/SAVPF 96 97 103 104 107 108 109 114 115 116 117 118 39 40 45 46 98 99 100 101 119 120 123 124 125', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:96 VP8/90000', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:98 VP9/90000', 'a=rtpmap:100 VP9/90000', 'a=rtpmap:119 H264/90000']
+2026-06-30 22:38:29 | INFO     | app.api.v1.routes.live | WHIP ingest [8842bbc5-c898-4b71-b3a6-d4bf35366792]: a reencaminhar SDP (6830 bytes) para http://localhost:8889/live/8842bbc5-c898-4b71-b3a6-d4bf35366792/whip
+2026-06-30 22:38:29 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/8842bbc5-c898-4b71-b3a6-d4bf35366792/whip "HTTP/1.1 201 Created"
+2026-06-30 22:38:31 | INFO     | app.api.v1.routes.live | WHIP ingest [8842bbc5-c898-4b71-b3a6-d4bf35366792]: conectado com sucesso
+2026-06-30 22:38:37 | INFO     | app.api.v1.routes.live | WHIP ingest [8842bbc5-c898-4b71-b3a6-d4bf35366792]: SDP (6831 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 45856 UDP/TLS/RTP/SAVPF 96 97 103 104 107 108 109 114 115 116 117 118 39 40 45 46 98 99 100 101 119 120 123 124 125', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:96 VP8/90000', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:98 VP9/90000', 'a=rtpmap:100 VP9/90000', 'a=rtpmap:119 H264/90000']
+2026-06-30 22:38:37 | INFO     | app.api.v1.routes.live | WHIP ingest [8842bbc5-c898-4b71-b3a6-d4bf35366792]: a reencaminhar SDP (6831 bytes) para http://localhost:8889/live/8842bbc5-c898-4b71-b3a6-d4bf35366792/whip
+2026-06-30 22:38:39 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/8842bbc5-c898-4b71-b3a6-d4bf35366792/whip "HTTP/1.1 201 Created"
+2026-06-30 22:38:39 | INFO     | app.api.v1.routes.live | WHIP ingest [8842bbc5-c898-4b71-b3a6-d4bf35366792]: conectado com sucesso
+2026-06-30 22:41:48 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-06-30 22:41:48 | WARNING  | app.services.live_service | Auto-terminação: live 8842bbc5-c898-4b71-b3a6-d4bf35366792 sem chunks desde 2026-06-30 21:38:39.087034 (>3 min)
+2026-06-30 22:41:49 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 22:41:49 | INFO     | app.services.live_service | Cleanup da live 8842bbc5-c898-4b71-b3a6-d4bf35366792 agendado para daqui a 60 segundos
+2026-06-30 22:42:49 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 8842bbc5-c898-4b71-b3a6-d4bf35366792
+2026-06-30 22:43:12 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-06-30 22:44:18 | INFO     | app.api.v1.routes.live | Live iniciada: aabbbda6-e8ac-4308-9ee2-05e5f683c5f8 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/aabbbda6-e8ac-4308-9ee2-05e5f683c5f8 — HLS: /live-hls/aabbbda6-e8ac-4308-9ee2-05e5f683c5f8/master.m3u8
+2026-06-30 22:44:32 | INFO     | app.api.v1.routes.live | WHIP ingest [aabbbda6-e8ac-4308-9ee2-05e5f683c5f8]: SDP (6828 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 24556 UDP/TLS/RTP/SAVPF 96 97 103 104 107 108 109 114 115 116 117 118 39 40 45 46 98 99 100 101 119 120 123 124 125', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:96 VP8/90000', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:98 VP9/90000', 'a=rtpmap:100 VP9/90000', 'a=rtpmap:119 H264/90000']
+2026-06-30 22:44:32 | INFO     | app.api.v1.routes.live | WHIP ingest [aabbbda6-e8ac-4308-9ee2-05e5f683c5f8]: a reencaminhar SDP (6828 bytes) para http://localhost:8889/live/aabbbda6-e8ac-4308-9ee2-05e5f683c5f8/whip
+2026-06-30 22:44:32 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/aabbbda6-e8ac-4308-9ee2-05e5f683c5f8/whip "HTTP/1.1 201 Created"
+2026-06-30 22:44:32 | INFO     | app.api.v1.routes.live | WHIP ingest [aabbbda6-e8ac-4308-9ee2-05e5f683c5f8]: MediaMTX answer (2284 bytes, status=201): audio=True, video=True, linhas video: ['m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8', 'm=video 9 UDP/TLS/RTP/SAVPF 96 103 109 45 98 100']
+2026-06-30 22:44:33 | INFO     | app.api.v1.routes.live | WHIP ingest [aabbbda6-e8ac-4308-9ee2-05e5f683c5f8]: conectado com sucesso
+2026-06-30 22:47:57 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-06-30 22:47:57 | WARNING  | app.services.live_service | Auto-terminação: live aabbbda6-e8ac-4308-9ee2-05e5f683c5f8 sem chunks desde 2026-06-30 21:44:32.953896 (>3 min)
+2026-06-30 22:47:58 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 22:47:58 | INFO     | app.services.live_service | Cleanup da live aabbbda6-e8ac-4308-9ee2-05e5f683c5f8 agendado para daqui a 60 segundos
+2026-06-30 22:48:58 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live aabbbda6-e8ac-4308-9ee2-05e5f683c5f8
+2026-06-30 22:49:26 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-06-30 22:50:14 | INFO     | app.api.v1.routes.live | Live iniciada: 97beac19-a13f-4b26-9c04-9ab94805b344 por 2b9a8969-c1e0-4575-b436-96576ed7dcfc (fonte: whip) — RTMP: rtmp://localhost:1935/live/97beac19-a13f-4b26-9c04-9ab94805b344 — HLS: /live-hls/97beac19-a13f-4b26-9c04-9ab94805b344/master.m3u8
+2026-06-30 22:50:24 | INFO     | app.api.v1.routes.live | WHIP ingest [97beac19-a13f-4b26-9c04-9ab94805b344]: SDP (6828 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 39912 UDP/TLS/RTP/SAVPF 96 97 103 104 107 108 109 114 115 116 117 118 39 40 45 46 98 99 100 101 119 120 123 124 125', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:96 VP8/90000', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:98 VP9/90000', 'a=rtpmap:100 VP9/90000', 'a=rtpmap:119 H264/90000']
+2026-06-30 22:50:24 | INFO     | app.api.v1.routes.live | WHIP ingest [97beac19-a13f-4b26-9c04-9ab94805b344]: a reencaminhar SDP (6828 bytes) para http://localhost:8889/live/97beac19-a13f-4b26-9c04-9ab94805b344/whip
+2026-06-30 22:50:25 | INFO     | httpx | HTTP Request: POST http://localhost:8889/live/97beac19-a13f-4b26-9c04-9ab94805b344/whip "HTTP/1.1 201 Created"
+2026-06-30 22:50:25 | INFO     | app.api.v1.routes.live | WHIP ingest [97beac19-a13f-4b26-9c04-9ab94805b344]: MediaMTX answer (2284 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 1143710117791788166 1782856225 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS*
+a=fingerprint:sha-256 59:8D:B3:6B:05:1E:DB:E8:5B:7D:CC:3F:D6:BC:19:1C:81:CE:84:4C:B7:15:86:2D:71:47:94:E3:80:A7:7D:F5
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:IzBgAdNnMknCCzRJ
+a=ice-pwd:HFVZqLpXgdFkHjRLYbPcQNhskeTAOVCj
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc 
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:4058503210 1 udp 2130706431 192.168.150.157 8189 typ host
+a=candidate:4058503210 2 udp 2130706431 192.168.150.157 8189 typ host
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 96 103 109 45 98 100
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:IzBgAdNnMknCCzRJ
+a=ice-pwd:HFVZqLpXgdFkHjRLYbPcQNhskeTAOVCj
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:96 VP8/90000
+a=rtcp-fb:96 nack 
+a=rtcp-fb:96 nack pli
+a=rtcp-fb:96 transport-cc 
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack 
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc 
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack 
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc 
+a=rtpmap:45 AV1/90000
+a=fmtp:45 level-idx=5;profile=0;tier=0
+a=rtcp-fb:45 nack 
+a=rtcp-fb:45 nack pli
+a=rtcp-fb:45 transport-cc 
+a=rtpmap:98 VP9/90000
+a=fmtp:98 profile-id=0
+a=rtcp-fb:98 nack 
+a=rtcp-fb:98 nack pli
+a=rtcp-fb:98 transport-cc 
+a=rtpmap:100 VP9/90000
+a=fmtp:100 profile-id=2
+a=rtcp-fb:100 nack 
+a=rtcp-fb:100 nack pli
+a=rtcp-fb:100 transport-cc 
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-06-30 22:50:26 | INFO     | app.api.v1.routes.live | WHIP ingest [97beac19-a13f-4b26-9c04-9ab94805b344]: conectado com sucesso
+2026-06-30 22:53:39 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-06-30 22:53:39 | WARNING  | app.services.live_service | Auto-terminação: live 97beac19-a13f-4b26-9c04-9ab94805b344 sem chunks desde 2026-06-30 21:50:25.649676 (>3 min)
+2026-06-30 22:53:40 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-06-30 22:53:40 | INFO     | app.services.live_service | Cleanup da live 97beac19-a13f-4b26-9c04-9ab94805b344 agendado para daqui a 60 segundos
+2026-06-30 22:54:40 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 97beac19-a13f-4b26-9c04-9ab94805b344
+2026-07-02 02:53:00 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 02:56:56 | INFO     | app.api.v1.routes.live | Live iniciada: bb58810f-8bfa-4320-ab32-ebaeb7400969 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: browser) — RTMP: rtmp://localhost:1935/live/bb58810f-8bfa-4320-ab32-ebaeb7400969 — HLS: /live-hls/bb58810f-8bfa-4320-ab32-ebaeb7400969/master.m3u8
+2026-07-02 02:57:14 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1259 bytes (has_init=False)
+2026-07-02 02:57:14 | INFO     | app.services.live_service | Browser init [bb58810f-8bfa-4320-ab32-ebaeb7400969]: buffered 1259 bytes, waiting for moof...
+2026-07-02 02:57:19 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 2333640 bytes (has_init=False)
+2026-07-02 02:57:19 | INFO     | app.services.live_service | Browser init [bb58810f-8bfa-4320-ab32-ebaeb7400969]: extracted init (1259 bytes) + segment (2333640 bytes)
+2026-07-02 02:57:19 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_0.m4s (2333640 bytes)
+2026-07-02 02:57:19 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 1 segments, has_init=True
+2026-07-02 02:57:26 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1180076 bytes (has_init=True)
+2026-07-02 02:57:26 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_1.m4s (1180076 bytes)
+2026-07-02 02:57:26 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 2 segments, has_init=True
+2026-07-02 02:57:33 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1186824 bytes (has_init=True)
+2026-07-02 02:57:33 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_2.m4s (1186824 bytes)
+2026-07-02 02:57:33 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 3 segments, has_init=True
+2026-07-02 02:57:39 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1172157 bytes (has_init=True)
+2026-07-02 02:57:39 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_3.m4s (1172157 bytes)
+2026-07-02 02:57:39 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 4 segments, has_init=True
+2026-07-02 02:57:46 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1197706 bytes (has_init=True)
+2026-07-02 02:57:46 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_4.m4s (1197706 bytes)
+2026-07-02 02:57:46 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 5 segments, has_init=True
+2026-07-02 02:57:52 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1077078 bytes (has_init=True)
+2026-07-02 02:57:53 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_5.m4s (1077078 bytes)
+2026-07-02 02:57:53 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 6 segments, has_init=True
+2026-07-02 02:57:59 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1292504 bytes (has_init=True)
+2026-07-02 02:57:59 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_6.m4s (1292504 bytes)
+2026-07-02 02:57:59 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 7 segments, has_init=True
+2026-07-02 02:58:07 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1182154 bytes (has_init=True)
+2026-07-02 02:58:07 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_7.m4s (1182154 bytes)
+2026-07-02 02:58:07 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 8 segments, has_init=True
+2026-07-02 02:58:13 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1182966 bytes (has_init=True)
+2026-07-02 02:58:13 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_8.m4s (1182966 bytes)
+2026-07-02 02:58:13 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 9 segments, has_init=True
+2026-07-02 02:58:20 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1182974 bytes (has_init=True)
+2026-07-02 02:58:20 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_9.m4s (1182974 bytes)
+2026-07-02 02:58:20 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 10 segments, has_init=True
+2026-07-02 02:58:26 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1192103 bytes (has_init=True)
+2026-07-02 02:58:26 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_10.m4s (1192103 bytes)
+2026-07-02 02:58:26 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 11 segments, has_init=True
+2026-07-02 02:58:33 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1184173 bytes (has_init=True)
+2026-07-02 02:58:33 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_11.m4s (1184173 bytes)
+2026-07-02 02:58:33 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 12 segments, has_init=True
+2026-07-02 02:58:40 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1182462 bytes (has_init=True)
+2026-07-02 02:58:40 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_12.m4s (1182462 bytes)
+2026-07-02 02:58:40 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 13 segments, has_init=True
+2026-07-02 02:58:47 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 1188376 bytes (has_init=True)
+2026-07-02 02:58:47 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: saved seg_13.m4s (1188376 bytes)
+2026-07-02 02:58:47 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: updated — 14 segments, has_init=True
+2026-07-02 02:58:52 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: ENDLIST appended
+2026-07-02 02:58:52 | INFO     | app.services.live_service | Browser segment [bb58810f-8bfa-4320-ab32-ebaeb7400969]: received 999816 bytes (has_init=False)
+2026-07-02 02:58:52 | INFO     | app.services.live_service | Browser init [bb58810f-8bfa-4320-ab32-ebaeb7400969]: buffered 999816 bytes, waiting for moof...
+2026-07-02 02:58:53 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live bb58810f-8bfa-4320-ab32-ebaeb7400969
+2026-07-02 02:58:53 | INFO     | app.services.live_service | Browser playlist [bb58810f-8bfa-4320-ab32-ebaeb7400969]: ENDLIST appended
+2026-07-02 02:58:54 | INFO     | app.services.live_service | Cleanup da live bb58810f-8bfa-4320-ab32-ebaeb7400969 agendado para daqui a 60 segundos
+2026-07-02 02:58:54 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: bb58810f-8bfa-4320-ab32-ebaeb7400969
+2026-07-02 22:38:51 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:04:39 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:05:57 | INFO     | app.api.v1.routes.live | Live iniciada: c758a08a-5d16-47d6-8bac-b6b0f20b0d9f por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: browser) — RTMP: rtmp://localhost:1935/live/c758a08a-5d16-47d6-8bac-b6b0f20b0d9f — HLS: /live-hls/c758a08a-5d16-47d6-8bac-b6b0f20b0d9f/master.m3u8
+2026-07-02 23:06:15 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1259 bytes (has_init=False)
+2026-07-02 23:06:15 | INFO     | app.services.live_service | Browser init [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: buffered 1259 bytes, waiting for moof...
+2026-07-02 23:06:20 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 2327640 bytes (has_init=False)
+2026-07-02 23:06:20 | INFO     | app.services.live_service | Browser init [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: extracted init (1259 bytes) + segment (2327640 bytes)
+2026-07-02 23:06:20 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_0.m4s (2327640 bytes)
+2026-07-02 23:06:20 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 1 segments, has_init=True
+2026-07-02 23:06:27 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1155845 bytes (has_init=True)
+2026-07-02 23:06:27 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_1.m4s (1155845 bytes)
+2026-07-02 23:06:27 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 2 segments, has_init=True
+2026-07-02 23:06:34 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1192928 bytes (has_init=True)
+2026-07-02 23:06:34 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_2.m4s (1192928 bytes)
+2026-07-02 23:06:34 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 3 segments, has_init=True
+2026-07-02 23:06:40 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1158883 bytes (has_init=True)
+2026-07-02 23:06:40 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_3.m4s (1158883 bytes)
+2026-07-02 23:06:40 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 4 segments, has_init=True
+2026-07-02 23:06:47 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1061872 bytes (has_init=True)
+2026-07-02 23:06:47 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_4.m4s (1061872 bytes)
+2026-07-02 23:06:47 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 5 segments, has_init=True
+2026-07-02 23:06:54 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1139568 bytes (has_init=True)
+2026-07-02 23:06:54 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_5.m4s (1139568 bytes)
+2026-07-02 23:06:54 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 6 segments, has_init=True
+2026-07-02 23:07:00 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1123117 bytes (has_init=True)
+2026-07-02 23:07:00 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_6.m4s (1123117 bytes)
+2026-07-02 23:07:00 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 7 segments, has_init=True
+2026-07-02 23:07:07 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1125688 bytes (has_init=True)
+2026-07-02 23:07:07 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_7.m4s (1125688 bytes)
+2026-07-02 23:07:07 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 8 segments, has_init=True
+2026-07-02 23:07:14 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1096299 bytes (has_init=True)
+2026-07-02 23:07:14 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_8.m4s (1096299 bytes)
+2026-07-02 23:07:14 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 9 segments, has_init=True
+2026-07-02 23:07:21 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1155428 bytes (has_init=True)
+2026-07-02 23:07:21 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_9.m4s (1155428 bytes)
+2026-07-02 23:07:21 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 10 segments, has_init=True
+2026-07-02 23:07:28 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 1215334 bytes (has_init=True)
+2026-07-02 23:07:28 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: saved seg_10.m4s (1215334 bytes)
+2026-07-02 23:07:28 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: updated — 11 segments, has_init=True
+2026-07-02 23:07:32 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: ENDLIST appended
+2026-07-02 23:07:32 | INFO     | app.services.live_service | Browser segment [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: received 722338 bytes (has_init=False)
+2026-07-02 23:07:32 | INFO     | app.services.live_service | Browser init [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: buffered 722338 bytes, waiting for moof...
+2026-07-02 23:07:33 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live c758a08a-5d16-47d6-8bac-b6b0f20b0d9f
+2026-07-02 23:07:33 | INFO     | app.services.live_service | Browser playlist [c758a08a-5d16-47d6-8bac-b6b0f20b0d9f]: ENDLIST appended
+2026-07-02 23:07:33 | INFO     | app.services.live_service | Cleanup da live c758a08a-5d16-47d6-8bac-b6b0f20b0d9f agendado para daqui a 60 segundos
+2026-07-02 23:07:33 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: c758a08a-5d16-47d6-8bac-b6b0f20b0d9f
+2026-07-02 23:08:33 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live c758a08a-5d16-47d6-8bac-b6b0f20b0d9f
+2026-07-02 23:08:33 | INFO     | app.services.live_service | Ficheiros HLS da live c758a08a-5d16-47d6-8bac-b6b0f20b0d9f eliminados
+2026-07-02 23:23:28 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:23:38 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:30:06 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:30:16 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:44:27 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:46:46 | INFO     | app.api.v1.routes.live | Live iniciada: e3236854-6f3b-4380-85e1-b6f9cba71ad3 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/e3236854-6f3b-4380-85e1-b6f9cba71ad3 — HLS: /live-hls/e3236854-6f3b-4380-85e1-b6f9cba71ad3/master.m3u8
+2026-07-02 23:46:57 | INFO     | app.api.v1.routes.live | WHIP ingest [e3236854-6f3b-4380-85e1-b6f9cba71ad3]: SDP (7057 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 15238 UDP/TLS/RTP/SAVPF 96 97 103 104 107 108 109 114 115 116 117 118 39 40 45 46 98 99 100 101 119 120 49 50 123 124 125', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:96 VP8/90000', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:98 VP9/90000', 'a=rtpmap:100 VP9/90000', 'a=rtpmap:119 H264/90000']
+2026-07-02 23:46:57 | INFO     | app.api.v1.routes.live | WHIP ingest [e3236854-6f3b-4380-85e1-b6f9cba71ad3]: a reencaminhar SDP (7057 bytes) para http://localhost:8889/e3236854-6f3b-4380-85e1-b6f9cba71ad3/whip
+2026-07-02 23:46:57 | INFO     | httpx | HTTP Request: POST http://localhost:8889/e3236854-6f3b-4380-85e1-b6f9cba71ad3/whip "HTTP/1.1 201 Created"
+2026-07-02 23:46:57 | INFO     | app.api.v1.routes.live | WHIP ingest [e3236854-6f3b-4380-85e1-b6f9cba71ad3]: MediaMTX answer (2416 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 3100785850401372292 1783032417 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS*
+a=fingerprint:sha-256 25:AB:B4:65:A6:D9:5E:9B:63:3B:E7:F7:01:E9:9B:8C:15:FD:C7:99:0C:24:8B:B6:7E:6E:D1:87:C3:3E:40:2E
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:pPYETMgqZmTxkNrD
+a=ice-pwd:UGMCvLliErJKOruzBPQjTYmsnzzOEVzP
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc 
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 96 103 109 45 98 100
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:pPYETMgqZmTxkNrD
+a=ice-pwd:UGMCvLliErJKOruzBPQjTYmsnzzOEVzP
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:96 VP8/90000
+a=rtcp-fb:96 nack 
+a=rtcp-fb:96 nack pli
+a=rtcp-fb:96 transport-cc 
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack 
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc 
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack 
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc 
+a=rtpmap:45 AV1/90000
+a=fmtp:45 level-idx=5;profile=0;tier=0
+a=rtcp-fb:45 nack 
+a=rtcp-fb:45 nack pli
+a=rtcp-fb:45 transport-cc 
+a=rtpmap:98 VP9/90000
+a=fmtp:98 profile-id=0
+a=rtcp-fb:98 nack 
+a=rtcp-fb:98 nack pli
+a=rtcp-fb:98 transport-cc 
+a=rtpmap:100 VP9/90000
+a=fmtp:100 profile-id=2
+a=rtcp-fb:100 nack 
+a=rtcp-fb:100 nack pli
+a=rtcp-fb:100 transport-cc 
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-02 23:46:57 | INFO     | app.api.v1.routes.live | WHIP ingest [e3236854-6f3b-4380-85e1-b6f9cba71ad3]: conectado com sucesso
+2026-07-02 23:47:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/master.m3u8 "HTTP/1.1 404 Not Found"
+2026-07-02 23:48:53 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/master.m3u8 "HTTP/1.1 404 Not Found"
+2026-07-02 23:50:13 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-02 23:50:13 | WARNING  | app.services.live_service | Auto-terminação: live e3236854-6f3b-4380-85e1-b6f9cba71ad3 sem chunks desde 2026-07-02 22:46:57.426597 (>3 min)
+2026-07-02 23:50:14 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-02 23:50:14 | INFO     | app.services.live_service | Cleanup da live e3236854-6f3b-4380-85e1-b6f9cba71ad3 agendado para daqui a 60 segundos
+2026-07-02 23:50:49 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-02 23:51:02 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/index.m3u8 "HTTP/1.1 200 OK"
+2026-07-02 23:51:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/audio1_stream.m3u8 "HTTP/1.1 200 OK"
+2026-07-02 23:51:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/audio1_stream0.m4s "HTTP/1.1 301 Moved Permanently"
+2026-07-02 23:51:23 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/fe43731178bf_audio1_seg7.mp4 "HTTP/1.1 404 Not Found"
+2026-07-02 23:51:23 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/fe43731178bf_audio1_init.mp4 "HTTP/1.1 200 OK"
+2026-07-02 23:51:42 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/audio1_stream.m3u8 "HTTP/1.1 200 OK"
+2026-07-02 23:51:51 | INFO     | httpx | HTTP Request: GET http://localhost:8888/e3236854-6f3b-4380-85e1-b6f9cba71ad3/fe43731178bf_audio1_part200.mp4 "HTTP/1.1 200 OK"
+2026-07-03 00:18:57 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 00:20:21 | INFO     | app.api.v1.routes.live | Live iniciada: 3917b3ed-b994-4715-a8c3-eb5b0f85183c por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/3917b3ed-b994-4715-a8c3-eb5b0f85183c — HLS: /live-hls/3917b3ed-b994-4715-a8c3-eb5b0f85183c/master.m3u8
+2026-07-03 00:20:32 | INFO     | app.api.v1.routes.live | WHIP ingest [3917b3ed-b994-4715-a8c3-eb5b0f85183c]: SDP (5355 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 35330 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 00:20:32 | INFO     | app.api.v1.routes.live | WHIP ingest [3917b3ed-b994-4715-a8c3-eb5b0f85183c]: a reencaminhar SDP (5355 bytes) para http://localhost:8889/3917b3ed-b994-4715-a8c3-eb5b0f85183c/whip
+2026-07-03 00:20:32 | INFO     | httpx | HTTP Request: POST http://localhost:8889/3917b3ed-b994-4715-a8c3-eb5b0f85183c/whip "HTTP/1.1 201 Created"
+2026-07-03 00:20:32 | INFO     | app.api.v1.routes.live | WHIP ingest [3917b3ed-b994-4715-a8c3-eb5b0f85183c]: MediaMTX answer (2436 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 2926059697339795592 1783034432 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 95:14:1D:95:5D:28:A5:10:53:D5:54:85:97:49:EE:C9:05:A8:CF:2A:30:5F:60:FE:D9:86:08:DE:AC:FA:95:08
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:EJvZAhepoNepcfUa
+a=ice-pwd:TgLTDYFfhtQbnInuVsAMOqdsoCXfbsCl
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag EJvZAhepoNepcfUa
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag EJvZAhepoNepcfUa
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag EJvZAhepoNepcfUa
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag EJvZAhepoNepcfUa
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag EJvZAhepoNepcfUa
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag EJvZAhepoNepcfUa
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 50750 typ srflx raddr 0.0.0.0 rport 63353 ufrag EJvZAhepoNepcfUa
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 50750 typ srflx raddr 0.0.0.0 rport 63353 ufrag EJvZAhepoNepcfUa
+a=candidate:557978413 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:557978413 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:EJvZAhepoNepcfUa
+a=ice-pwd:TgLTDYFfhtQbnInuVsAMOqdsoCXfbsCl
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 00:20:32 | INFO     | app.api.v1.routes.live | WHIP ingest [3917b3ed-b994-4715-a8c3-eb5b0f85183c]: conectado com sucesso
+2026-07-03 00:21:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/3917b3ed-b994-4715-a8c3-eb5b0f85183c/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:23:39 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-03 00:23:39 | WARNING  | app.services.live_service | Auto-terminação: live 3917b3ed-b994-4715-a8c3-eb5b0f85183c sem chunks desde 2026-07-02 23:20:32.588217 (>3 min)
+2026-07-03 00:23:40 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-03 00:23:40 | INFO     | app.services.live_service | Cleanup da live 3917b3ed-b994-4715-a8c3-eb5b0f85183c agendado para daqui a 60 segundos
+2026-07-03 00:24:40 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 3917b3ed-b994-4715-a8c3-eb5b0f85183c
+2026-07-03 00:27:55 | INFO     | app.api.v1.routes.live | Live iniciada: 9375b142-6223-4084-813a-bd70c224282c por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/9375b142-6223-4084-813a-bd70c224282c — HLS: /live-hls/9375b142-6223-4084-813a-bd70c224282c/master.m3u8
+2026-07-03 00:28:06 | INFO     | app.api.v1.routes.live | WHIP ingest [9375b142-6223-4084-813a-bd70c224282c]: SDP (5351 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 6070 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 00:28:06 | INFO     | app.api.v1.routes.live | WHIP ingest [9375b142-6223-4084-813a-bd70c224282c]: a reencaminhar SDP (5351 bytes) para http://localhost:8889/9375b142-6223-4084-813a-bd70c224282c/whip
+2026-07-03 00:28:06 | INFO     | httpx | HTTP Request: POST http://localhost:8889/9375b142-6223-4084-813a-bd70c224282c/whip "HTTP/1.1 201 Created"
+2026-07-03 00:28:06 | INFO     | app.api.v1.routes.live | WHIP ingest [9375b142-6223-4084-813a-bd70c224282c]: MediaMTX answer (2438 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 8315490176989528114 1783034886 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 C6:E7:B9:58:F0:52:45:EB:43:E6:5E:E4:46:F3:8A:A3:50:AB:7A:D6:82:91:45:3B:74:31:22:F5:33:ED:97:89
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:btzWQMnlVyQDuiFN
+a=ice-pwd:eNizuxuknPmJgQzcmytDGZRfAeJdCgJw
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag btzWQMnlVyQDuiFN
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag btzWQMnlVyQDuiFN
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag btzWQMnlVyQDuiFN
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag btzWQMnlVyQDuiFN
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag btzWQMnlVyQDuiFN
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag btzWQMnlVyQDuiFN
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 20726 typ srflx raddr 0.0.0.0 rport 58445 ufrag btzWQMnlVyQDuiFN
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 20726 typ srflx raddr 0.0.0.0 rport 58445 ufrag btzWQMnlVyQDuiFN
+a=candidate:3783747453 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:3783747453 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:btzWQMnlVyQDuiFN
+a=ice-pwd:eNizuxuknPmJgQzcmytDGZRfAeJdCgJw
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 00:28:06 | INFO     | app.api.v1.routes.live | WHIP ingest [9375b142-6223-4084-813a-bd70c224282c]: conectado com sucesso
+2026-07-03 00:28:31 | INFO     | app.api.v1.routes.live | WHIP delete [9375b142-6223-4084-813a-bd70c224282c]: a terminar sessão
+2026-07-03 00:28:31 | INFO     | httpx | HTTP Request: DELETE http://localhost:8889/9375b142-6223-4084-813a-bd70c224282c/whip "HTTP/1.1 404 Not Found"
+2026-07-03 00:31:10 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-03 00:31:10 | WARNING  | app.services.live_service | Auto-terminação: live 9375b142-6223-4084-813a-bd70c224282c sem chunks desde 2026-07-02 23:28:06.578004 (>3 min)
+2026-07-03 00:31:10 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-03 00:31:10 | INFO     | app.services.live_service | Cleanup da live 9375b142-6223-4084-813a-bd70c224282c agendado para daqui a 60 segundos
+2026-07-03 00:32:10 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 9375b142-6223-4084-813a-bd70c224282c
+2026-07-03 00:32:41 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 00:34:13 | INFO     | app.api.v1.routes.live | Live iniciada: 8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0 — HLS: /live-hls/8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0/master.m3u8
+2026-07-03 00:34:24 | INFO     | app.api.v1.routes.live | WHIP ingest [8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0]: SDP (5357 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 49216 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 00:34:24 | INFO     | app.api.v1.routes.live | WHIP ingest [8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0]: a reencaminhar SDP (5357 bytes) para http://localhost:8889/8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0/whip
+2026-07-03 00:34:24 | INFO     | httpx | HTTP Request: POST http://localhost:8889/8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0/whip "HTTP/1.1 201 Created"
+2026-07-03 00:34:24 | INFO     | app.api.v1.routes.live | WHIP ingest [8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0]: MediaMTX answer (2436 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 5399325443168314151 1783035264 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 5C:A2:D6:14:63:60:71:E8:95:57:C8:67:78:CB:4E:9F:D2:86:9B:B3:43:25:8B:1F:BD:66:34:98:4B:38:99:D4
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:WYzUEEiolaOEZgvS
+a=ice-pwd:FHnZbBenRNblDrfcnKAyLTfPVOwdVoFt
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag WYzUEEiolaOEZgvS
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag WYzUEEiolaOEZgvS
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag WYzUEEiolaOEZgvS
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag WYzUEEiolaOEZgvS
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag WYzUEEiolaOEZgvS
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag WYzUEEiolaOEZgvS
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 31232 typ srflx raddr 0.0.0.0 rport 54605 ufrag WYzUEEiolaOEZgvS
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 31232 typ srflx raddr 0.0.0.0 rport 54605 ufrag WYzUEEiolaOEZgvS
+a=candidate:995199342 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:995199342 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:WYzUEEiolaOEZgvS
+a=ice-pwd:FHnZbBenRNblDrfcnKAyLTfPVOwdVoFt
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 00:34:25 | INFO     | app.api.v1.routes.live | WHIP ingest [8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0]: conectado com sucesso
+2026-07-03 00:34:51 | INFO     | httpx | HTTP Request: GET http://localhost:8888/8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:35:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:37:27 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-03 00:37:27 | WARNING  | app.services.live_service | Auto-terminação: live 8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0 sem chunks desde 2026-07-02 23:34:24.689834 (>3 min)
+2026-07-03 00:37:28 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-03 00:37:28 | INFO     | app.services.live_service | Cleanup da live 8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0 agendado para daqui a 60 segundos
+2026-07-03 00:38:28 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 8b30ebaf-9bd9-4bb9-b5b2-351c1e5912f0
+2026-07-03 00:39:46 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 00:40:14 | INFO     | app.api.v1.routes.live | Live iniciada: 2d3f080c-ae3c-4a93-abd3-21882585c3e4 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/2d3f080c-ae3c-4a93-abd3-21882585c3e4 — HLS: /live-hls/2d3f080c-ae3c-4a93-abd3-21882585c3e4/master.m3u8
+2026-07-03 00:40:25 | INFO     | app.api.v1.routes.live | WHIP ingest [2d3f080c-ae3c-4a93-abd3-21882585c3e4]: SDP (5359 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 14230 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 00:40:25 | INFO     | app.api.v1.routes.live | WHIP ingest [2d3f080c-ae3c-4a93-abd3-21882585c3e4]: a reencaminhar SDP (5359 bytes) para http://localhost:8889/2d3f080c-ae3c-4a93-abd3-21882585c3e4/whip
+2026-07-03 00:40:25 | INFO     | httpx | HTTP Request: POST http://localhost:8889/2d3f080c-ae3c-4a93-abd3-21882585c3e4/whip "HTTP/1.1 201 Created"
+2026-07-03 00:40:25 | INFO     | app.api.v1.routes.live | WHIP ingest [2d3f080c-ae3c-4a93-abd3-21882585c3e4]: MediaMTX answer (2438 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 2765698782246513036 1783035625 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 81:E6:73:E4:23:2D:9D:90:8D:46:5C:D8:D5:BD:B1:6C:F0:15:5F:22:94:FD:2A:A1:F9:6C:A0:DC:89:35:FD:04
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:PNOVbRHkQWFDisDt
+a=ice-pwd:cIIeFBDkyhxZZKUXkOUnKcbRNbOxWJcA
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag PNOVbRHkQWFDisDt
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag PNOVbRHkQWFDisDt
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag PNOVbRHkQWFDisDt
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag PNOVbRHkQWFDisDt
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag PNOVbRHkQWFDisDt
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag PNOVbRHkQWFDisDt
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 41578 typ srflx raddr 0.0.0.0 rport 51271 ufrag PNOVbRHkQWFDisDt
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 41578 typ srflx raddr 0.0.0.0 rport 51271 ufrag PNOVbRHkQWFDisDt
+a=candidate:1785344357 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:1785344357 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:PNOVbRHkQWFDisDt
+a=ice-pwd:cIIeFBDkyhxZZKUXkOUnKcbRNbOxWJcA
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 00:40:25 | INFO     | app.api.v1.routes.live | WHIP ingest [2d3f080c-ae3c-4a93-abd3-21882585c3e4]: conectado com sucesso
+2026-07-03 00:40:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/2d3f080c-ae3c-4a93-abd3-21882585c3e4/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:41:05 | INFO     | httpx | HTTP Request: GET http://localhost:8888/2d3f080c-ae3c-4a93-abd3-21882585c3e4/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:43:44 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-03 00:43:44 | WARNING  | app.services.live_service | Auto-terminação: live 2d3f080c-ae3c-4a93-abd3-21882585c3e4 sem chunks desde 2026-07-02 23:40:25.763810 (>3 min)
+2026-07-03 00:43:44 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-03 00:43:44 | INFO     | app.services.live_service | Cleanup da live 2d3f080c-ae3c-4a93-abd3-21882585c3e4 agendado para daqui a 60 segundos
+2026-07-03 00:44:44 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live 2d3f080c-ae3c-4a93-abd3-21882585c3e4
+2026-07-03 00:47:25 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 00:48:01 | INFO     | app.api.v1.routes.live | Live iniciada: bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa — HLS: /live-hls/bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa/master.m3u8
+2026-07-03 00:48:18 | INFO     | app.api.v1.routes.live | WHIP ingest [bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa]: SDP (5359 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 31302 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 00:48:18 | INFO     | app.api.v1.routes.live | WHIP ingest [bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa]: a reencaminhar SDP (5359 bytes) para http://localhost:8889/bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa/whip
+2026-07-03 00:48:19 | INFO     | httpx | HTTP Request: POST http://localhost:8889/bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa/whip "HTTP/1.1 201 Created"
+2026-07-03 00:48:19 | INFO     | app.api.v1.routes.live | WHIP ingest [bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa]: MediaMTX answer (2438 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 6155124582393845532 1783036099 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 00:A3:A3:2F:42:4B:4A:68:BE:59:5B:F3:B1:AA:E0:A9:06:3D:94:ED:4C:E5:CE:01:1E:76:A5:05:5A:9E:B6:9B
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:BFIRmJcRkSHkmzbf
+a=ice-pwd:djOlliwzNXMeBbtKQYRjbyekjDDwHakS
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag BFIRmJcRkSHkmzbf
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag BFIRmJcRkSHkmzbf
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag BFIRmJcRkSHkmzbf
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag BFIRmJcRkSHkmzbf
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag BFIRmJcRkSHkmzbf
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag BFIRmJcRkSHkmzbf
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 49760 typ srflx raddr 0.0.0.0 rport 50437 ufrag BFIRmJcRkSHkmzbf
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 49760 typ srflx raddr 0.0.0.0 rport 50437 ufrag BFIRmJcRkSHkmzbf
+a=candidate:2606347049 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:2606347049 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:BFIRmJcRkSHkmzbf
+a=ice-pwd:djOlliwzNXMeBbtKQYRjbyekjDDwHakS
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 00:48:19 | INFO     | app.api.v1.routes.live | WHIP ingest [bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa]: conectado com sucesso
+2026-07-03 00:48:42 | INFO     | httpx | HTTP Request: GET http://localhost:8888/bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:48:51 | INFO     | httpx | HTTP Request: GET http://localhost:8888/bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:50:46 | INFO     | httpx | HTTP Request: GET http://localhost:8888/bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 00:51:36 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-03 00:51:36 | WARNING  | app.services.live_service | Auto-terminação: live bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa sem chunks desde 2026-07-02 23:48:19.244608 (>3 min)
+2026-07-03 00:51:36 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-03 00:51:36 | WARNING  | app.services.live_service | Auto-terminação: live bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa sem chunks desde 2026-07-02 23:48:19.244608 (>3 min)
+2026-07-03 00:51:36 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-03 00:51:36 | INFO     | app.services.live_service | Cleanup da live bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa agendado para daqui a 60 segundos
+2026-07-03 00:51:37 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-03 00:51:37 | INFO     | app.services.live_service | Cleanup da live bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa agendado para daqui a 60 segundos
+2026-07-03 00:52:36 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa
+2026-07-03 00:52:37 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live bd5d5e89-1a48-47c4-84ab-1eb66cbc12aa
+2026-07-03 01:02:44 | INFO     | app.api.v1.routes.live | Live iniciada: bcda6948-b7c1-4223-b7e6-8d91b6faa738 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/bcda6948-b7c1-4223-b7e6-8d91b6faa738 — HLS: /live-hls/bcda6948-b7c1-4223-b7e6-8d91b6faa738/master.m3u8
+2026-07-03 01:02:55 | INFO     | app.api.v1.routes.live | WHIP ingest [bcda6948-b7c1-4223-b7e6-8d91b6faa738]: SDP (5352 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 9664 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 01:02:55 | INFO     | app.api.v1.routes.live | WHIP ingest [bcda6948-b7c1-4223-b7e6-8d91b6faa738]: a reencaminhar SDP (5352 bytes) para http://localhost:8889/bcda6948-b7c1-4223-b7e6-8d91b6faa738/whip
+2026-07-03 01:02:55 | INFO     | httpx | HTTP Request: POST http://localhost:8889/bcda6948-b7c1-4223-b7e6-8d91b6faa738/whip "HTTP/1.1 201 Created"
+2026-07-03 01:02:55 | INFO     | app.api.v1.routes.live | WHIP ingest [bcda6948-b7c1-4223-b7e6-8d91b6faa738]: MediaMTX answer (2438 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 1744361903918784545 1783036975 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 A2:E6:85:D7:A9:80:7B:6C:C2:72:80:26:AE:BB:D1:1C:AE:7E:F9:67:D3:41:14:DE:40:53:D3:55:5C:E1:EC:E0
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:pRfmrcIOPvNZtZTP
+a=ice-pwd:tvaFJHkKLmugogyxSLxIXGKphBGEFeQF
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag pRfmrcIOPvNZtZTP
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 45566 typ srflx raddr 0.0.0.0 rport 64335 ufrag pRfmrcIOPvNZtZTP
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 45566 typ srflx raddr 0.0.0.0 rport 64335 ufrag pRfmrcIOPvNZtZTP
+a=candidate:3810866952 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:3810866952 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:pRfmrcIOPvNZtZTP
+a=ice-pwd:tvaFJHkKLmugogyxSLxIXGKphBGEFeQF
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 01:02:56 | INFO     | app.api.v1.routes.live | WHIP ingest [bcda6948-b7c1-4223-b7e6-8d91b6faa738]: conectado com sucesso
+2026-07-03 01:03:55 | INFO     | app.api.v1.routes.live | WHIP delete [bcda6948-b7c1-4223-b7e6-8d91b6faa738]: a terminar sessão
+2026-07-03 01:03:55 | INFO     | httpx | HTTP Request: DELETE http://localhost:8889/bcda6948-b7c1-4223-b7e6-8d91b6faa738/whip "HTTP/1.1 404 Not Found"
+2026-07-03 01:03:56 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live bcda6948-b7c1-4223-b7e6-8d91b6faa738
+2026-07-03 01:03:57 | INFO     | app.services.live_service | Cleanup da live bcda6948-b7c1-4223-b7e6-8d91b6faa738 agendado para daqui a 60 segundos
+2026-07-03 01:03:57 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: bcda6948-b7c1-4223-b7e6-8d91b6faa738
+2026-07-03 01:04:57 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live bcda6948-b7c1-4223-b7e6-8d91b6faa738
+2026-07-03 01:05:14 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 01:05:59 | INFO     | app.api.v1.routes.live | Live iniciada: 5bfdab5d-a684-46e8-92db-71c67dd6b1df por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/5bfdab5d-a684-46e8-92db-71c67dd6b1df — HLS: /live-hls/5bfdab5d-a684-46e8-92db-71c67dd6b1df/master.m3u8
+2026-07-03 01:06:12 | INFO     | app.api.v1.routes.live | WHIP ingest [5bfdab5d-a684-46e8-92db-71c67dd6b1df]: SDP (5347 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 49752 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 01:06:12 | INFO     | app.api.v1.routes.live | WHIP ingest [5bfdab5d-a684-46e8-92db-71c67dd6b1df]: a reencaminhar SDP (5347 bytes) para http://localhost:8889/5bfdab5d-a684-46e8-92db-71c67dd6b1df/whip
+2026-07-03 01:06:12 | INFO     | httpx | HTTP Request: POST http://localhost:8889/5bfdab5d-a684-46e8-92db-71c67dd6b1df/whip "HTTP/1.1 201 Created"
+2026-07-03 01:06:12 | INFO     | app.api.v1.routes.live | WHIP ingest [5bfdab5d-a684-46e8-92db-71c67dd6b1df]: MediaMTX answer (2438 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 1487985898244529815 1783037172 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 5D:CE:49:30:E8:8F:49:78:9B:16:1B:A5:8E:23:44:E8:40:E6:BF:9A:E4:68:24:0C:DD:68:05:7E:A0:F5:87:19
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:qLQfpYohiiTOydgi
+a=ice-pwd:nUKYrQNYGyTJahpdyLBisfyiEXkJVmhr
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag qLQfpYohiiTOydgi
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag qLQfpYohiiTOydgi
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag qLQfpYohiiTOydgi
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag qLQfpYohiiTOydgi
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag qLQfpYohiiTOydgi
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag qLQfpYohiiTOydgi
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 44078 typ srflx raddr 0.0.0.0 rport 63504 ufrag qLQfpYohiiTOydgi
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 44078 typ srflx raddr 0.0.0.0 rport 63504 ufrag qLQfpYohiiTOydgi
+a=candidate:1140832060 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:1140832060 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:qLQfpYohiiTOydgi
+a=ice-pwd:nUKYrQNYGyTJahpdyLBisfyiEXkJVmhr
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 01:06:12 | INFO     | app.api.v1.routes.live | WHIP ingest [5bfdab5d-a684-46e8-92db-71c67dd6b1df]: conectado com sucesso
+2026-07-03 01:06:33 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:07:47 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:08:22 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:09:15 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:09:15 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/video1_stream.m3u8 "HTTP/1.1 401 Unauthorized"
+2026-07-03 01:09:45 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 01:09:45 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:09:46 | INFO     | httpx | HTTP Request: GET http://localhost:9997/v3/paths/list "HTTP/1.1 200 OK"
+2026-07-03 01:09:46 | WARNING  | app.services.live_service | Auto-terminação: live 5bfdab5d-a684-46e8-92db-71c67dd6b1df sem chunks desde 2026-07-03 00:06:12.651839 (>3 min)
+2026-07-03 01:09:47 | INFO     | app.services.live_service | Auto-terminação: 1 live(s) stale terminada(s)
+2026-07-03 01:09:47 | INFO     | app.services.live_service | Cleanup da live 5bfdab5d-a684-46e8-92db-71c67dd6b1df agendado para daqui a 60 segundos
+2026-07-03 01:10:34 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:10:53 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 01:10:54 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:10:54 | INFO     | httpx | HTTP Request: GET http://localhost:8888/5bfdab5d-a684-46e8-92db-71c67dd6b1df/index.m3u8?cookieCheck=1 "HTTP/1.1 200 OK"
+2026-07-03 01:11:50 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 01:12:28 | INFO     | app.api.v1.routes.live | Live iniciada: fed98edb-783e-46cd-b214-c7fe0f3d7097 por c613f411-bf40-43e7-a899-4bc916d1b5d4 (fonte: whip) — RTMP: rtmp://localhost:1935/fed98edb-783e-46cd-b214-c7fe0f3d7097 — HLS: /live-hls/fed98edb-783e-46cd-b214-c7fe0f3d7097/master.m3u8
+2026-07-03 01:12:39 | INFO     | app.api.v1.routes.live | WHIP ingest [fed98edb-783e-46cd-b214-c7fe0f3d7097]: SDP (5351 bytes, audio=True, video=True) — linhas de vídeo: ['m=video 37082 UDP/TLS/RTP/SAVPF 103 107 109 115 117 39 119', 'a=extmap:13 urn:3gpp:video-orientation', 'a=extmap:6 http://www.webrtc.org/experiments/rtp-hdrext/video-content-type', 'a=extmap:7 http://www.webrtc.org/experiments/rtp-hdrext/video-timing', 'a=rtpmap:103 H264/90000', 'a=rtpmap:107 H264/90000', 'a=rtpmap:109 H264/90000', 'a=rtpmap:115 H264/90000', 'a=rtpmap:117 H264/90000', 'a=rtpmap:39 H264/90000', 'a=rtpmap:119 H264/90000']
+2026-07-03 01:12:39 | INFO     | app.api.v1.routes.live | WHIP ingest [fed98edb-783e-46cd-b214-c7fe0f3d7097]: a reencaminhar SDP (5351 bytes) para http://localhost:8889/fed98edb-783e-46cd-b214-c7fe0f3d7097/whip
+2026-07-03 01:12:39 | INFO     | httpx | HTTP Request: POST http://localhost:8889/fed98edb-783e-46cd-b214-c7fe0f3d7097/whip "HTTP/1.1 201 Created"
+2026-07-03 01:12:39 | INFO     | app.api.v1.routes.live | WHIP ingest [fed98edb-783e-46cd-b214-c7fe0f3d7097]: MediaMTX answer (2438 bytes, status=201): audio=True, video=True, candidate=True
+---ANSWER START---
+v=0
+o=- 6834452941627985765 1783037559 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=msid-semantic:WMS *
+a=fingerprint:sha-256 16:11:96:E6:21:15:5F:B4:7D:B6:74:5B:1D:5B:D0:C7:5E:17:65:ED:CD:78:E4:16:81:75:04:E6:5C:1B:A4:AD
+a=extmap-allow-mixed
+a=group:BUNDLE 0 1
+m=audio 9 UDP/TLS/RTP/SAVPF 111 9 0 8
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:0
+a=ice-ufrag:zevfIHucBZdEDjqD
+a=ice-pwd:HtZGXtgcXssvgtOBEckfMjSqwofZaWnt
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:111 opus/48000/2
+a=fmtp:111 minptime=10;useinbandfec=1
+a=rtcp-fb:111 transport-cc
+a=rtpmap:9 G722/8000
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=recvonly
+a=candidate:2202489359 1 udp 2130706431 192.168.56.1 8189 typ host ufrag zevfIHucBZdEDjqD
+a=candidate:2202489359 2 udp 2130706431 192.168.56.1 8189 typ host ufrag zevfIHucBZdEDjqD
+a=candidate:3110734190 1 udp 2130706431 192.168.86.98 8189 typ host ufrag zevfIHucBZdEDjqD
+a=candidate:3110734190 2 udp 2130706431 192.168.86.98 8189 typ host ufrag zevfIHucBZdEDjqD
+a=candidate:2878742611 1 udp 2130706431 127.0.0.1 8189 typ host ufrag zevfIHucBZdEDjqD
+a=candidate:2878742611 2 udp 2130706431 127.0.0.1 8189 typ host ufrag zevfIHucBZdEDjqD
+a=candidate:934901421 1 udp 1694498815 102.218.85.120 39234 typ srflx raddr 0.0.0.0 rport 64253 ufrag zevfIHucBZdEDjqD
+a=candidate:934901421 2 udp 1694498815 102.218.85.120 39234 typ srflx raddr 0.0.0.0 rport 64253 ufrag zevfIHucBZdEDjqD
+a=candidate:1450833219 1 udp 2130706431 127.0.0.1 8189 typ host
+a=candidate:1450833219 2 udp 2130706431 127.0.0.1 8189 typ host
+a=end-of-candidates
+m=video 9 UDP/TLS/RTP/SAVPF 103 109
+c=IN IP4 0.0.0.0
+a=setup:active
+a=mid:1
+a=ice-ufrag:zevfIHucBZdEDjqD
+a=ice-pwd:HtZGXtgcXssvgtOBEckfMjSqwofZaWnt
+a=rtcp-mux
+a=rtcp-rsize
+a=rtpmap:103 H264/90000
+a=fmtp:103 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42001f
+a=rtcp-fb:103 nack
+a=rtcp-fb:103 nack pli
+a=rtcp-fb:103 transport-cc
+a=rtpmap:109 H264/90000
+a=fmtp:109 level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f
+a=rtcp-fb:109 nack
+a=rtcp-fb:109 nack pli
+a=rtcp-fb:109 transport-cc
+a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+a=extmap:11 urn:ietf:params:rtp-hdrext:sdes:repaired-rtp-stream-id
+a=extmap:10 urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id
+a=recvonly
+
+---ANSWER END---
+2026-07-03 01:12:40 | INFO     | app.api.v1.routes.live | WHIP ingest [fed98edb-783e-46cd-b214-c7fe0f3d7097]: conectado com sucesso
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/index.m3u8 "HTTP/1.1 302 Found"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/index.m3u8?cookieCheck=1 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_init.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg10.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_init.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg10.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg11.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg11.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg12.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg12.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:57 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg13.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:12:58 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg13.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg14.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg14.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg15.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg15.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg16.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:04 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg16.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg17.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg17.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg18.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg18.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg19.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg19.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:10 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:11 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg20.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:12 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg20.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg21.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg21.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg22.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg22.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:18 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:19 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg23.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:20 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg23.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg24.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg24.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg25.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg25.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:26 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:27 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:28 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:29 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_video1_seg26.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/cbc95bf114a6_audio2_seg26.mp4?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:30 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/video1_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:31 | INFO     | httpx | HTTP Request: GET http://localhost:8888/fed98edb-783e-46cd-b214-c7fe0f3d7097/audio2_stream.m3u8?session=49ffe421-d606-454e-be52-77ceaf8ec759 "HTTP/1.1 200 OK"
+2026-07-03 01:13:42 | INFO     | app.api.v1.routes.live | WHIP delete [fed98edb-783e-46cd-b214-c7fe0f3d7097]: a terminar sessão
+2026-07-03 01:13:42 | INFO     | httpx | HTTP Request: DELETE http://localhost:8889/fed98edb-783e-46cd-b214-c7fe0f3d7097/whip "HTTP/1.1 404 Not Found"
+2026-07-03 01:13:44 | WARNING  | app.services.live_service | Nenhum transcoder ativo encontrado para live fed98edb-783e-46cd-b214-c7fe0f3d7097
+2026-07-03 01:13:44 | INFO     | app.services.live_service | Cleanup da live fed98edb-783e-46cd-b214-c7fe0f3d7097 agendado para daqui a 60 segundos
+2026-07-03 01:13:44 | INFO     | app.api.v1.routes.live | Live terminada e dados eliminados: fed98edb-783e-46cd-b214-c7fe0f3d7097
+2026-07-03 01:14:44 | INFO     | app.services.live_service | Cleanup atrasado: a apagar ficheiros HLS da live fed98edb-783e-46cd-b214-c7fe0f3d7097
+2026-07-03 01:14:52 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)
+2026-07-03 01:16:49 | INFO     | app.services.live_service | Auto-terminação de lives stale iniciada (init=10 min, active=3 min)

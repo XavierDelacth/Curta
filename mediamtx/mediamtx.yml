@@ -1,1 +1,42 @@
-# MediaMTX Configuration for CurtaStream Live Streaming# Download: https://github.com/bluenviron/mediamtx/releases# Docs: https://github.com/bluenviron/mediamtx# RTSPrtsp: no# RTMP - used for OBS/mobile app ingestionrtmp: yesrtmpAddress: :1935# HLS - output for web/mobile playback (Low-Latency HLS)hls: yeshlsAddress: :8888hlsDirectory: ./uploads/live-hlshlsSegmentCount: 7hlsSegmentDuration: 2shlsPartDuration: 200mshlsSegmentMaxSize: 50MhlsAllowOrigin: "*"hlsVariant: lowLatency# WebRTC - ingest (WHIP) and playback (WHEP)webrtc: yeswebrtcAddress: :8889webrtcAdditionalHosts: ["127.0.0.1"]webrtcICETCP: yeswebrtcICEServers: ["stun:stun.l.google.com:19302"]webrtcAllowOrigin: "*"# APIapi: yesapiAddress: :9997# Metricsmetrics: no# Path defaultspaths:  live:    name: live    source: publisher    # WHIP / RTMP em sub-paths (live/{id}) sem pré-configuração  all:    source: publisher
+# MediaMTX Configuration for CurtaStream Live Streaming
+# Download: https://github.com/bluenviron/mediamtx/releases
+# Docs: https://github.com/bluenviron/mediamtx
+
+# RTSP
+rtsp: no
+
+# RTMP - used for OBS/mobile app ingestion
+rtmp: yes
+rtmpAddress: :1935
+
+# HLS - output for web/mobile playback (Low-Latency HLS)
+hls: yes
+hlsAddress: :8888
+hlsAlwaysRemux: true
+hlsVariant: lowLatency
+hlsDirectory: ./uploads/live-hls
+hlsSegmentCount: 7
+hlsSegmentDuration: 2s
+hlsPartDuration: 200ms
+hlsSegmentMaxSize: 50M
+hlsAllowOrigins: ["*"]
+
+# WebRTC - ingest (WHIP) and playback (WHEP)
+webrtc: yes
+webrtcAddress: :8889
+webrtcAdditionalHosts: ["127.0.0.1"]
+webrtcAllowOrigin: "*"
+webrtcICEServers2:
+  - url: stun:stun.l.google.com:19302
+
+# API
+api: yes
+apiAddress: :9997
+
+# Metrics
+metrics: no
+
+# Path defaults
+paths:
+  all:
+    source: publisher
