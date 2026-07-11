@@ -396,7 +396,7 @@ async def _processar_curta_background(
         info = await get_video_info(original_path)
 
         compressed_path = build_output_path(settings.COMPRESSED_DIR, original_path, ".mp4")
-        compressao = await compress_video(original_path, compressed_path, info.get("codec_video", "unknown"))
+        compressao = await compress_video(original_path, compressed_path, info)
 
         # Calcular hash do MP4 comprimido (stream copy) antes da encriptação .curta
         content_hash = await calcular_hash_video(compressed_path)
@@ -511,8 +511,14 @@ async def _processar_curta_background(
                 id=uuid.uuid4(),
                 utilizador_id=utilizador_id,
                 tipo_evento="curta_publicada",
-                descricao=f"Curta '{titulo}' publicada com {compressao['taxa_compressao']:.1f}% de compressão",
-                dados_extras={"curta_id": str(curta_id), "compressao": compressao["taxa_compressao"]},
+                descricao=f"Curta '{titulo}' publicada — {compressao['motivo']} ({compressao['taxa_compressao']:.1f}%)",
+                dados_extras={
+                    "curta_id": str(curta_id),
+                    "compressao": compressao["taxa_compressao"],
+                    "motivo": compressao["motivo"],
+                    "codec_video": compressao["codec_video"],
+                    "codec_audio": compressao["codec_audio"],
+                },
             ),
         }
 

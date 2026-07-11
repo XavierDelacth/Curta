@@ -23,6 +23,70 @@ logger = get_logger(__name__)
 
 CHUNK_SIZE = 1024 * 1024  # 1 MB
 
+HLS_MIME = {
+    ".m3u8": "application/vnd.apple.mpegurl",
+    ".ts": "video/mp2t",
+    ".m4s": "video/iso.segment",
+    ".mp4": "video/mp4",
+}
+
+
+@router.get("/{curta_id}/master.m3u8")
+async def stream_hls_master(
+    curta_id: str,
+):
+    """Serve o master.m3u8 HLS para streaming adaptativo. Usa str para aceitar UUIDs com/sem hífen."""
+    master_path = Path(settings.HLS_DIR) / curta_id / "master.m3u8"
+
+    if not master_path.exists():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="HLS não disponível")
+
+    raw = master_path.read_text()
+    hls_base = f"/api/v1/streaming/{curta_id}/hls/"
+    lines = []
+    for line in raw.split("\n"):
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#") and not stripped.startswith("http"):
+            lines.append(hls_base + stripped)
+        else:
+            lines.append(line)
+    return Response(content="\n".join(lines), media_type="application/vnd.apple.mpegurl")
+
+
+@router.get("/{curta_id}/hls/{path:path}")
+async def stream_hls_segment(
+    curta_id: str,
+    path: str,
+):
+    """Serve segmentos HLS (.ts, .m3u8 das variantes)."""
+    file_path = Path(settings.HLS_DIR) / curta_id / path
+    if not file_path.exists() or not file_path.is_file():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Segmento não encontrado")
+
+    ext = file_path.suffix
+    mime = HLS_MIME.get(ext, "application/octet-stream")
+
+    if ext == ".m3u8":
+        return Response(content=file_path.read_text(), media_type=mime)
+
+    async def iterfile():
+        async with aiofiles.open(file_path, "rb") as f:
+            while True:
+                data = await f.read(CHUNK_SIZE)
+                if not data:
+                    break
+                yield data
+
+    return StreamingResponse(
+        iterfile(),
+        media_type=mime,
+        headers={
+            "Content-Length": str(file_path.stat().st_size),
+            "Cache-Control": "public, max-age=3600",
+            "Accept-Ranges": "bytes",
+        },
+    )
+
 
 @router.get("/{curta_id}/stream")
 async def stream_video(

@@ -147,21 +147,53 @@ async def calcular_hash_video(file_path: str) -> str:
     return sha256.hexdigest()
 
 
-async def compress_video(input_path: str, output_path: str, codec_video: str = "unknown") -> dict:
-    """Comprime (ou copia) vídeo conforme o codec de origem.
+def should_recompress(video_info: dict, target_bitrate_kbps: int = 4000) -> tuple[bool, str]:
+    """
+    Decide se o vídeo precisa de re-encode com base no codec e bitrate.
 
-    - Se codec_video for "h264": stream copy (-c:v copy -c:a copy), ~5s.
-    - Caso contrário: re-encode com libx264, CRF 23, preset veryfast.
+    Retorna (recompress: bool, motivo: str).
+    """
+    codec = video_info.get("codec_video", "unknown")
+    bitrate = video_info.get("bitrate_kbps", 0)
 
-    Retorna métricas: tamanhos, taxa de compressão, tempo, codecs usados.
+    if codec != "h264":
+        return True, f"re-encode: codec {codec.upper()} não é nativamente suportado"
+    if bitrate > target_bitrate_kbps:
+        return True, f"re-encode: bitrate {bitrate}kbps acima do alvo de {target_bitrate_kbps}kbps"
+    return False, f"stream-copy: já em h264 com {bitrate}kbps dentro do alvo de {target_bitrate_kbps}kbps"
+
+
+async def compress_video(input_path: str, output_path: str, video_info: dict | None = None) -> dict:
+    """Comprime (ou copia) vídeo conforme o codec e bitrate de origem.
+
+    Usa should_recompress() para decidir entre:
+      - re-encode com libx264 / aac (compressão real)
+      - stream copy (-c:v copy -c:a copy, apenas remux com +faststart)
+
+    Retorna métricas: tamanhos, taxa de compressão, tempo, codecs usados e motivo.
     """
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
 
+    if video_info is None:
+        video_info = {}
+
     tamanho_original = Path(input_path).stat().st_size
     inicio = time.monotonic()
-    usa_stream_copy = codec_video == "h264"
+    recompress, motivo = should_recompress(video_info, settings.TARGET_BITRATE_KBPS)
 
-    if usa_stream_copy:
+    if recompress:
+        cmd = [
+            "ffmpeg", "-y",
+            "-i", input_path,
+            "-c:v", settings.VIDEO_CODEC,
+            "-crf", str(settings.VIDEO_CRF),
+            "-preset", "veryfast",
+            "-c:a", settings.AUDIO_CODEC,
+            "-b:a", settings.AUDIO_BITRATE,
+            "-movflags", "+faststart",
+            output_path,
+        ]
+    else:
         cmd = [
             "ffmpeg", "-y",
             "-i", input_path,
@@ -170,18 +202,8 @@ async def compress_video(input_path: str, output_path: str, codec_video: str = "
             "-movflags", "+faststart",
             output_path,
         ]
-    else:
-        cmd = [
-            "ffmpeg", "-y",
-            "-i", input_path,
-            "-c:v", "libx264",
-            "-crf", str(settings.VIDEO_CRF),
-            "-preset", "veryfast",
-            "-c:a", settings.AUDIO_CODEC,
-            "-b:a", settings.AUDIO_BITRATE,
-            "-movflags", "+faststart",
-            output_path,
-        ]
+
+    logger.info("Compressão: %s", motivo)
 
     proc = await _run_process(*cmd, timeout=MAX_COMPRESS_TIMEOUT)
 
@@ -194,10 +216,10 @@ async def compress_video(input_path: str, output_path: str, codec_video: str = "
     tamanho_comprimido = Path(output_path).stat().st_size
     taxa = round((1 - tamanho_comprimido / tamanho_original) * 100, 2) if tamanho_original > 0 else 0.0
 
-    modo = "stream copy" if usa_stream_copy else "re-encode"
+    modo = "re-encode" if recompress else "stream-copy"
     logger.info(
-        "Compressão (%s) concluída: %s → %s (%.1f%% em %.1fs)",
-        modo, input_path, output_path, taxa, tempo,
+        "Compressão (%s) concluída: %s → %s (%.1f%% em %.1fs) — %s",
+        modo, input_path, output_path, taxa, tempo, motivo,
     )
 
     return {
@@ -205,8 +227,9 @@ async def compress_video(input_path: str, output_path: str, codec_video: str = "
         "tamanho_comprimido_bytes": tamanho_comprimido,
         "taxa_compressao": taxa,
         "tempo_compressao_s": tempo,
-        "codec_video": "copy" if usa_stream_copy else settings.VIDEO_CODEC,
-        "codec_audio": "copy" if usa_stream_copy else settings.AUDIO_CODEC,
+        "codec_video": settings.VIDEO_CODEC if recompress else "copy",
+        "codec_audio": settings.AUDIO_CODEC if recompress else "copy",
+        "motivo": motivo,
     }
 
 

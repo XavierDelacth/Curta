@@ -25,6 +25,9 @@ from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 from app.core.config import settings
+from app.core.logging import get_logger
+
+logger = get_logger(__name__)
 
 MAGIC = b"CURT"
 VERSION = b"\x01"
@@ -76,6 +79,21 @@ async def encrypt_to_curta(video_path: str, output_path: str) -> str:
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     async with aiofiles.open(output_path, "wb") as f:
         await f.write(header + ciphertext)
+
+    # Validação defensiva: verificar que o overhead está dentro do esperado
+    curta_size = os.path.getsize(output_path)
+    max_expected = original_size + HEADER_SIZE + 16  # 37 header + até 16 padding
+    if curta_size > max_expected:
+        logger.error(
+            "Overhead anormal no .curta: input=%d, output=%d, esperado<=%d, dif=%d. "
+            "Possível regressão na encriptação.",
+            original_size, curta_size, max_expected, curta_size - original_size,
+        )
+    else:
+        logger.info(
+            "Ficheiro .curta criado: %s (%d bytes → %d bytes, +%d bytes de overhead)",
+            output_path, original_size, curta_size, curta_size - original_size,
+        )
 
     return output_path
 

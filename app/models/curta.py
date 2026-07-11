@@ -58,6 +58,12 @@ class CurtaMetragem(Base):
             return self.video_path
         return f"/api/v1/streaming/{self.id}/stream"
 
+    @property
+    def hls_url(self) -> str | None:
+        if not self.id:
+            return None
+        return f"/api/v1/streaming/{self.id}/master.m3u8"
+
     __table_args__ = (
         Index("idx_curtas_autor", "autor_id"),
         Index("idx_curtas_categoria", "categoria_id"),

@@ -55,8 +55,12 @@ class Settings(BaseSettings):
     VIDEO_PRESET: str = "medium"    # velocidade de compressão vs. qualidade
     AUDIO_CODEC: str = "aac"        # codec de áudio
     AUDIO_BITRATE: str = "128k"     # bitrate de áudio
+    TARGET_BITRATE_KBPS: int = 4000 # bitrate alvo para decidir re-encode vs stream-copy (kbps)
     THUMBNAIL_WIDTH: int = 640      # largura da thumbnail em pixels
     THUMBNAIL_HEIGHT: int = 360     # altura da thumbnail em pixels
+
+    # ── HLS / Adaptive Streaming ─────────────────────────────────────────────
+    HLS_DIR: str = "uploads/hls"                # diretório para segmentos HLS de VOD
 
     # ── Live Streaming (RF24) ─────────────────────────────────────────────────
     LIVE_HLS_DIR: str = "uploads/live-hls"      # diretório para segmentos HLS de lives

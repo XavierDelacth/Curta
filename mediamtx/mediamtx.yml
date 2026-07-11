@@ -15,7 +15,7 @@ hlsAddress: :8888
 hlsAlwaysRemux: true
 hlsVariant: lowLatency
 hlsDirectory: ./uploads/live-hls
-hlsSegmentCount: 7
+hlsSegmentCount: 12
 hlsSegmentDuration: 2s
 hlsPartDuration: 200ms
 hlsSegmentMaxSize: 50M

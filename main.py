@@ -2,6 +2,7 @@ import asyncio
 import subprocess
 import sys
 from contextlib import asynccontextmanager
+from datetime import datetime
 from pathlib import Path
 
 import httpx
@@ -26,7 +27,7 @@ _mediamtx_process: subprocess.Popen | None = None
 
 
 def _start_mediamtx() -> subprocess.Popen | None:
-    """Inicia o MediaMTX em background."""
+    """Inicia o MediaMTX em background com log para ficheiro."""
     mediamtx_bin = Path("mediamtx/bin/mediamtx.exe" if sys.platform == "win32" else "mediamtx/bin/mediamtx")
     if not mediamtx_bin.exists():
         return None
@@ -34,7 +35,8 @@ def _start_mediamtx() -> subprocess.Popen | None:
     cmd = [str(mediamtx_bin)]
     if mediamtx_config.exists():
         cmd.append(str(mediamtx_config))
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    log_file = Path(f"mtx_test_{datetime.now().strftime('%Y-%m-%d')}_restart.txt").open("w")
+    proc = subprocess.Popen(cmd, stdout=log_file, stderr=subprocess.STDOUT)
     return proc
 
 

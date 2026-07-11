@@ -1,0 +1,5 @@
+2026/07/11 02:18:21 WAR parameter 'webrtcAllowOrigin' is deprecated and has been replaced with 'webrtcAllowOrigins'
+2026/07/11 02:18:22 INF MediaMTX v1.19.2, windows, amd64
+2026/07/11 02:18:22 INF configuration loaded from C:\Users\User\Documents\4 ano\multimidea\curta_backend\mediamtx\mediamtx.yml
+2026/07/11 02:18:22 ERR listen tcp :1935: bind: Normalmente só é permitido uma utilização de cada endereço de socket (protocolo/endereço de rede/porta).
+2026/07/11 02:18:22 INF waiting for running hooks
