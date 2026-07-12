@@ -1,56 +1,18 @@
-2026/07/12 02:39:40 INF MediaMTX v1.19.2, windows, amd64
-2026/07/12 02:39:40 INF configuration loaded from C:\Users\User\Documents\4 ano\multimidea\curta_backend\mediamtx\mediamtx.yml
-2026/07/12 02:39:40 INF [RTMP] started with listener on :1935 (TCP/RTMP)
-2026/07/12 02:39:40 INF [HLS] started with listener on :8888 (TCP/HTTP)
-2026/07/12 02:39:40 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE)
-2026/07/12 02:39:40 INF [SRT] started with listener on :8890 (UDP/SRT)
-2026/07/12 02:39:40 INF [MoQ] started with listeners on :8892 (TCP/HTTP2), :8892 (UDP/HTTP3)
-2026/07/12 02:39:40 INF [API] started with listener on :9997 (TCP/HTTP)
-2026/07/12 02:40:39 INF [WebRTC] [session 45f5c979] created by [::1]:64396
-2026/07/12 02:40:40 INF [WebRTC] [session 45f5c979] peer connection established, local candidate: host/udp/192.168.56.1/8189, remote candidate: host/udp/192.168.56.1/61000
-2026/07/12 02:40:40 INF [path 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] stream is available and online, 2 tracks (Opus, H264)
-2026/07/12 02:40:40 INF [WebRTC] [session 45f5c979] is publishing to path '3d0f60fd-0b5d-4ba2-8822-18a3cd282868'
-2026/07/12 02:40:40 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] created automatically
-2026/07/12 02:40:40 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] is converting into HLS, 2 tracks (H264, Opus)
-2026/07/12 02:40:41 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 130ms to 271ms - this will cause an error in iOS clients
-2026/07/12 02:40:41 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 271ms to 272ms - this will cause an error in iOS clients
-2026/07/12 02:40:42 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 272ms to 273ms - this will cause an error in iOS clients
-2026/07/12 02:40:43 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 273ms to 274ms - this will cause an error in iOS clients
-2026/07/12 02:40:44 INF [WebRTC] [session ddc1e477] created by [::1]:60631
-2026/07/12 02:40:45 INF [WebRTC] [session ddc1e477] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: host/udp/192.168.56.1/55951
-2026/07/12 02:40:45 INF [path 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] closing existing publisher
-2026/07/12 02:40:45 INF [path 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] stream is available and online, 2 tracks (Opus, H264)
-2026/07/12 02:40:45 INF [WebRTC] [session ddc1e477] is publishing to path '3d0f60fd-0b5d-4ba2-8822-18a3cd282868'
-2026/07/12 02:40:45 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] created automatically
-2026/07/12 02:40:45 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] destroyed: terminated
-2026/07/12 02:40:45 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] is converting into HLS, 2 tracks (H264, Opus)
-2026/07/12 02:40:45 INF [WebRTC] [session 45f5c979] closed: terminated
-2026/07/12 02:40:45 ERR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] muxer instance crashed: muxer error: open uploads\live-hls\3d0f60fd-0b5d-4ba2-8822-18a3cd282868\2f56908e3a1e_video1_seg7.mp4: O sistema não conseguiu localizar o caminho especificado.
-2026/07/12 02:40:54 INF [WebRTC] [session ddc1e477] closed: peer connection closed
-2026/07/12 02:40:54 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] destroyed: terminated
-2026/07/12 02:41:06 INF [WebRTC] [session 808820e8] created by [::1]:64079
-2026/07/12 02:41:07 INF [WebRTC] [session 808820e8] peer connection established, local candidate: host/udp/192.168.155.98/8189, remote candidate: host/udp/192.168.155.98/51946
-2026/07/12 02:41:07 INF [path 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] stream is available and online, 2 tracks (Opus, H264)
-2026/07/12 02:41:07 INF [WebRTC] [session 808820e8] is publishing to path '3d0f60fd-0b5d-4ba2-8822-18a3cd282868'
-2026/07/12 02:41:07 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] created automatically
-2026/07/12 02:41:07 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] is converting into HLS, 2 tracks (H264, Opus)
-2026/07/12 02:41:10 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 272ms to 273ms - this will cause an error in iOS clients
-2026/07/12 02:41:11 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 273ms to 274ms - this will cause an error in iOS clients
-2026/07/12 02:41:24 INF [HLS] [session 01d3e2ec] created by [::1]:60400, reading from muxer '3d0f60fd-0b5d-4ba2-8822-18a3cd282868'
-2026/07/12 02:41:28 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 274ms to 273ms - this will cause an error in iOS clients
-2026/07/12 02:41:56 INF [HLS] [session 17d37859] created by [::1]:55825, reading from muxer '3d0f60fd-0b5d-4ba2-8822-18a3cd282868'
-2026/07/12 02:42:15 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 273ms to 274ms - this will cause an error in iOS clients
-2026/07/12 02:42:17 INF [HLS] [session 01d3e2ec] closed: inactive
-2026/07/12 02:42:32 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 274ms to 273ms - this will cause an error in iOS clients
-2026/07/12 02:42:54 WAR [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] part duration changed from 273ms to 274ms - this will cause an error in iOS clients
-2026/07/12 02:42:57 INF [HLS] [session 17d37859] closed: inactive
-2026/07/12 02:42:58 INF [WebRTC] [session 808820e8] closed: peer connection closed
-2026/07/12 02:42:58 INF [HLS] [muxer 3d0f60fd-0b5d-4ba2-8822-18a3cd282868] destroyed: terminated
-2026/07/12 02:45:17 INF shutting down gracefully
-2026/07/12 02:45:17 INF [API] closing
-2026/07/12 02:45:17 INF [SRT] closing
-2026/07/12 02:45:17 INF [MoQ] closing
-2026/07/12 02:45:17 INF [WebRTC] closing
-2026/07/12 02:45:17 INF [HLS] closing
-2026/07/12 02:45:17 INF [RTMP] closing
-2026/07/12 02:45:17 INF waiting for running hooks
+2026/07/12 05:47:26 INF MediaMTX v1.19.2, windows, amd64
+2026/07/12 05:47:26 INF configuration loaded from C:\Users\User\Documents\4 ano\multimidea\curta_backend\mediamtx\mediamtx.yml
+2026/07/12 05:47:26 INF [RTMP] started with listener on :1935 (TCP/RTMP)
+2026/07/12 05:47:26 INF [HLS] started with listener on :8888 (TCP/HTTP)
+2026/07/12 05:47:26 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE)
+2026/07/12 05:47:26 INF [SRT] started with listener on :8890 (UDP/SRT)
+2026/07/12 05:47:26 INF [MoQ] started with listeners on :8892 (TCP/HTTP2), :8892 (UDP/HTTP3)
+2026/07/12 05:47:26 INF [API] started with listener on :9997 (TCP/HTTP)
+2026/07/12 06:12:32 INF [RTMP] [conn [::1]:49674] opened
+2026/07/12 06:12:32 INF [RTMP] [conn [::1]:49674] closed: no stream is available on path 'bc67d70e-9531-4bcc-9874-fcac0a7ce7c8'
+2026/07/12 06:18:12 INF shutting down gracefully
+2026/07/12 06:18:12 INF [API] closing
+2026/07/12 06:18:12 INF [SRT] closing
+2026/07/12 06:18:12 INF [MoQ] closing
+2026/07/12 06:18:12 INF [WebRTC] closing
+2026/07/12 06:18:12 INF [HLS] closing
+2026/07/12 06:18:12 INF [RTMP] closing
+2026/07/12 06:18:12 INF waiting for running hooks

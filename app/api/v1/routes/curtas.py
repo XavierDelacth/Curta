@@ -1,3 +1,4 @@
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -394,6 +395,7 @@ async def _processar_curta_background(
             logger.warning("Autor %s não tem certificado ativo — non-repudiation não disponível", utilizador_id)
 
     try:
+        pipeline_start = time.time()
         info = await get_video_info(original_path)
 
         compressed_path = build_output_path(settings.COMPRESSED_DIR, original_path, ".mp4")
@@ -417,7 +419,13 @@ async def _processar_curta_background(
         hls_dir = str(Path(settings.COMPRESSED_DIR).parent / "hls" / str(curta.id))
 
         # ── FASE 2: HLS (demorado, sem DB) ─────────────────────────────────
-        hls_variants = await generate_hls_variants(compressed_path, hls_dir, input_height)
+        logger.info("Iniciando geração HLS para curta %s (height=%d)", curta_id, input_height)
+        try:
+            hls_variants = await generate_hls_variants(compressed_path, hls_dir, input_height)
+            logger.info("HLS concluído para curta %s: %d variantes", curta_id, len(hls_variants))
+        except Exception as e:
+            logger.error("HLS falhou para curta %s: %s — continuando sem variantes HLS", curta_id, e)
+            hls_variants = []
 
         # ═══ R2: Upload artefactos para Cloudflare ════════════════════════
         r2_thumbnail_url = None
@@ -450,6 +458,8 @@ async def _processar_curta_background(
 
         thumbnail_size = Path(thumbnail_path).stat().st_size if Path(thumbnail_path).exists() else 0
 
+        pipeline_total_ms = int((time.time() - pipeline_start) * 1000)
+
         # ── FASE 3: persistir na DB (sessão fresca) ────────────────────────
         if settings.USE_R2 and r2_video_url:
             db_curta_path = r2_curta_url
@@ -477,7 +487,7 @@ async def _processar_curta_background(
                     "tamanho_original": compressao["tamanho_original_bytes"],
                     "tamanho_comprimido": compressao["tamanho_comprimido_bytes"],
                     "taxa_compressao": compressao["taxa_compressao"],
-                    "tempo_processamento_ms": int(compressao["tempo_compressao_s"] * 1000),
+                    "tempo_processamento_ms": pipeline_total_ms,
                     "qualidade_ssim": ssim_value,
                     "formato": "mp4",
                 },
