@@ -122,6 +122,7 @@ class MediaAssetOut(BaseModel):
     tamanho_comprimido: Optional[int] = None
     taxa_compressao: Optional[float] = None
     tempo_processamento_ms: Optional[int] = None
+    qualidade_ssim: Optional[float] = None
     formato: str
     estado: str
 

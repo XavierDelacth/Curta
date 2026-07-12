@@ -17,6 +17,7 @@ from app.models.certificate import UserCertificate
 from app.schemas.schemas import CurtaCreate, CurtaOut, CurtaStatusOut, CurtaUpdate
 from app.services.compression import (
     calcular_hash_video,
+    calcular_ssim,
     compress_video,
     criar_media_asset,
     criar_streaming_variante,
@@ -398,6 +399,8 @@ async def _processar_curta_background(
         compressed_path = build_output_path(settings.COMPRESSED_DIR, original_path, ".mp4")
         compressao = await compress_video(original_path, compressed_path, info)
 
+        ssim_value = await calcular_ssim(original_path, compressed_path)
+
         # Calcular hash do MP4 comprimido (stream copy) antes da encriptação .curta
         content_hash = await calcular_hash_video(compressed_path)
 
@@ -475,6 +478,7 @@ async def _processar_curta_background(
                     "tamanho_comprimido": compressao["tamanho_comprimido_bytes"],
                     "taxa_compressao": compressao["taxa_compressao"],
                     "tempo_processamento_ms": int(compressao["tempo_compressao_s"] * 1000),
+                    "qualidade_ssim": ssim_value,
                     "formato": "mp4",
                 },
                 {
@@ -518,6 +522,7 @@ async def _processar_curta_background(
                     "motivo": compressao["motivo"],
                     "codec_video": compressao["codec_video"],
                     "codec_audio": compressao["codec_audio"],
+                    "motivo_aumento": compressao.get("motivo_aumento"),
                 },
             ),
         }

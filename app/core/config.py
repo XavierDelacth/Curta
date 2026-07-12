@@ -51,11 +51,11 @@ class Settings(BaseSettings):
 
     # ── FFmpeg – parâmetros de compressão ─────────────────────────────────────
     VIDEO_CODEC: str = "libx264"    # codec de vídeo H.264
-    VIDEO_CRF: int = 23             # qualidade: 0 = perfeito, 51 = pior; 23 é equilíbrio
-    VIDEO_PRESET: str = "medium"    # velocidade de compressão vs. qualidade
+    VIDEO_CRF: int = 28             # qualidade: 0 = perfeito, 51 = pior; 28 é equilíbrio para web
+    VIDEO_PRESET: str = "faster"    # velocidade vs qualidade (faster ≈ 2x medium, boa qualidade com CRF 27)
     AUDIO_CODEC: str = "aac"        # codec de áudio
     AUDIO_BITRATE: str = "128k"     # bitrate de áudio
-    TARGET_BITRATE_KBPS: int = 4000 # bitrate alvo para decidir re-encode vs stream-copy (kbps)
+    TARGET_BITRATE_KBPS: int = 3000 # bitrate alvo para maxrate/bufsize no FFmpeg e decisão de recompressão (kbps)
     THUMBNAIL_WIDTH: int = 640      # largura da thumbnail em pixels
     THUMBNAIL_HEIGHT: int = 360     # altura da thumbnail em pixels
 

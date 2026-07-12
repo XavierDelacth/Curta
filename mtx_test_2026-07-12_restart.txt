@@ -1,0 +1,17 @@
+2026/07/12 00:45:48 WAR parameter 'webrtcAllowOrigin' is deprecated and has been replaced with 'webrtcAllowOrigins'
+2026/07/12 00:45:48 INF MediaMTX v1.19.2, windows, amd64
+2026/07/12 00:45:48 INF configuration loaded from C:\Users\User\Documents\4 ano\multimidea\curta_backend\mediamtx\mediamtx.yml
+2026/07/12 00:45:48 INF [RTMP] started with listener on :1935 (TCP/RTMP)
+2026/07/12 00:45:48 INF [HLS] started with listener on :8888 (TCP/HTTP)
+2026/07/12 00:45:48 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE)
+2026/07/12 00:45:48 INF [SRT] started with listener on :8890 (UDP/SRT)
+2026/07/12 00:45:48 INF [MoQ] started with listeners on :8892 (TCP/HTTP2), :8892 (UDP/HTTP3)
+2026/07/12 00:45:48 INF [API] started with listener on :9997 (TCP/HTTP)
+2026/07/12 01:26:30 INF shutting down gracefully
+2026/07/12 01:26:30 INF [API] closing
+2026/07/12 01:26:30 INF [SRT] closing
+2026/07/12 01:26:30 INF [MoQ] closing
+2026/07/12 01:26:30 INF [WebRTC] closing
+2026/07/12 01:26:30 INF [HLS] closing
+2026/07/12 01:26:30 INF [RTMP] closing
+2026/07/12 01:26:30 INF waiting for running hooks

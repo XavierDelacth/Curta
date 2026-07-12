@@ -112,6 +112,7 @@ class MediaAsset(Base):
     tamanho_comprimido: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     taxa_compressao: Mapped[float | None] = mapped_column(Numeric(5, 2), nullable=True)
     tempo_processamento_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    qualidade_ssim: Mapped[float | None] = mapped_column(Numeric(4, 3), nullable=True)
     formato: Mapped[str] = mapped_column(String, nullable=False)
     estado: Mapped[str] = mapped_column(String, default="concluido", nullable=False)
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
