@@ -399,9 +399,11 @@ class LiveOut(BaseModel):
     """Esquema de saída para uma transmissão ao vivo."""
     id: UUID
     criador_id: UUID
+    criador_nome: str
     titulo: str
     descricao: str
     status: str
+    source: str
     rtmp_url: str
     hls_url: str
     iniciado_em: datetime

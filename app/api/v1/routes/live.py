@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sse_starlette.sse import EventSourceResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 import httpx
 
@@ -106,6 +107,7 @@ async def iniciar_live(
         id=live_id,
         criador_id=utilizador_id,
         titulo=body.titulo,
+        source=body.source,
         descricao=body.descricao,
         status="ativa",
         rtmp_url=rtmp_url,
@@ -222,6 +224,74 @@ async def whip_delete(
 
     async with httpx.AsyncClient() as client:
         await client.delete(mediamtx_whip_url)
+
+
+# ─── WHEP (WebRTC playback) ─────────────────────────────────────────
+
+
+@router.post("/{live_id}/whep")
+async def whep_play(
+    live_id: uuid.UUID,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """Proxy WHEP: browser pede SDP para playback.
+    Reencaminha offer para MediaMTX e devolve answer.
+    Lives com source 'browser' não são servidas pelo MediaMTX,
+    por isso retornam 404 para o cliente cair em HLS."""
+    live = await _get_live_or_404(db, live_id)
+
+    if live.source == "browser":
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Esta live não suporta WHEP; use HLS.",
+        )
+
+    sdp_offer = await request.body()
+    if not sdp_offer:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="SDP offer vazio")
+
+    mediamtx_whep_url = f"{MEDIAMTX_WHIP_URL}/{live_id}/whep"
+    logger.info("WHEP [%s]: reencaminhando offer (%d bytes) para %s", live_id, len(sdp_offer), mediamtx_whep_url)
+
+    async with httpx.AsyncClient(timeout=10) as client:
+        resp = await client.post(
+            mediamtx_whep_url,
+            content=sdp_offer,
+            headers={"Content-Type": "application/sdp"},
+        )
+
+    if resp.status_code != 201:
+        logger.warning("WHEP [%s]: MediaMTX retornou %d: %s", live_id, resp.status_code, resp.text[:200])
+
+    return Response(
+        content=resp.content,
+        status_code=resp.status_code,
+        headers={
+            "Content-Type": "application/sdp",
+            "Location": resp.headers.get("Location", f"/api/v1/live/{live_id}/whep"),
+        },
+    )
+
+
+@router.delete("/{live_id}/whep", status_code=status.HTTP_204_NO_CONTENT)
+async def whep_delete(
+    live_id: uuid.UUID,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    """Termina sessão WHEP (desconectar WebRTC)."""
+    await _get_live_or_404(db, live_id)
+
+    mediamtx_whep_url = f"{MEDIAMTX_WHIP_URL}/{live_id}/whep"
+    location = request.headers.get("Location", "")
+    if location:
+        mediamtx_whep_url = location
+
+    logger.info("WHEP delete [%s]: a terminar sessão em %s", live_id, mediamtx_whep_url)
+
+    async with httpx.AsyncClient() as client:
+        await client.delete(mediamtx_whep_url)
 
 
 @router.post("/{live_id}/push-chunk", status_code=status.HTTP_204_NO_CONTENT)
@@ -433,8 +503,10 @@ async def obter_live(
     live_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
 ):
-    """Obtém detalhes de uma transmissão ao vivo."""
-    result = await db.execute(select(LiveStream).where(LiveStream.id == live_id))
+    """Obtém detalhes de uma live. Inclui nome do criador e source."""
+    result = await db.execute(select(LiveStream).options(
+        selectinload(LiveStream.criador)
+    ).where(LiveStream.id == live_id))
     live = result.scalar_one_or_none()
     if not live:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Live não encontrada")

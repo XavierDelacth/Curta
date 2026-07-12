@@ -18,6 +18,7 @@ class LiveStream(Base):
     titulo: Mapped[str] = mapped_column(String(200), nullable=False)
     descricao: Mapped[str] = mapped_column(Text, default="", nullable=False)
     status: Mapped[str] = mapped_column(String(20), default="ativa", nullable=False)  # ativa | pausada | terminada
+    source: Mapped[str] = mapped_column(String(20), default="rtmp", nullable=False)  # rtmp | browser | whip
     rtmp_url: Mapped[str] = mapped_column(String(500), nullable=False)
     hls_url: Mapped[str] = mapped_column(String(500), nullable=False)
     iniciado_em: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
@@ -25,6 +26,10 @@ class LiveStream(Base):
     ultimo_chunk_em: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     criador: Mapped["User"] = relationship("User", back_populates="lives")  # noqa: F821
+
+    @property
+    def criador_nome(self) -> str:
+        return self.criador.nome if self.criador else ""
 
     __table_args__ = (
         Index("idx_live_status", "status"),

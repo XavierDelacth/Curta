@@ -1,18 +1,32 @@
-2026/07/12 05:47:26 INF MediaMTX v1.19.2, windows, amd64
-2026/07/12 05:47:26 INF configuration loaded from C:\Users\User\Documents\4 ano\multimidea\curta_backend\mediamtx\mediamtx.yml
-2026/07/12 05:47:26 INF [RTMP] started with listener on :1935 (TCP/RTMP)
-2026/07/12 05:47:26 INF [HLS] started with listener on :8888 (TCP/HTTP)
-2026/07/12 05:47:26 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE)
-2026/07/12 05:47:26 INF [SRT] started with listener on :8890 (UDP/SRT)
-2026/07/12 05:47:26 INF [MoQ] started with listeners on :8892 (TCP/HTTP2), :8892 (UDP/HTTP3)
-2026/07/12 05:47:26 INF [API] started with listener on :9997 (TCP/HTTP)
-2026/07/12 06:12:32 INF [RTMP] [conn [::1]:49674] opened
-2026/07/12 06:12:32 INF [RTMP] [conn [::1]:49674] closed: no stream is available on path 'bc67d70e-9531-4bcc-9874-fcac0a7ce7c8'
-2026/07/12 06:18:12 INF shutting down gracefully
-2026/07/12 06:18:12 INF [API] closing
-2026/07/12 06:18:12 INF [SRT] closing
-2026/07/12 06:18:12 INF [MoQ] closing
-2026/07/12 06:18:12 INF [WebRTC] closing
-2026/07/12 06:18:12 INF [HLS] closing
-2026/07/12 06:18:12 INF [RTMP] closing
-2026/07/12 06:18:12 INF waiting for running hooks
+2026/07/12 15:03:03 INF MediaMTX v1.19.2, windows, amd64
+2026/07/12 15:03:03 INF configuration loaded from C:\Users\User\Documents\4 ano\multimidea\curta_backend\mediamtx\mediamtx.yml
+2026/07/12 15:03:03 INF [RTMP] started with listener on :1935 (TCP/RTMP)
+2026/07/12 15:03:03 INF [HLS] started with listener on :8888 (TCP/HTTP)
+2026/07/12 15:03:03 INF [WebRTC] started with listeners on :8889 (TCP/HTTP), :8189 (UDP/ICE)
+2026/07/12 15:03:03 INF [SRT] started with listener on :8890 (UDP/SRT)
+2026/07/12 15:03:03 INF [MoQ] started with listeners on :8892 (TCP/HTTP2), :8892 (UDP/HTTP3)
+2026/07/12 15:03:03 INF [API] started with listener on :9997 (TCP/HTTP)
+2026/07/12 15:03:46 INF [WebRTC] [session ed41d825] created by [::1]:61462
+2026/07/12 15:03:47 INF [WebRTC] [session ed41d825] peer connection established, local candidate: host/udp/127.0.0.1/8189, remote candidate: host/udp/192.168.155.98/51221
+2026/07/12 15:03:47 INF [path 374a3569-3e8a-4f20-8e45-21dd5885d918] stream is available and online, 2 tracks (Opus, H264)
+2026/07/12 15:03:47 INF [WebRTC] [session ed41d825] is publishing to path '374a3569-3e8a-4f20-8e45-21dd5885d918'
+2026/07/12 15:03:47 INF [HLS] [muxer 374a3569-3e8a-4f20-8e45-21dd5885d918] created automatically
+2026/07/12 15:03:47 INF [HLS] [muxer 374a3569-3e8a-4f20-8e45-21dd5885d918] is converting into HLS, 2 tracks (H264, Opus)
+2026/07/12 15:03:48 WAR [HLS] [muxer 374a3569-3e8a-4f20-8e45-21dd5885d918] part duration changed from 129ms to 273ms - this will cause an error in iOS clients
+2026/07/12 15:03:58 WAR [HLS] [muxer 374a3569-3e8a-4f20-8e45-21dd5885d918] part duration changed from 273ms to 274ms - this will cause an error in iOS clients
+2026/07/12 15:04:16 WAR [HLS] [muxer 374a3569-3e8a-4f20-8e45-21dd5885d918] part duration changed from 274ms to 273ms - this will cause an error in iOS clients
+2026/07/12 15:04:17 INF [WebRTC] [session 4752c3a1] created by [::1]:64130
+2026/07/12 15:04:18 INF [WebRTC] [session 4752c3a1] peer connection established, local candidate: host/udp/192.168.155.98/8189, remote candidate: prflx/udp/192.168.155.98/51785
+2026/07/12 15:04:18 INF [WebRTC] [session 4752c3a1] is reading from path '374a3569-3e8a-4f20-8e45-21dd5885d918', 2 tracks (H264, Opus)
+2026/07/12 15:04:25 WAR [HLS] [muxer 374a3569-3e8a-4f20-8e45-21dd5885d918] part duration changed from 273ms to 274ms - this will cause an error in iOS clients
+2026/07/12 15:04:29 INF [HLS] [muxer 374a3569-3e8a-4f20-8e45-21dd5885d918] destroyed: terminated
+2026/07/12 15:04:29 INF [WebRTC] [session ed41d825] closed: peer connection closed
+2026/07/12 15:04:29 INF [WebRTC] [session 4752c3a1] closed: terminated
+2026/07/12 15:15:25 INF shutting down gracefully
+2026/07/12 15:15:25 INF [API] closing
+2026/07/12 15:15:25 INF [SRT] closing
+2026/07/12 15:15:25 INF [MoQ] closing
+2026/07/12 15:15:25 INF [WebRTC] closing
+2026/07/12 15:15:25 INF [HLS] closing
+2026/07/12 15:15:25 INF [RTMP] closing
+2026/07/12 15:15:25 INF waiting for running hooks
