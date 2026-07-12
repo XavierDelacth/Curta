@@ -15,9 +15,9 @@ hlsAddress: :8888
 hlsAlwaysRemux: true
 hlsVariant: lowLatency
 hlsDirectory: ./uploads/live-hls
-hlsSegmentCount: 12
-hlsSegmentDuration: 2s
-hlsPartDuration: 200ms
+hlsSegmentCount: 8
+hlsSegmentDuration: 1s
+hlsPartDuration: 100ms
 hlsSegmentMaxSize: 50M
 hlsAllowOrigins: ["*"]
 
@@ -25,7 +25,7 @@ hlsAllowOrigins: ["*"]
 webrtc: yes
 webrtcAddress: :8889
 webrtcAdditionalHosts: ["127.0.0.1"]
-webrtcAllowOrigin: "*"
+webrtcAllowOrigins: ["*"]
 webrtcICEServers2:
   - url: stun:stun.l.google.com:19302
 

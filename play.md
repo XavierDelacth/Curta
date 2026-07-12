@@ -795,10 +795,10 @@ function WebHlsPlayer({ uri, onPlaying, onBuffering, onEnded }: { uri: string; o
       }
       const hls = new HlsClass({
         lowLatencyMode: true,
-        liveSyncDuration: 0.5,
-        liveMaxLatencyDuration: 3,
-        maxBufferLength: 4,
-        backBufferLength: 5,
+        liveSyncDuration: 0.3,
+        liveMaxLatencyDuration: 2,
+        maxBufferLength: 2,
+        backBufferLength: 0,
         enableWorker: true,
       });
       hlsRef.current = hls;

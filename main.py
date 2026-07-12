@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
+import aiofiles
 import httpx
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -103,7 +104,7 @@ async def seed_categorias():
 async def lifespan(app: FastAPI):
     """Gerencia o ciclo de vida da aplicação: cria diretórios necessários,
      insere dados iniciais e inicia o MediaMTX ao arrancar."""
-    global _mediamtx_process
+    global _mediamtx_process, _mediamtx_client
     for d in [settings.UPLOAD_DIR, settings.COMPRESSED_DIR, settings.THUMBNAIL_DIR, settings.CURTA_DIR, settings.LIVE_HLS_DIR, settings.CAPA_DIR]:
         Path(d).mkdir(parents=True, exist_ok=True)
 
@@ -115,6 +116,9 @@ async def lifespan(app: FastAPI):
 
     # Iniciar auto-terminação de lives stale
     auto_term_task = await start_auto_termination_loop(get_session_factory())
+
+    _mediamtx_client = httpx.AsyncClient(timeout=10, follow_redirects=True)
+
     yield
 
     auto_term_task.cancel()
@@ -123,13 +127,17 @@ async def lifespan(app: FastAPI):
     except asyncio.CancelledError:
         pass
     _stop_mediamtx(_mediamtx_process)
+    await _mediamtx_client.aclose()
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     """Middleware que adiciona cabeçalhos de segurança (CSP, HSTS, X-Frame-Options, etc.)
-     a todas as respostas."""
+     a todas as respostas — exceto segmentos HLS live, onde adiciona overhead."""
     async def dispatch(self, request: Request, call_next):
         """Adiciona cabeçalhos de segurança a todas as respostas HTTP."""
+        path = request.url.path
+        if path.startswith("/live-hls/"):
+            return await call_next(request)
         response: Response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
@@ -195,6 +203,7 @@ app.include_router(certificates_router.router, prefix="/api/v1/certificates",   
 
 
 MEDIAMTX_HLS_URL = "http://localhost:8888"
+_mediamtx_client: httpx.AsyncClient | None = None
 
 
 @app.api_route("/live-hls/{path:path}", methods=["GET", "HEAD"])
@@ -209,7 +218,18 @@ async def serve_live_hls(path: str, request: Request):
     """
     file_path = Path(settings.LIVE_HLS_DIR) / path
     if file_path.exists() and file_path.is_file():
-        return Response(content=file_path.read_bytes(), media_type=_hls_mime(path))
+        # Leitura async em chunks — não bloqueia o event loop a cada segmento
+        async def _stream_file():
+            async with aiofiles.open(file_path, "rb") as f:
+                while True:
+                    chunk = await f.read(65536)
+                    if not chunk:
+                        break
+                    yield chunk
+        headers = {}
+        if path.endswith(".m3u8"):
+            headers["Cache-Control"] = "no-cache"
+        return StreamingResponse(_stream_file(), media_type=_hls_mime(path), headers=headers)
 
     mediamtx_path = path.replace("/master.m3u8", "/index.m3u8")
 
@@ -218,17 +238,21 @@ async def serve_live_hls(path: str, request: Request):
     else:
         mediamtx_url = f"{MEDIAMTX_HLS_URL}/{mediamtx_path}"
 
-    async with httpx.AsyncClient(timeout=10, follow_redirects=True) as client:
-        try:
-            resp = await client.get(mediamtx_url)
-            if resp.status_code == 200:
-                return StreamingResponse(
-                    resp.aiter_bytes(),
-                    status_code=resp.status_code,
-                    media_type=_hls_mime(path),
-                )
-        except httpx.RequestError:
-            pass
+    try:
+        resp = await _mediamtx_client.get(mediamtx_url)
+        if resp.status_code == 200:
+            headers = {}
+            if path.endswith(".m3u8"):
+                # no-cache: permite validação condicional sem servir conteúdo desatualizado
+                headers["Cache-Control"] = "no-cache"
+            return StreamingResponse(
+                resp.aiter_bytes(),
+                status_code=resp.status_code,
+                media_type=_hls_mime(path),
+                headers=headers,
+            )
+    except httpx.RequestError:
+        pass
 
     return Response(status_code=404)
 

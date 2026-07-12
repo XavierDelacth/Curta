@@ -34,12 +34,12 @@ def _build_ffmpeg_command(rtmp_url: str, hls_output_dir: str) -> list[str]:
     common_video = [
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-tune", "zerolatency",
-        "-g", "60",
-        "-force_key_frames", "expr:gte(t,n_forced*2)",
+        "-g", "30",
+        "-force_key_frames", "expr:gte(t,n_forced*1)",
     ]
     common_hls = [
         "-f", "hls",
-        "-hls_time", "2",
+        "-hls_time", "1",
         "-hls_flags", "independent_segments+temp_file",
         "-hls_playlist_type", "event",
     ]
