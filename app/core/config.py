@@ -65,6 +65,7 @@ class Settings(BaseSettings):
     # ── Live Streaming (RF24) ─────────────────────────────────────────────────
     LIVE_HLS_DIR: str = "uploads/live-hls"      # diretório para segmentos HLS de lives
     MEDIAMTX_CONFIG_DIR: str = "mediamtx"        # diretório de configuração do MediaMTX
+    LIVE_STALE_TIMEOUT_MINUTES: int = 10         # minutos sem atividade antes de auto-terminar lives ativas
     CAPA_DIR: str = "uploads/capas"              # diretório para capas importadas pelo utilizador
 
     # ── Segurança – bcrypt ────────────────────────────────────────────────────
@@ -78,9 +79,16 @@ class Settings(BaseSettings):
     # ── CORS – origens permitidas ─────────────────────────────────────────────
     ALLOWED_ORIGINS: list[str] = [
         "http://localhost:3000",
+        "http://localhost:5173",
+        "http://localhost:5174",
         "http://localhost:8080",
         "http://localhost:8081",
         "http://127.0.0.1:3000",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:5174",
+        "tauri://localhost",
+        "https://tauri.localhost",
+        "http://tauri.localhost",
     ]
 
     # ── Cloudflare R2 ─────────────────────────────────────────────────────────

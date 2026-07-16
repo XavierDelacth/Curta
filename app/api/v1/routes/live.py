@@ -463,7 +463,7 @@ async def retomar_live(
 
 
 @router.get("/{live_id}/events")
-async def live_events(live_id: str, request: Request):
+async def live_events(live_id: str, request: Request, db: AsyncSession = Depends(get_db)):
     """SSE stream com eventos de estado da live em tempo real.
     Substitui o polling de 5s no player."""
     queue: asyncio.Queue = asyncio.Queue(maxsize=32)
@@ -471,6 +471,15 @@ async def live_events(live_id: str, request: Request):
     if live_id not in _live_viewers:
         _live_viewers[live_id] = set()
     _live_viewers[live_id].add(queue)
+
+    # Enviar estado atual imediatamente ao novo viewer
+    try:
+        result = await db.execute(select(LiveStream).where(LiveStream.id == live_id))
+        live = result.scalar_one_or_none()
+        if live:
+            await queue.put({"type": "status", "status": live.status})
+    except Exception:
+        pass
 
     async def event_generator():
         try:

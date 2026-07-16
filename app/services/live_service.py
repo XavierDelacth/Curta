@@ -305,7 +305,7 @@ def _schedule_cleanup(live_id: str, delay: int = 60) -> None:
 # ─── Auto-terminação de lives stale ─────────────────────────────────────
 
 STALE_INIT_TIMEOUT_MINUTES = 10   # tempo para o utilizador iniciar a transmissão (WHIP/browser)
-STALE_ACTIVE_TIMEOUT_MINUTES = 3  # tempo sem chunks depois de já estar ativa
+STALE_ACTIVE_TIMEOUT_MINUTES = settings.LIVE_STALE_TIMEOUT_MINUTES  # tempo sem chunks depois de já estar ativa
 
 
 MEDIAMTX_API_URL = "http://localhost:9997"
