@@ -23,7 +23,7 @@ O projeto disponibiliza uma API para upload, compressão, armazenamento, reprodu
 git clone https://github.com/XavierDelacth/Curta.git
 cd Curta
 python -m venv .venv
-source .venv/bin/bin/activate
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
